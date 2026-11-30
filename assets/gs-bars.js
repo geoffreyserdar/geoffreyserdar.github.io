@@ -58,7 +58,7 @@
   var sb=document.querySelector('nav.sv-bar');
   if(sb)sb.addEventListener('click',function(e){var a=e.target.closest('a');if(a)ev('bottom_bar_click',(a.textContent||'').trim());focusAlert(e)});
   if(sb&&'IntersectionObserver' in window){
-    var forms=document.querySelectorAll('#bay-alert,#storyHelp,form.lead');
+    var forms=document.querySelectorAll('#bay-alert,#storyHelp,form.lead,#sv-offer');
     if(forms.length){
       var seen=[];
       var io=new IntersectionObserver(function(es){

@@ -361,20 +361,21 @@ else{b.disabled=false;err.textContent='That didn\u2019t go through. Please try a
 <!-- HOUSE:FOOTER -->
 <!-- SV:BEGIN seller-value 2026-10-26 -->
 <section class="sv-offer" id="sv-offer" data-sv="seller_value_lake-minnetonka-north-arm">
-<div id="svFields"><h2>Curious what your home would bring?</h2><p>Send me the address. I’ll look at the recent sales near you myself and write you a one-page read on what your home would likely sell for today. It isn’t an automated estimate, and there’s nothing you have to do with it.</p>
+<div id="svFields"><h2>Curious what your home would bring?</h2><p>Send me the address and the best number to reach you. I’ll look at the recent sales near you myself, then call you and walk you through what your home would likely sell for today. It isn’t an automated estimate, and there’s nothing you have to do with it.</p>
 <label for="svName">First name</label><input id="svName" autocomplete="given-name" placeholder="First name" required>
 <label for="svEmail">Email</label><input id="svEmail" type="email" autocomplete="email" placeholder="you@email.com" required>
-<label for="svAddr">Home address</label><input id="svAddr" name="address" autocomplete="street-address" placeholder="Street and city" required><input type="hidden" id="svPhone" value="" />
-<p class="sv-err" id="svErr" role="alert">Please add your first name and a working email.</p>
-<button type="button" id="svBtn">Send me my one-page read</button>
+<label for="svPhone">Phone</label><input id="svPhone" name="phone" type="tel" autocomplete="tel" placeholder="Best number to reach you" required>
+<label for="svAddr">Home address</label><input id="svAddr" name="address" autocomplete="street-address" placeholder="Street and city" required>
+<p class="sv-err" id="svErr" role="alert">Please add your first name, a working email, a phone number and the address.</p>
+<button type="button" id="svBtn">Call me about my home’s value</button>
 <p class="sv-small">By submitting, you agree Serdar+Partners at Compass may contact you by call or text at the number you provide. Consent is not required to buy or sell. Reply STOP to opt out. <a href="/privacy">Privacy</a></p></div>
-<p id="svThanks" style="display:none;font-size:17px">Thank you. I’ll look at the recent sales near you and send your read soon.</p>
+<p id="svThanks" style="display:none;font-size:17px">Got it. I’ll look at the sales near you and call you soon.</p>
 </section>
 <script>
 (function(){var I="seller_value_lake-minnetonka-north-arm",LT="seller_value";function q(n){try{return new URLSearchParams(location.search).get(n)||''}catch(e){return''}}
 document.getElementById('svBtn').addEventListener('click',function(){var g=function(i){var e=document.getElementById(i);return e?e.value.trim():''};
 var n=g('svName'),em=g('svEmail'),ph=g('svPhone'),ad=g('svAddr'),err=document.getElementById('svErr');
-if(!n||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)||(document.getElementById('svAddr')&&!ad)){err.textContent=document.getElementById('svAddr')?'Please add your first name, a working email and the address.':'Please add your first name and a working email.';err.style.display='block';return}
+if(!n||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)||!ph||(document.getElementById('svAddr')&&!ad)){err.textContent=document.getElementById('svAddr')?'Please add your first name, a working email, a phone number and the address.':'Please add your first name, a working email and a phone number.';err.style.display='block';return}
 err.style.display='none';var b=this;b.disabled=true;
 var src={utm_source:q('utm_source'),utm_medium:q('utm_medium'),utm_campaign:q('utm_campaign'),utm_content:q('utm_content'),gclid:q('gclid'),referrer:document.referrer||''};
 var test=/test/i.test(n)?'TEST ':'';
@@ -421,7 +422,7 @@ else{b.disabled=false;err.textContent='That didn\u2019t go through. Please try a
 </footer>
 <!-- /HOUSE:FOOTER -->
 <script src="/assets/door-clicks.js" defer></script>
-<script src="/assets/gs-bars.js?v=20261117" defer data-mode="bay" data-bay-label="North Arm"></script>
+<script src="/assets/gs-bars.js?v=20261130" defer data-mode="bay" data-bay-label="North Arm"></script>
 <script src="/assets/lake-chart/lake-chart.js" defer></script>
 <script src="/assets/phone-gate.js" defer></script>
 </body></html>
