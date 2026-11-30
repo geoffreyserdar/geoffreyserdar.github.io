@@ -1445,6 +1445,146 @@
         },
         "lake_total": 119
       }
+    },
+    {
+      "week_label": "Nov 23\u201329, 2026",
+      "week_start": "2026-11-23",
+      "week_end": "2026-11-29",
+      "as_of_ct": "2026-11-30T06:57:35-06:00",
+      "lake_ring": {
+        "n_sold": 9,
+        "typical_price_display": "$530,000",
+        "typical_price_kind": "median",
+        "hottest_town": "Victoria",
+        "hottest_count": 3,
+        "median": 530000
+      },
+      "hottest": "Victoria",
+      "hottest_n": 3,
+      "towns": {
+        "Deephaven": {
+          "n": 1,
+          "sold_prices": [
+            1351000
+          ],
+          "range": [
+            1351000,
+            1351000
+          ]
+        },
+        "Excelsior": {
+          "n": 1,
+          "sold_prices": [
+            1085000
+          ],
+          "range": [
+            1085000,
+            1085000
+          ]
+        },
+        "Greenwood": {
+          "n": 0,
+          "sold_prices": []
+        },
+        "Minnetonka": {
+          "n": 0,
+          "sold_prices": []
+        },
+        "Minnetonka Beach": {
+          "n": 0,
+          "sold_prices": []
+        },
+        "Minnetrista": {
+          "n": 0,
+          "sold_prices": []
+        },
+        "Mound": {
+          "n": 1,
+          "sold_prices": [
+            390000
+          ],
+          "range": [
+            390000,
+            390000
+          ]
+        },
+        "Orono": {
+          "n": 2,
+          "sold_prices": [
+            530000,
+            2885000
+          ],
+          "range": [
+            530000,
+            2885000
+          ]
+        },
+        "Shorewood": {
+          "n": 1,
+          "sold_prices": [
+            694000
+          ],
+          "range": [
+            694000,
+            694000
+          ]
+        },
+        "Spring Park": {
+          "n": 0,
+          "sold_prices": []
+        },
+        "Tonka Bay": {
+          "n": 0,
+          "sold_prices": []
+        },
+        "Victoria": {
+          "n": 3,
+          "sold_prices": [
+            411531,
+            487500,
+            510000
+          ],
+          "has_median": true,
+          "median": 487500,
+          "range": [
+            411531,
+            510000
+          ]
+        },
+        "Wayzata": {
+          "n": 0,
+          "sold_prices": []
+        },
+        "Woodland": {
+          "n": 0,
+          "sold_prices": []
+        }
+      },
+      "provenance": "Compass agent-search 14-chip union / Closed / sold date Nov 23\u201329, 2026. Place IDs from /workspace/lab-inbox/compass-lake-ring-city-ids.json. Raw: /workspace/lab-inbox/compass-raw-lake-ring-week-2026-11-23-11-29.json. Status lock: Closed only (no Sold Contingent). Median/range from all 9 priced closes.",
+      "pending": {
+        "week_start": "2026-11-23",
+        "as_of_ct": "2026-11-30",
+        "status_lock": "Pending only",
+        "source": "agent-search",
+        "provenance": "Compass Agent Search, Pending, residential (Single Family, Condo, Townhouse, Multi Family), City-column exact filter, pulled ~5:50-6:15 AM CT 2026-11-30 by Scout; statuses included: Pending only (Coming Soon, Active, In Contract, Sold, Temporarily Off Market, Withdrawn, Expired unchecked)",
+        "towns": {
+          "Deephaven": 2,
+          "Excelsior": 12,
+          "Greenwood": 0,
+          "Minnetonka": 36,
+          "Minnetonka Beach": 2,
+          "Minnetrista": 20,
+          "Mound": 10,
+          "Orono": 1,
+          "Shorewood": 5,
+          "Spring Park": 0,
+          "Tonka Bay": 0,
+          "Victoria": 14,
+          "Wayzata": 14,
+          "Woodland": 0
+        },
+        "lake_total": 116
+      }
     }
   ]
 }
