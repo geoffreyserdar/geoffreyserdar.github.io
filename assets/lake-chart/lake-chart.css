@@ -1,7 +1,7 @@
 /* Lake chart. Cormorant Garamond is the plate face, the zoom buttons included. */
-.lake-chart-slot{max-width:920px;margin:0 auto;padding:0 16px 8px;box-sizing:border-box}
+.lake-chart-slot{max-width:800px;margin:0 auto;padding:0 16px 8px;box-sizing:border-box}
 .lake-chart-cap{margin:16px 0 6px;font:600 13px/1.4 Inter,system-ui,sans-serif;color:#6E5228;letter-spacing:.02em}
-.lake-chart{position:relative;margin:0 0 8px;width:100%;aspect-ratio:800/860;max-height:75vh;background:#24382F;border-radius:2px;overflow:hidden;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.lake-chart{position:relative;margin:0 auto 8px;width:100%;max-width:min(800px, calc(75vh * 800 / 860));aspect-ratio:800/860;height:auto;background:#24382F;border-radius:2px;overflow:hidden;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 @media (max-width:700px){
   .lake-chart-slot{max-width:none;padding-left:0;padding-right:0}
   .lake-chart-slot .lake-chart-cap,.lake-chart-slot .lake-chart-places{padding-left:16px;padding-right:16px}
