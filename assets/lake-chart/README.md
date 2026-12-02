@@ -8,7 +8,7 @@ The plate is the parchment ground, the dark green frame with tick marks, the tit
 
 ## Drop it on a page
 
-Paste `include.html` once, where the chart should sit. Change `data-here` to this page. Set `data-focus` to `bays` on a bay page and `towns` on a town page. Leave `data-focus` off on a guide. Bay pages open with the bay names strong and the town names quiet. Town pages open the other way. Zooming in brings the quiet names back up, and then the smaller bays.
+Paste this figure once, where the chart should sit. Change `data-here` to this page. Set `data-focus` to `bays` on a bay page and `towns` on a town page. Leave `data-focus` off on a guide. Bay pages open with the bay names strong and the town names quiet. Town pages open the other way. Zooming in brings the quiet names back up, and then the smaller bays.
 
 ```html
 <figure class="lake-chart" data-here="wayzata" aria-label="Chart of Lake Minnetonka.">
