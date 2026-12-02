@@ -101,7 +101,7 @@ Use a real photograph, in color, sized for the column. No credit line. No pictur
 
 ## Lake chart
 
-One old engraved chart of Lake Minnetonka, in `assets/lake-chart/`. Parchment plate, dark green frame, bay and town names, an optional sale pin. The chart has its own drawing colors and its own faces (Zilla Slab, Big Shoulders Display). Those files are allowlisted in the brand check. Do not restyle the chart to match a form, and do not invent a bay id. How to drop it on a page is in `assets/lake-chart/README.md`.
+One old engraved chart of Lake Minnetonka, in `assets/lake-chart/`. Parchment plate, dark green frame, bay and town names, an optional sale pin. The chart has its own drawing colors and its own face (Cormorant Garamond, for the title, bay and town names, the pin card and the You are here tag). Those files are allowlisted in the brand check. Do not restyle the chart to match a form, and do not invent a bay id. How to drop it on a page is in `assets/lake-chart/README.md`.
 
 ## Never
 

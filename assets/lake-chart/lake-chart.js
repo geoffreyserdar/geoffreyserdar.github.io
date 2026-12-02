@@ -35,12 +35,12 @@
     fig.appendChild(view);
     var svg = view.querySelector("svg");
     var chart = svg.querySelector("#chart");
-    var addr = fig.getAttribute("data-pin-addr");
-    if (addr && chart) addPin(fig, view, chart, svg);
+    if (chart) pinSpecs(fig).forEach(function (spec) { addPin(spec, view, chart, svg); });
     var here = fig.getAttribute("data-here");
     if (here) markHere(svg, here);
     padHits(svg);
     svg.querySelectorAll("a.nav").forEach(function (a) {
+      ["pointerenter", "focus", "pointerdown"].forEach(function (ev) { a.addEventListener(ev, function () { ensureTrace(svg, a); }); });
       a.addEventListener("pointerdown", function () {
         svg.querySelectorAll("a.nav.is-hot").forEach(function (n) { n.classList.remove("is-hot"); });
         a.classList.add("is-hot");
@@ -50,12 +50,69 @@
     bindZoom(fig, view, svg, chart);
   }
 
+  /* The bay is marked by a thin dashed ink-red line along its own shore only: the lake's coast, cut to this bay's region. */
+  function ensureTrace(svg, a) {
+    if (a._trace !== undefined) return a._trace;
+    a._trace = null;
+    var poly = a.querySelector(".bay-water");
+    var water = svg.querySelector("#water");
+    var defs = svg.querySelector("defs");
+    if (!poly || !water || !defs) return null;
+    var ns = "http://www.w3.org/2000/svg";
+    var id = "trace-mask-" + (a.getAttribute("data-bay") || "x");
+    var mk = document.createElementNS(ns, "mask");
+    mk.setAttribute("id", id);
+    mk.setAttribute("maskUnits", "userSpaceOnUse");
+    mk.setAttribute("x", "0"); mk.setAttribute("y", "0"); mk.setAttribute("width", "800"); mk.setAttribute("height", "860");
+    var region = document.createElementNS(ns, "path");
+    region.setAttribute("d", poly.getAttribute("d"));
+    region.setAttribute("fill", "#fff"); region.setAttribute("stroke", "#fff");
+    region.setAttribute("stroke-width", "2.5"); region.setAttribute("stroke-linejoin", "round");
+    mk.appendChild(region);
+    defs.appendChild(mk);
+    var tr = water.cloneNode(false);
+    tr.removeAttribute("id");
+    tr.setAttribute("class", "bay-trace");
+    tr.setAttribute("mask", "url(#" + id + ")");
+    tr.setAttribute("pointer-events", "none");
+    tr.setAttribute("aria-hidden", "true");
+    var holder = poly.parentNode;
+    a.insertBefore(tr, holder.nextSibling);
+    a._trace = tr;
+    return tr;
+  }
+
   function markHere(svg, here) {
     var mark = svg.querySelector('[data-bay="' + here + '"],[data-town="' + here + '"]');
     if (!mark) return;
     mark.classList.add("is-here");
+    /* Draw the marked bay first among the links, so its outline lies under every other name. */
+    var firstNav = mark.parentNode && mark.parentNode.querySelector(":scope > a[data-bay], :scope > a[data-town]");
+    if (firstNav && firstNav !== mark) mark.parentNode.insertBefore(mark, firstNav);
+    ensureTrace(svg, mark);
     var labels = mark.querySelectorAll("text.bay, text.town");
     if (!labels.length) return;
+    /* The marked bay's name is set a touch larger. */
+    labels.forEach(function (t) {
+      if (!t.classList.contains("bay")) return;
+      var fs = parseFloat(t.getAttribute("font-size"));
+      if (!fs || t.getAttribute("data-grown")) return;
+      var gs = Math.round(fs * 1.12 * 10) / 10;
+      t.setAttribute("font-size", String(gs));
+      t.setAttribute("data-grown", "1");
+      t.querySelectorAll("tspan[dy]").forEach(function (s) { s.setAttribute("dy", String(Math.round(parseFloat(s.getAttribute("dy")) * 1.12 * 10) / 10)); });
+      /* If the larger name would touch a sale pin, keep the original size. */
+      var lb = t.getBBox(), hitPin = false;
+      svg.querySelectorAll(".pin").forEach(function (pg) {
+        var tr = pg.transform.baseVal.consolidate(), mm = tr ? tr.matrix : { e: 0, f: 0 };
+        if (mm.e > lb.x - 10 && mm.e < lb.x + lb.width + 10 && mm.f > lb.y - 10 && mm.f < lb.y + lb.height + 10) hitPin = true;
+      });
+      if (hitPin) {
+        t.setAttribute("font-size", String(fs));
+        t.removeAttribute("data-grown");
+        t.querySelectorAll("tspan[dy]").forEach(function (s) { s.setAttribute("dy", String(Math.round(parseFloat(s.getAttribute("dy")) / 1.12 * 10) / 10)); });
+      }
+    });
     var ns = "http://www.w3.org/2000/svg";
     var chart = svg.querySelector("#chart");
     var note = document.createElementNS(ns, "text");
@@ -92,62 +149,131 @@
     chart.insertBefore(line, pin);
     chart.insertBefore(bg, line);
     var target = unionBoxes(labels);
+    var hereWater = mark.querySelector(".bay-water");
+    var hereAim = { x: target.x + target.w / 2, y: target.y + target.h / 2 };
+    if (hereWater) {
+      try {
+        var hb = hereWater.getBBox();
+        var ax = hb.x + hb.width / 2, ay = hb.y + hb.height / 2;
+        if (inLake(hereWater, null, ax, ay)) hereAim = { x: ax, y: ay };
+      } catch (err) {}
+    }
     var water = svg.querySelector("#water");
     var otherLake = svg.querySelector("#minnewashta");
+    var parts = [note, bg, line, pin];
     function place(limit) {
+      /* Measure with the tag shown; a hidden tag has no box. */
+      parts.forEach(function (el) { el.style.display = ""; });
       var savedX = topLine.getAttribute("x");
       var savedY = topLine.getAttribute("y");
       var savedSize = note.getAttribute("font-size");
       var savedDy = botLine.getAttribute("dy");
       var blocked = obstacles(chart, mark);
-      var sizes = limit ? [22, 18, 15, 13] : [26, 22, 20];
+      /* Zoomed in, the tag keeps the size it has on the whole plate, so it never grows into a slab. */
+      var csm = chart.getScreenCTM();
+      var ssm = svg.getScreenCTM();
+      var ppu = csm ? csm.a : 1;
+      var zs = limit && csm && ssm && ssm.a ? csm.a / ssm.a : 1;
+      var kk = 1 / zs;
+      curKK = kk;
+      var visBox = target;
+      if (hereWater) {
+        try {
+          var vb = hereWater.getBBox();
+          if (vb.width) visBox = { x: vb.x, y: vb.y, w: vb.width, h: vb.height };
+        } catch (err2) {}
+      }
+      var visible = !limit || (visBox.x < limit.x + limit.w && visBox.x + visBox.w > limit.x && visBox.y < limit.y + limit.h && visBox.y + visBox.h > limit.y);
+      var work = limit;
+      if (limit && !visible) {
+        var inset = Math.min(30 / ppu, limit.w / 4, limit.h / 4);
+        work = { x: limit.x + inset, y: limit.y + inset, w: limit.w - inset * 2, h: limit.h - inset * 2 };
+      }
+      var sizes = limit ? (visible ? [26, 22, 18, 15] : [20, 17, 15]).map(function (s) { return s * kk; }) : [24, 20, 17, 15];
+      var capLen = limit ? 80 / ppu : 120;
+      var aim = aimInView(hereWater, hereAim, limit);
       var chosen = null;
       var rise = 0;
-      for (var i = 0; i < sizes.length && !chosen; i++) {
-        var size = sizes[i];
-        note.setAttribute("font-size", String(size));
+      /* Try every size beside the place first; only then force the tag into the window. */
+      for (var k = 0; k < sizes.length * 2 && !chosen; k++) {
+        var forcing = k >= sizes.length || (limit && !visible);
+        if (forcing && !limit) break;
+        var size = sizes[k % sizes.length];
+        note.setAttribute("font-size", String(Math.round(size * 10) / 10));
         topLine.setAttribute("x", "400");
         topLine.setAttribute("y", "400");
         botLine.setAttribute("x", "400");
-        botLine.setAttribute("dy", String(Math.round(size * 1.08)));
+        botLine.setAttribute("dy", String(Math.round(size * 1.08 * 10) / 10));
         var sample = note.getBBox();
-        if (limit && (sample.width + 16 > limit.w || sample.height + 12 > limit.h)) continue;
+        var tw = sample.width + 16 * kk, th = sample.height + 12 * kk;
+        if (limit && (tw > work.w || th > work.h)) continue;
         rise = 400 - sample.y;
-        chosen = besideHere(target, blocked, water, otherLake, sample.width + 16, sample.height + 12, limit);
-        if (!chosen && limit) chosen = forceInside(target, blocked, sample.width + 16, sample.height + 12, limit);
+        chosen = forcing
+          ? forceInside(target, blocked, tw, th, work)
+          : besideHere(target, blocked, water, otherLake, tw, th, limit, capLen, hereWater, aim);
+      }
+      if (!chosen && !limit) {
+        /* Full view must always show the tag; sit it in the window if the short-pointer search missed. */
+        var size = 20;
+        note.setAttribute("font-size", "20");
+        topLine.setAttribute("x", "400");
+        topLine.setAttribute("y", "400");
+        botLine.setAttribute("x", "400");
+        botLine.setAttribute("dy", String(Math.round(20 * 1.08 * 10) / 10));
+        var sample2 = note.getBBox();
+        tw = sample2.width + 16;
+        th = sample2.height + 12;
+        rise = 400 - sample2.y;
+        chosen = forceInside(target, blocked, tw, th, { x: 22, y: 100, w: 752, h: 530 });
+      }
+      if (!chosen && limit) {
+        /* Zoomed in with no clear spot: the tinted water still shows the place; the tag waits for more room. */
+        parts.forEach(function (el) { el.style.display = "none"; });
+        return;
       }
       if (!chosen) {
-        if (savedX) {
-          note.setAttribute("font-size", savedSize || "26");
-          topLine.setAttribute("x", savedX);
-          topLine.setAttribute("y", savedY);
-          botLine.setAttribute("x", savedX);
-          botLine.setAttribute("dy", savedDy || "28");
-        }
+        parts.forEach(function (el) { el.style.display = "none"; });
         return;
       }
       var ax = chosen.x + chosen.w / 2;
-      var ay = chosen.y + rise + 6;
-      topLine.setAttribute("x", String(Math.round(ax)));
-      topLine.setAttribute("y", String(Math.round(ay)));
-      botLine.setAttribute("x", String(Math.round(ax)));
-      bg.setAttribute("x", String(Math.round(chosen.x)));
-      bg.setAttribute("y", String(Math.round(chosen.y)));
-      bg.setAttribute("width", String(Math.round(chosen.w)));
-      bg.setAttribute("height", String(Math.round(chosen.h)));
-      var tip = clipTip(limit, { x: chosen.x2, y: chosen.y2 }, { x: chosen.x1, y: chosen.y1 });
-      if (segHits(tip, { x: chosen.x2, y: chosen.y2 }, blocked.lines)) tip = { x: chosen.x2, y: chosen.y2 };
-      line.setAttribute("x1", String(Math.round(tip.x)));
-      line.setAttribute("y1", String(Math.round(tip.y)));
-      line.setAttribute("x2", String(Math.round(chosen.x2)));
-      line.setAttribute("y2", String(Math.round(chosen.y2)));
-      line.setAttribute("points", Math.round(tip.x) + "," + Math.round(tip.y) + " " + Math.round(chosen.x2) + "," + Math.round(chosen.y2));
-      pin.setAttribute("points", hereArrow(chosen.x1, chosen.y1, chosen.x2, chosen.y2));
+      var ay = chosen.y + rise + 6 * kk;
+      topLine.setAttribute("x", String(Math.round(ax * 10) / 10));
+      topLine.setAttribute("y", String(Math.round(ay * 10) / 10));
+      botLine.setAttribute("x", String(Math.round(ax * 10) / 10));
+      bg.setAttribute("x", String(Math.round(chosen.x * 10) / 10));
+      bg.setAttribute("y", String(Math.round(chosen.y * 10) / 10));
+      bg.setAttribute("width", String(Math.round(chosen.w * 10) / 10));
+      bg.setAttribute("height", String(Math.round(chosen.h * 10) / 10));
+      bg.setAttribute("stroke-width", limit ? String(Math.round(1.3 / ppu * 100) / 100) : "1.4");
+      bg.setAttribute("rx", limit ? String(Math.round(3 / ppu * 100) / 100) : "4");
+      line.setAttribute("stroke-width", limit ? String(Math.round(2 / ppu * 100) / 100) : "2.4");
+      /* The pointer aims at the tinted bay (or the town name), and stays short, inside the frame. */
+      var aimPt = chosen.tip || aim;
+      var tail = edgePoint(chosen, aimPt.x, aimPt.y);
+      var tip = chosen.tip ? { x: aimPt.x, y: aimPt.y } : clipTip(limit, tail, aimPt);
+      var onPlace = hereWater ? inLake(hereWater, null, chosen.x + chosen.w / 2, chosen.y + chosen.h / 2) : false;
+      var maxLen = limit ? (visible ? 80 : 36) / ppu : 90;
+      var dl = Math.hypot(tip.x - tail.x, tip.y - tail.y);
+      if (onPlace || chosen.onHere || chosen.touching) {
+        line.style.display = "none";
+        pin.style.display = "none";
+      } else {
+        line.style.display = "";
+        pin.style.display = "";
+        if (dl > maxLen) tip = { x: tail.x + (tip.x - tail.x) / dl * maxLen, y: tail.y + (tip.y - tail.y) / dl * maxLen };
+        if (segHits(tip, tail, blocked.lines)) tip = tail;
+        line.setAttribute("x1", String(Math.round(tip.x * 10) / 10));
+        line.setAttribute("y1", String(Math.round(tip.y * 10) / 10));
+        line.setAttribute("x2", String(Math.round(tail.x * 10) / 10));
+        line.setAttribute("y2", String(Math.round(tail.y * 10) / 10));
+        line.setAttribute("points", Math.round(tip.x * 10) / 10 + "," + Math.round(tip.y * 10) / 10 + " " + Math.round(tail.x * 10) / 10 + "," + Math.round(tail.y * 10) / 10);
+        pin.setAttribute("points", hereArrow(tip.x, tip.y, tail.x, tail.y, limit ? kk : 1));
+      }
     }
     svg._seatHere = place;
     place(null);
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () { place(svg._hereLimit || null); });
+      document.fonts.ready.then(function () { place(svg._hereLimit || null); if (svg._declutter) svg._declutter(); });
     }
   }
 
@@ -162,25 +288,123 @@
     return false;
   }
 
-  /* The tag sits on the nearest open parchment beside the place, with a short straight pointer. */
-  function besideHere(target, blocked, water, other, tw, th, limit) {
-    var cx = target.x + target.w / 2;
-    var cy = target.y + target.h / 2;
+  function aimInView(hereWater, fallback, limit) {
+    var aim = fallback;
+    if (hereWater) {
+      try {
+        var b = hereWater.getBBox();
+        var cx = b.x + b.width / 2, cy = b.y + b.height / 2;
+        if (inLake(hereWater, null, cx, cy)) aim = { x: cx, y: cy };
+        if (limit) {
+          var inLim = function (x, y) { return x >= limit.x && x <= limit.x + limit.w && y >= limit.y && y <= limit.y + limit.h; };
+          if (!inLim(aim.x, aim.y)) {
+            var best = null, bestD = 1e12;
+            for (var x = b.x; x <= b.x + b.width; x += 8) {
+              for (var y = b.y; y <= b.y + b.height; y += 8) {
+                if (!inLim(x, y) || !inLake(hereWater, null, x, y)) continue;
+                var d = Math.hypot(x - cx, y - cy);
+                if (d < bestD) { bestD = d; best = { x: x, y: y }; }
+              }
+            }
+            if (best) aim = best;
+          }
+        }
+      } catch (e) {}
+    }
+    return aim;
+  }
+
+  /* The tag marks the tinted bay itself: first choice is a tag centred on the tint,
+     otherwise the nearest open spot with a short pointer that ends on the tint. */
+  var curKK = 1;
+  function besideHere(target, blocked, water, other, tw, th, limit, capLen, hereWater, aim) {
+    var cx = (aim && aim.x != null) ? aim.x : target.x + target.w / 2;
+    var cy = (aim && aim.y != null) ? aim.y : target.y + target.h / 2;
+    var kk = curKK;
+    var samples = [];
+    var bb = null;
+    if (hereWater) {
+      try {
+        var hb = hereWater.getBBox();
+        bb = { x: hb.x, y: hb.y, w: hb.width, h: hb.height };
+        var all = [];
+        var inLim = function (x, y) { return !limit || (x >= limit.x + 2 && x <= limit.x + limit.w - 2 && y >= limit.y + 2 && y <= limit.y + limit.h - 2); };
+        for (var sx = bb.x + 2; sx < bb.x + bb.w; sx += 3) {
+          for (var sy = bb.y + 2; sy < bb.y + bb.h; sy += 3) {
+            if (!inLim(sx, sy) || !inLake(hereWater, null, sx, sy)) continue;
+            all.push({ x: sx, y: sy });
+          }
+        }
+        /* Keep points off the place's own name and off pins, so the pointer lands on open tint. */
+        for (var q = 0; q < all.length; q++) {
+          var pt = { x: all[q].x, y: all[q].y, w: 0, h: 0 };
+          if (!hitsBox({ x: pt.x - 1, y: pt.y - 1, w: 2, h: 2 }, blocked.lines)) samples.push(all[q]);
+        }
+        if (!samples.length) samples = all;
+      } catch (err) {}
+    }
+    if (!samples.length) samples = [{ x: cx, y: cy }];
+    var maxPtr = limit ? Math.max(28, 70 * kk) : 46;
+    var reachPad = maxPtr;
+    var rx0 = (bb ? bb.x : cx) - reachPad - tw;
+    var ry0 = (bb ? bb.y : cy) - reachPad - th;
+    var rx1 = (bb ? bb.x + bb.w : cx) + reachPad;
+    var ry1 = (bb ? bb.y + bb.h : cy) + reachPad;
+    var step = 4 * kk;
+    var best = null, bestScore = 1e12;
+    for (var top = ry0; top <= ry1; top += step) {
+      for (var left = rx0; left <= rx1; left += step) {
+        var box = { x: left, y: top, w: tw, h: th };
+        if (!boxFits(box, limit)) continue;
+        if (hitsBox(box, blocked.tags) || hitsBox(box, [target])) continue;
+        var mx = box.x + box.w / 2, my = box.y + box.h / 2;
+        var onHere = !!(hereWater && inLake(hereWater, null, mx, my));
+        var wet = !onHere && tagOnWater(box, water, other);
+        if (onHere) {
+          var sc = -5000 + Math.hypot(mx - cx, my - cy);
+          if (sc < bestScore) { bestScore = sc; best = { x: box.x, y: box.y, w: box.w, h: box.h, onHere: true, tip: { x: mx, y: my } }; }
+          continue;
+        }
+        var bestS = null, bestD = 1e12;
+        for (var i = 0; i < samples.length; i++) {
+          var dx = Math.max(box.x - samples[i].x, 0, samples[i].x - box.x - box.w);
+          var dy = Math.max(box.y - samples[i].y, 0, samples[i].y - box.y - box.h);
+          var d = Math.hypot(dx, dy);
+          if (d < bestD) { bestD = d; bestS = samples[i]; }
+        }
+        if (!bestS || bestD > maxPtr) continue;
+        var tail = edgePoint(box, bestS.x, bestS.y);
+        if (segHits(tail, bestS, blocked.lines)) continue;
+        var score = bestD * 2 + (wet ? 400 : 0) + Math.hypot(mx - cx, my - cy) * 0.04;
+        if (score < bestScore) { bestScore = score; best = { x: box.x, y: box.y, w: box.w, h: box.h, tip: { x: bestS.x, y: bestS.y }, touching: bestD < 2 }; }
+      }
+    }
+    if (best) return best;
+    return besideHereFar(target, blocked, water, other, tw, th, limit, capLen, hereWater, aim);
+  }
+
+  /* Older search: nearest open parchment with a pointer to the place's centre. Only used when no spot reaches the tint. */
+  function besideHereFar(target, blocked, water, other, tw, th, limit, capLen, hereWater, aim) {
+    var cx = (aim && aim.x != null) ? aim.x : target.x + target.w / 2;
+    var cy = (aim && aim.y != null) ? aim.y : target.y + target.h / 2;
     var angles = 24;
-    var reaches = [8, 16, 28, 42, 58, 76, 98, 124];
+    var reaches = [0, 8, 16, 28, 42, 58, 76, 98].map(function (r) { return r * curKK; });
     var best = null;
     var bestScore = 1e12;
+    var besideLandOnly = true;
     function consider(box) {
       if (!boxFits(box, limit)) return;
       if (hitsBox(box, blocked.tags) || hitsBox(box, [target])) return;
-      var a = edgePoint(target, box.x + box.w / 2, box.y + box.h / 2);
+      var a = { x: cx, y: cy };
       var b = edgePoint(box, cx, cy);
-      var plen = Math.hypot(a.x - b.x, a.y - b.y);
-      var cap = limit ? Math.max(180, Math.hypot(limit.w, limit.h)) : 130;
+      var plen = Math.hypot(cx - (box.x + box.w / 2), cy - (box.y + box.h / 2));
+      var cap = capLen || (limit ? Math.max(180, Math.hypot(limit.w, limit.h)) : 90);
       if (plen > cap) return;
       if (segHits(a, b, blocked.lines)) return;
-      var wet = tagOnWater(box, water, other) ? 1 : 0;
-      var score = wet * 8000 + plen;
+      var onHere = !!(hereWater && inLake(hereWater, null, box.x + box.w / 2, box.y + box.h / 2));
+      var wet = !onHere && tagOnWater(box, water, other);
+      if (besideLandOnly && wet) return;
+      var score = (wet ? 8000 : 0) + (onHere ? -250 : 0) + plen * 1.6;
       if (score < bestScore) {
         bestScore = score;
         best = { x: box.x, y: box.y, w: box.w, h: box.h, x1: a.x, y1: a.y, x2: b.x, y2: b.y };
@@ -196,11 +420,22 @@
       }
     }
     if (best) return best;
+    besideLandOnly = false;
+    for (var r2 = 0; r2 < reaches.length; r2++) {
+      for (var i2 = 0; i2 < angles; i2++) {
+        var ang2 = (Math.PI * 2 * i2) / angles;
+        var ux2 = Math.cos(ang2);
+        var uy2 = Math.sin(ang2);
+        var reach2 = support(target, ux2, uy2) + reaches[r2] + support({ x: 0, y: 0, w: tw, h: th }, ux2, uy2);
+        consider({ x: cx + ux2 * reach2 - tw / 2, y: cy + uy2 * reach2 - th / 2, w: tw, h: th });
+      }
+    }
+    if (best) return best;
     var x0 = limit ? limit.x : 22;
     var y0 = limit ? limit.y : 98;
     var x1 = limit ? limit.x + limit.w - tw : 776 - tw;
     var y1 = limit ? limit.y + limit.h - th : 640 - th;
-    var step = limit ? 12 : 18;
+    var step = (limit ? 12 : 18) * curKK;
     for (var top = y0; top <= y1; top += step) {
       for (var left = x0; left <= x1; left += step) consider({ x: left, y: top, w: tw, h: th });
     }
@@ -239,19 +474,12 @@
   }
 
   function tagOnWater(box, water, other) {
-    var pts = [
-      [box.x + box.w / 2, box.y + box.h / 2],
-      [box.x + 6, box.y + 6],
-      [box.x + box.w - 6, box.y + 6],
-      [box.x + 6, box.y + box.h - 6],
-      [box.x + box.w - 6, box.y + box.h - 6]
-    ];
-    var wet = 0;
-    for (var i = 0; i < pts.length; i++) if (inLake(water, other, pts[i][0], pts[i][1])) wet += 1;
-    return wet >= 3;
+    /* Center decides: a tag may hang off a thin point of land and still sit on parchment. */
+    return inLake(water, other, box.x + box.w / 2, box.y + box.h / 2);
   }
 
-  function hereArrow(x1, y1, x2, y2) {
+  function hereArrow(x1, y1, x2, y2, kk) {
+    kk = kk || 1;
     var dx = x2 - x1;
     var dy = y2 - y1;
     var len = Math.hypot(dx, dy) || 1;
@@ -259,13 +487,13 @@
     var uy = dy / len;
     var px = -uy;
     var py = ux;
-    var base = Math.min(9, len * 0.45);
-    var wing = 3.4;
+    var base = Math.min(9 * kk, len * 0.45);
+    var wing = 3.4 * kk;
     return [
       x1, y1,
       x1 + ux * base + px * wing, y1 + uy * base + py * wing,
       x1 + ux * base - px * wing, y1 + uy * base - py * wing
-    ].map(function (n) { return Math.round(n); }).join(",");
+    ].map(function (n) { return Math.round(n * 10) / 10; }).join(",");
   }
 
   function aX(box, target) {
@@ -301,24 +529,47 @@
     var tags = [];
     var lines = [];
     chart.querySelectorAll("text, .town-dot").forEach(function (el) {
-      if (el.closest && el.closest(".is-here") === mark) return;
-      if (el.classList && el.classList.contains("here")) return;
+      if (el.classList && (el.classList.contains("here") || el.classList.contains("minor"))) return;
+      /* The current bay or town name stays visible; the tag sits off it. */
       var o = el.getBBox();
       if (!o.width && !o.height) return;
       var sw = parseFloat(el.getAttribute("stroke-width") || "0") || 0;
-      var loose = sw / 2 + 5;
+      var loose = sw / 2 + 8;
       var tight = sw / 2 + 1;
       tags.push({ x: o.x - loose, y: o.y - loose, w: o.width + loose * 2, h: o.height + loose * 2 });
       lines.push({ x: o.x - tight, y: o.y - tight, w: o.width + tight * 2, h: o.height + tight * 2 });
     });
-    var pin = chart.querySelector(".pin circle.outer");
-    if (pin) {
+    var svg = chart.ownerSVGElement;
+    var roseEls = svg ? [svg.querySelector(".rose"), svg.querySelector(".rose-cap")] : [];
+    roseEls.forEach(function (rose) {
+    if (rose && rose.getScreenCTM && chart.getScreenCTM && chart.getScreenCTM() && rose.getBoundingClientRect().width) {
+      var rb = rose.getBBox();
+      var rm = chart.getScreenCTM().inverse().multiply(rose.getScreenCTM());
+      var c1 = { x: rm.a * rb.x + rm.c * rb.y + rm.e, y: rm.b * rb.x + rm.d * rb.y + rm.f };
+      var c2 = { x: rm.a * (rb.x + rb.width) + rm.c * (rb.y + rb.height) + rm.e, y: rm.b * (rb.x + rb.width) + rm.d * (rb.y + rb.height) + rm.f };
+      var rbox = { x: Math.min(c1.x, c2.x) - 4, y: Math.min(c1.y, c2.y) - 4, w: Math.abs(c2.x - c1.x) + 8, h: Math.abs(c2.y - c1.y) + 8 };
+      tags.push(rbox);
+    }
+    });
+    chart.querySelectorAll(".pin circle.outer").forEach(function (pin) {
       var pb = pin.getBBox();
       var tr = pin.parentNode.transform.baseVal.consolidate();
       var m = tr ? tr.matrix : { e: 0, f: 0 };
       var box = { x: m.e + pb.x - 4, y: m.f + pb.y - 4, w: pb.width + 8, h: pb.height + 8 };
       tags.push(box);
       lines.push(box);
+    });
+    /* The zoom buttons sit over the chart; the tag stays clear of them. */
+    var barEl = svg && svg.parentNode && svg.parentNode.querySelector(".lake-zoom");
+    if (barEl && chart.getScreenCTM && chart.getScreenCTM()) {
+      var br = barEl.getBoundingClientRect();
+      if (br.width && br.height) {
+        var inv = chart.getScreenCTM().inverse();
+        var p1 = svg.createSVGPoint(); p1.x = br.left - 4; p1.y = br.top - 4;
+        var p2 = svg.createSVGPoint(); p2.x = br.right + 4; p2.y = br.bottom + 4;
+        var q1 = p1.matrixTransform(inv), q2 = p2.matrixTransform(inv);
+        tags.push({ x: Math.min(q1.x, q2.x), y: Math.min(q1.y, q2.y), w: Math.abs(q2.x - q1.x), h: Math.abs(q2.y - q1.y) });
+      }
     }
     return { tags: tags, lines: lines };
   }
@@ -390,8 +641,8 @@
     var bestScore = 1e12;
     var cx = target.x + target.w / 2;
     var cy = target.y + target.h / 2;
-    for (var y = limit.y; y <= limit.y + limit.h - th; y += 10) {
-      for (var x = limit.x; x <= limit.x + limit.w - tw; x += 10) {
+    for (var y = limit.y; y <= limit.y + limit.h - th; y += 10 * curKK) {
+      for (var x = limit.x; x <= limit.x + limit.w - tw; x += 10 * curKK) {
         var box = { x: x, y: y, w: tw, h: th };
         if (hitsBox(box, blocked.tags) || hitsBox(box, [target])) continue;
         var a = edgePoint(target, x + tw / 2, y + th / 2);
@@ -453,10 +704,6 @@
     return { x: m.e + pb.x, y: m.f + pb.y, width: pb.width, height: pb.height };
   }
 
-  function overlaps(x, y, w, h, x2, y2, w2, h2) {
-    return x < x2 + w2 && x + w > x2 && y < y2 + h2 && y + h > y2;
-  }
-
   function padHits(svg) {
     var box = svg.getBoundingClientRect();
     if (!box.width) return;
@@ -485,26 +732,50 @@
       r.setAttribute("fill", "transparent");
       a.insertBefore(r, a.firstChild);
     });
-    var pin = svg.querySelector(".pin");
-    if (pin && !pin.querySelector(".pin-hit")) {
+    svg.querySelectorAll(".pin").forEach(function (pin) {
+      if (pin.querySelector(".pin-hit")) return;
       var hit = document.createElementNS(ns, "circle");
       hit.setAttribute("class", "pin-hit");
       hit.setAttribute("r", String(need / 2));
       hit.setAttribute("fill", "transparent");
       pin.insertBefore(hit, pin.firstChild);
-    }
+    });
   }
 
-  function addPin(fig, view, chart, svg) {
+  /* A page can carry up to three sales: data-pin-*, data-pin2-*, data-pin3-*. */
+  function pinSpecs(fig) {
+    var out = [];
+    ["pin", "pin2", "pin3"].forEach(function (p) {
+      var x = fig.getAttribute("data-" + p + "-x");
+      var y = fig.getAttribute("data-" + p + "-y");
+      var addr = String(fig.getAttribute("data-" + p + "-addr") || "").replace(/^\s*\d+[A-Za-z]?\s+/, ""); /* house rule: street name only, never the house number */
+      var town = fig.getAttribute("data-" + p + "-town") || "";
+      if (!x || !y || !(addr || town)) return;
+      out.push({
+        id: p, x: parseFloat(x), y: parseFloat(y), addr: addr, town: town,
+        sold: fig.getAttribute("data-" + p + "-sold") || "",
+        price: fig.getAttribute("data-" + p + "-price") || ""
+      });
+    });
+    return out;
+  }
+
+  function overlaps(a, b, pad) {
+    pad = pad || 0;
+    return a.left < b.right + pad && a.right > b.left - pad && a.top < b.bottom + pad && a.bottom > b.top - pad;
+  }
+
+  function addPin(spec, view, chart, svg) {
     var ns = "http://www.w3.org/2000/svg";
-    var x = parseFloat(fig.getAttribute("data-pin-x") || "0");
-    var y = parseFloat(fig.getAttribute("data-pin-y") || "0");
+    var x = spec.x;
+    var y = spec.y;
     var g = document.createElementNS(ns, "g");
     g.setAttribute("class", "pin");
     g.setAttribute("transform", "translate(" + x + " " + y + ")");
     g.setAttribute("role", "button");
     g.setAttribute("tabindex", "0");
-    var label = fig.getAttribute("data-pin-addr") + ", " + (fig.getAttribute("data-pin-town") || "");
+    g.setAttribute("data-pin", spec.id);
+    var label = [spec.addr, spec.town].filter(Boolean).join(", ") + (spec.sold ? ", sold " + spec.sold : "") + (spec.price ? ", " + spec.price : "");
     g.setAttribute("aria-label", label);
     var outer = document.createElementNS(ns, "circle");
     outer.setAttribute("class", "outer");
@@ -519,27 +790,120 @@
     card.className = "lake-pin-card";
     card.hidden = true;
     function esc(s) { return String(s || "").replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
-    card.innerHTML = "<button type=\"button\" class=\"x\" aria-label=\"Close\">×</button><p>" + esc(fig.getAttribute("data-pin-addr")) + "</p><p>" + esc(fig.getAttribute("data-pin-town")) + "</p><p>Sold " + esc(fig.getAttribute("data-pin-sold")) + "</p><p class=\"price\">" + esc(fig.getAttribute("data-pin-price")) + "</p>";
+    card.setAttribute("data-pin", spec.id);
+    card.innerHTML = "<button type=\"button\" class=\"x\" aria-label=\"Close\">×</button>" + (spec.addr ? "<p>" + esc(spec.addr) + "</p>" : "") + (spec.town ? "<p>" + esc(spec.town) + "</p>" : "") + (spec.sold ? "<p>Sold " + esc(spec.sold) + "</p>" : "") + (spec.price ? "<p class=\"price\">" + esc(spec.price) + "</p>" : "");
     view.appendChild(card);
+    /* The card opens beside the pin, on the side that keeps the You are here tag, the other pins and the zoom buttons in view. */
     function place() {
       var pr = g.getBoundingClientRect();
       var vr = view.getBoundingClientRect();
-      var left = pr.left - vr.left - card.offsetWidth - 10;
-      var top = pr.top - vr.top - 4;
-      if (left < 8) left = pr.right - vr.left + 10;
-      if (top < 8) top = 8;
-      if (top + card.offsetHeight > vr.height - 8) top = Math.max(8, vr.height - card.offsetHeight - 8);
-      card.style.left = left + "px";
-      card.style.top = top + "px";
+      var cw = card.offsetWidth, ch = card.offsetHeight, gap = 10;
+      var keep = [];
+      view.querySelectorAll(".here-tag, text.here, .lake-zoom").forEach(function (el) {
+        if (el.style && el.style.display === "none") return;
+        var r = el.getBoundingClientRect();
+        if (r.width && r.height) keep.push(r);
+      });
+      view.querySelectorAll(".pin").forEach(function (el) {
+        if (el !== g) keep.push(el.getBoundingClientRect());
+      });
+      var midY = pr.top - vr.top + pr.height / 2 - ch / 2;
+      var midX = pr.left - vr.left + pr.width / 2 - cw / 2;
+      var tries = [
+        { left: pr.left - vr.left - cw - gap, top: pr.top - vr.top - 4 },
+        { left: pr.right - vr.left + gap, top: pr.top - vr.top - 4 },
+        { left: pr.left - vr.left - cw - gap, top: midY },
+        { left: pr.right - vr.left + gap, top: midY },
+        { left: midX, top: pr.bottom - vr.top + gap },
+        { left: midX, top: pr.top - vr.top - ch - gap },
+        { left: pr.left - vr.left - cw - gap, top: pr.bottom - vr.top - ch + 4 },
+        { left: pr.right - vr.left + gap, top: pr.bottom - vr.top - ch + 4 }
+      ];
+      function clampBox(c) {
+        var l = Math.min(Math.max(8, c.left), vr.width - cw - 8);
+        var tp = Math.min(Math.max(8, c.top), vr.height - ch - 8);
+        return { left: l, top: tp };
+      }
+      /* Names on screen: the card avoids bay names first, then lake and town names. */
+      var names = [];
+      chart.querySelectorAll("text:not(.here)").forEach(function (t) {
+        if (t.classList.contains("is-under")) return;
+        if (t.classList.contains("minor") && !t.classList.contains("is-open")) return;
+        var r = t.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var w = t.classList.contains("bay") ? 1000 : (t.classList.contains("town") ? 60 : 200);
+        names.push({ r: { left: r.left, top: r.top, right: r.right, bottom: r.bottom }, w: w });
+      });
+      /* The plate's own title, compass and scale are kept clear where there is room. */
+      svg.querySelectorAll("text").forEach(function (t) {
+        if (chart.contains(t)) return;
+        var r = t.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        names.push({ r: { left: r.left, top: r.top, right: r.right, bottom: r.bottom }, w: 30 });
+      });
+      function nameCost(box) {
+        var cost = 0;
+        for (var n = 0; n < names.length; n++) if (overlaps(box, names[n].r, 1)) cost += names[n].w;
+        return cost;
+      }
+      function hardClear(box, pad) {
+        if (overlaps(box, pr, 4)) return false;
+        for (var k = 0; k < keep.length; k++) if (overlaps(box, keep[k], pad)) return false;
+        return true;
+      }
+      var pick = null, fallback = null, bestCost = 1e12;
+      var pcx = pr.left + pr.width / 2, pcy = pr.top + pr.height / 2;
+      function consider(c) {
+        var box = { left: vr.left + c.left, top: vr.top + c.top, right: vr.left + c.left + cw, bottom: vr.top + c.top + ch };
+        if (!hardClear(box, 6)) return;
+        var dist = Math.hypot((box.left + box.right) / 2 - pcx, (box.top + box.bottom) / 2 - pcy);
+        var cost = nameCost(box) + dist * 0.1;
+        if (cost < bestCost) { bestCost = cost; pick = c; }
+      }
+      for (var i = 0; i < tries.length; i++) {
+        var c = clampBox(tries[i]);
+        var box0 = { left: vr.left + c.left, top: vr.top + c.top, right: vr.left + c.left + cw, bottom: vr.top + c.top + ch };
+        if (overlaps(box0, pr, 4)) continue;
+        if (!fallback) fallback = c;
+        consider(c);
+      }
+      if (!pick || bestCost >= 60) {
+        for (var top = 8; top <= vr.height - ch - 8; top += 8) {
+          for (var left = 8; left <= vr.width - cw - 8; left += 8) consider({ left: left, top: top });
+        }
+      }
+      pick = pick || fallback || clampBox(tries[0]);
+      card.style.left = pick.left + "px";
+      card.style.top = pick.top + "px";
+    }
+    /* On phone widths the card is a slim strip just under the chart frame, so it covers no names, compass, scale or buttons. */
+    var fig = view.parentNode;
+    function phone() { return Math.min(window.innerWidth, document.documentElement.clientWidth || window.innerWidth) <= 430; }
+    function shutOthers() {
+      document.querySelectorAll(".lake-pin-card").forEach(function (c) { if (c !== card) c.hidden = true; });
     }
     function open(e) {
       if (e) { e.preventDefault(); e.stopPropagation(); }
-      card.hidden = false;
-      place();
+      shutOthers();
+      if (phone()) {
+        if (card.parentNode !== fig.parentNode) fig.parentNode.insertBefore(card, fig.nextSibling);
+        card.classList.add("is-docked");
+        card.style.left = ""; card.style.top = "";
+        card.hidden = false;
+        var cr = card.getBoundingClientRect();
+        if (cr.bottom > window.innerHeight - 8) window.scrollBy(0, cr.bottom - window.innerHeight + 12);
+      } else {
+        if (card.parentNode !== view) view.appendChild(card);
+        card.classList.remove("is-docked");
+        card.hidden = false;
+        place();
+      }
+      if (svg._declutter) svg._declutter();
     }
     function shut(e) {
       if (e) e.stopPropagation();
       card.hidden = true;
+      if (svg._declutter) svg._declutter();
     }
     g.addEventListener("click", open);
     g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") open(e); });
@@ -548,6 +912,7 @@
       if (card.hidden) return;
       if (e.target.closest && (e.target.closest(".pin") || e.target.closest(".lake-pin-card"))) return;
       card.hidden = true;
+      if (svg._declutter) svg._declutter();
     });
   }
 
@@ -582,7 +947,7 @@
     var hint = document.createElement("p");
     hint.className = "lake-zoom-hint";
     var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-    hint.textContent = coarse ? "Pinch or tap + for more bays" : "Scroll or click + for more bays";
+    hint.textContent = coarse ? "Pinch or tap + for more bays" : "Pinch or click + for more bays";
     view.appendChild(bar);
     view.appendChild(hint);
     function userPoint(el, clientX, clientY) {
@@ -616,7 +981,8 @@
     function matrix() {
       clampPan();
       chart.setAttribute("transform", "matrix(" + scale + " 0 0 " + scale + " " + tx + " " + ty + ")");
-      view.style.touchAction = scale > 1.02 ? "none" : "pan-y";
+      svg._scale = scale;
+      view.style.touchAction = scale > 1.04 ? "none" : "pan-y";
       fig.classList.toggle("is-zoomed", scale > 1.05);
       if (scale > 1.05) hint.classList.add("is-gone");
     }
@@ -633,8 +999,151 @@
       }
       svg._hereLimit = limit;
       if (svg._seatHere) svg._seatHere(limit);
+      declutter();
+      updateScale();
     }
+    /* Names open with zoom. Level 0 is the whole lake; each level lets a smaller set of real names in.
+       A name opens only when it is on screen, clear of other names, pins, You are here, an open card and the buttons. */
+    function levelNow() { return scale >= 2.8 ? 3 : scale >= 1.9 ? 2 : scale >= 1.3 ? 1 : 0; }
+    function sbox(el) {
+      var r = el.getBoundingClientRect();
+      return { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
+    }
+    function segCrossesBox(a, b, r) {
+      function inside(p) { return p.x > r.left && p.x < r.right && p.y > r.top && p.y < r.bottom; }
+      if (inside(a) || inside(b)) return true;
+      var e = [[r.left, r.top, r.right, r.top], [r.right, r.top, r.right, r.bottom], [r.left, r.bottom, r.right, r.bottom], [r.left, r.top, r.left, r.bottom]];
+      for (var i = 0; i < 4; i++) if (segsCross(a.x, a.y, b.x, b.y, e[i][0], e[i][1], e[i][2], e[i][3])) return true;
+      return false;
+    }
+    function declutter() {
+      var on = scale > 1.02;
+      var br = bar.getBoundingClientRect();
+      var ctm = svg.getScreenCTM();
+      var chartCtm = chart.getScreenCTM();
+      if (!ctm || !chartCtm) return;
+      var ppu = chartCtm.a;
+      var fr = { left: ctm.a * W.x + ctm.e, top: ctm.d * W.y + ctm.f, right: ctm.a * (W.x + W.w) + ctm.e, bottom: ctm.d * (W.y + W.h) + ctm.f };
+      function isClipped(r, pad) {
+        pad = pad == null ? 0.75 : pad;
+        if (!r.width) return true;
+        return r.left < fr.left - pad || r.right > fr.right + pad || r.top < fr.top - pad || r.bottom > fr.bottom + pad;
+      }
+      /* Zoomed in, the compass medallion covers the lake under the N; names stay off it. */
+      var capEl = svg.querySelector(".rose-cap");
+      var capR = null;
+      if (scale > 1.05 && capEl) {
+        var cb = capEl.getBoundingClientRect();
+        if (cb.width) capR = { left: cb.left - 1, top: cb.top - 1, right: cb.right + 1, bottom: cb.bottom + 1 };
+      }
+      function inCap(r) { return !!capR && overlaps(r, capR, 0); }
+      var majors = chart.querySelectorAll("text:not(.minor):not(.here)");
+      for (var m = 0; m < majors.length; m++) {
+        var mr = majors[m].getBoundingClientRect();
+        var hide = isClipped(mr, 0.75);
+        if (!hide && br.width) hide = overlaps(mr, br, 3);
+        if (!hide && inCap(mr)) hide = true;
+        majors[m].classList.toggle("is-under", hide);
+      }
+      chart.querySelectorAll("a.nav").forEach(function (a) {
+        var ts = a.querySelectorAll("text:not(.minor):not(.here)");
+        var any = false;
+        ts.forEach(function (t) { if (t.classList.contains("is-under")) any = true; });
+        if (any) ts.forEach(function (t) { t.classList.add("is-under"); });
+      });
+      var lv = levelNow();
+      svg.setAttribute("data-level", String(lv));
+      var block = [];
+      chart.querySelectorAll("text:not(.minor):not(.here):not(.is-under)").forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.width) block.push({ left: r.left - 1, top: r.top - 1, right: r.right + 1, bottom: r.bottom + 1 });
+      });
+      chart.querySelectorAll(".town-dot").forEach(function (el) { block.push(sbox(el)); });
+      chart.querySelectorAll(".pin circle.outer").forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        block.push({ left: r.left - 4, top: r.top - 4, right: r.right + 4, bottom: r.bottom + 4 });
+      });
+      var hereBg = chart.querySelector(".here-tag");
+      if (hereBg && hereBg.style.display !== "none") {
+        block.push(sbox(hereBg));
+        var ht = chart.querySelector("text.here");
+        if (ht) block.push(sbox(ht));
+      }
+      view.querySelectorAll(".lake-pin-card").forEach(function (c) { if (!c.hidden) block.push(sbox(c)); });
+      if (br.width) block.push({ left: br.left - 3, top: br.top - 3, right: br.right + 3, bottom: br.bottom + 3 });
+      var seg = null;
+      var hl = chart.querySelector(".here-line");
+      if (hl && hereBg && hereBg.style.display !== "none") {
+        var nums = (hl.getAttribute("points") || "").trim().split(/[\s,]+/).map(Number);
+        var lc = hl.getScreenCTM();
+        if (nums.length >= 4 && lc) {
+          seg = [0, 2].map(function (i) {
+            var pt = svg.createSVGPoint(); pt.x = nums[i]; pt.y = nums[i + 1];
+            var q = pt.matrixTransform(lc); return { x: q.x, y: q.y };
+          });
+        }
+      }
+      var minors = Array.prototype.slice.call(chart.querySelectorAll("text.minor"));
+      minors.sort(function (a, b) { return (+a.getAttribute("data-tier") || 9) - (+b.getAttribute("data-tier") || 9); });
+      var opened = [];
+      minors.forEach(function (el) {
+        var tier = +el.getAttribute("data-tier") || 9;
+        var want = tier <= lv;
+        if (want) {
+          /* Names stay about 11 screen pixels tall once the chart is zoomed, whatever the screen size. */
+          var base = +el.getAttribute("data-fs") || 10;
+          var fs = Math.min(15, Math.max(base, 11 / ppu));
+          /* A name that must sit wholly on a thin water (Libbs Lake) keeps its size and shows only once it is big enough to read. */
+          var fitOnly = el.hasAttribute("data-fit");
+          if (fitOnly) fs = base;
+          el.setAttribute("font-size", String(Math.round(fs * 10) / 10));
+          el.style.strokeWidth = String(Math.round(fs * (fitOnly ? 0.14 : 0.24) * 10) / 10);
+          var r = el.getBoundingClientRect();
+          var box = { left: r.left - 1.5, top: r.top - 1.5, right: r.right + 1.5, bottom: r.bottom + 1.5 };
+          if (fitOnly && fs * ppu < 7.4) want = false;
+          want = want && r.width > 0 && r.left >= fr.left && r.right <= fr.right && r.top >= fr.top && r.bottom <= fr.bottom;
+          if (want && inCap(box)) want = false;
+          for (var i = 0; want && i < block.length; i++) if (overlaps(box, block[i], 0)) want = false;
+          for (var j = 0; want && j < opened.length; j++) if (overlaps(box, opened[j], 0)) want = false;
+          if (want && seg && segCrossesBox(seg[0], seg[1], box)) want = false;
+          if (want) opened.push(box);
+        }
+        el.classList.toggle("is-open", want);
+      });
+    }
+    /* The scale bar is true. The chart's own coordinates run about 62 units to the mile
+       (a degree of longitude is 3009.7 units, about 48.9 miles here; a degree of latitude is 4328 units, about 69.1 miles).
+       The bar re-measures itself at every zoom, and picks a round distance that fits. */
+    var UNITS_PER_MILE = 62;
+    var scaleG = svg.querySelector(".scale");
+    function updateScale() {
+      if (!scaleG) return;
+      var rects = scaleG.querySelectorAll("rect");
+      var nums = scaleG.querySelectorAll("text:not(.scale-label)");
+      var title = scaleG.querySelector("text.scale-label");
+      if (rects.length < 2 || nums.length < 3) return;
+      var ppm = UNITS_PER_MILE * scale;
+      var steps = [2, 1, 0.5, 0.25, 0.1];
+      var maxBar = 140;
+      var seg = steps[steps.length - 1];
+      for (var i = 0; i < steps.length; i++) { if (steps[i] * ppm * 2 <= maxBar) { seg = steps[i]; break; } }
+      var w = seg * ppm;
+      function fmt(m) { return m === 0.25 ? "\u00BC" : m === 0.5 ? "\u00BD" : m === 0.75 ? "\u00BE" : m === 0.1 ? "0.1" : m === 0.2 ? "0.2" : String(m); }
+      rects[0].setAttribute("width", String(Math.round(w * 10) / 10));
+      rects[1].setAttribute("x", String(Math.round(w * 10) / 10));
+      rects[1].setAttribute("width", String(Math.round(w * 10) / 10));
+      nums[0].setAttribute("x", "0"); nums[0].textContent = "0";
+      nums[1].setAttribute("x", String(Math.round(w * 10) / 10)); nums[1].textContent = fmt(seg);
+      nums[2].setAttribute("x", String(Math.round(w * 20) / 10)); nums[2].textContent = fmt(seg * 2);
+      if (title) title.setAttribute("x", String(Math.round(w * 10) / 10));
+    }
+    svg._declutter = declutter;
+    function clearBar() { declutter(); }
     function apply() {
+      settle();
+    }
+    function endZoom() {
+      if (scale <= 1.04) { scale = 1; tx = 0; ty = 0; }
       settle();
     }
     /* One matrix: scale about 0,0 then translate. The chart point under the pointer stays put. */
@@ -679,13 +1188,36 @@
     });
     view.addEventListener("dblclick", function (e) {
       e.preventDefault();
+      if (e.target && e.target.closest && e.target.closest(".lake-zoom, .lake-pin-card, .pin")) return;
       if (Date.now() - touchZoomAt < 700) return;
       zoomAt(Math.min(4, scale * 1.6), e.clientX, e.clientY);
     });
+    /* A normal two-finger trackpad scroll or mouse wheel must always move the page,
+       at full view and while zoomed. Only a pinch (ctrlKey/metaKey wheel, Safari
+       gesture events, or two-finger touch) zooms, plus the + / − / reset buttons.
+       Safari can fire both a gesture pinch and a ctrl+wheel; if a gesture is already
+       in progress, ignore the wheel so the scale does not jump. */
+    var wheelSettle = null;
     view.addEventListener("wheel", function (e) {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      if (gestureOn) return;
       e.preventDefault();
       hint.classList.add("is-gone");
-      zoomBy(e.deltaY > 0 ? 0.88 : 1.14, e.clientX, e.clientY);
+      var dy = e.deltaY;
+      if (e.deltaMode === 1) dy *= 16;
+      if (e.deltaMode === 2) dy *= 80;
+      var factor = Math.exp(-dy * 0.008);
+      if (factor > 1.25) factor = 1.25;
+      if (factor < 0.8) factor = 0.8;
+      var next = Math.min(4, Math.max(1, scale * factor));
+      var u = userPoint(chart, e.clientX, e.clientY);
+      var root = userPoint(svg, e.clientX, e.clientY);
+      tx = root.x - u.x * next;
+      ty = root.y - u.y * next;
+      scale = next;
+      matrix();
+      if (wheelSettle) clearTimeout(wheelSettle);
+      wheelSettle = setTimeout(function () { wheelSettle = null; endZoom(); }, 90);
     }, { passive: false });
     function dist(a, b) {
       var dx = a.clientX - b.clientX, dy = a.clientY - b.clientY;
@@ -717,7 +1249,7 @@
       gestureOn = null;
       pinch = null;
       drag = null;
-      settle();
+      endZoom();
     }, { passive: false });
     /* A mouse can still drag the map once it is zoomed. A real thumb scrolls the page
        itself (pan-y). A synthetic finger, which the browser will not scroll, follows
@@ -763,7 +1295,7 @@
       if (pan) { pan = null; settle(); }
     });
     view.addEventListener("touchstart", function (e) {
-      if (e.touches.length === 1 && lastXY && Date.now() - lastTap < 300) {
+      if (e.touches.length === 1 && lastXY && Date.now() - lastTap < 300 && !(e.target && e.target.closest && e.target.closest(".lake-zoom, .lake-pin-card, .pin"))) {
         var start = e.touches[0];
         if (Math.hypot(start.clientX - lastXY.x, start.clientY - lastXY.y) < 28 && e.cancelable) e.preventDefault();
       }
@@ -820,13 +1352,13 @@
           return;
         }
         pinchLift = false;
-        settle();
+        endZoom();
         return;
       }
       if (pinchLift) {
         pinchLift = false;
         drag = null;
-        if (e.touches.length === 0) settle();
+        if (e.touches.length === 0) endZoom();
         return;
       }
       if (drag) {
@@ -841,6 +1373,12 @@
       }
       if (e.touches.length > 0) return;
       if (!e.changedTouches || !e.changedTouches.length) return;
+      /* Quick taps on the zoom buttons, a pin or its card are not a double-tap on the map. */
+      if (e.target && e.target.closest && e.target.closest(".lake-zoom, .lake-pin-card, .pin")) {
+        lastTap = 0;
+        lastXY = null;
+        return;
+      }
       var t = e.changedTouches[0];
       var now = Date.now();
       if (lastXY && now - lastTap < 300 && Math.hypot(t.clientX - lastXY.x, t.clientY - lastXY.y) < 28) {
