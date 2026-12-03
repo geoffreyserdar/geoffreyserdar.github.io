@@ -24,7 +24,7 @@ Names open with the zoom. The whole lake keeps the major names that fit. Zooming
 
 The scale of miles is a true scale of what is on screen. It is drawn on the plate, not inside the zooming map, and the bar and numbers change with the zoom (about 62 chart units to the mile). At full view it reads 0–1–2. Closer in it steps down to halves and quarters.
 
-The zoom buttons are 36-pixel parchment boxes with an 8-pixel gap between them and about 12 pixels of air from the frame. The tap target on each button is 44 pixels.
+Each zoom control is a 44-pixel tap target. The parchment plate drawn inside it is 36 pixels, with an 8-pixel gap between plates and about 12 pixels of air from the frame.
 
 ## Optional sale pin
 

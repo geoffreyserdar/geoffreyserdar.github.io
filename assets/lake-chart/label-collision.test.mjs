@@ -339,8 +339,50 @@ for (const pagePath of list) {
       await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
       const zoomed = await page.evaluate(measure);
       if (!zoomed.detail) fail(pagePath + " @" + width + " zoom did not reveal smaller bays");
-      if (focus === "bays" && !zoomed.labels.some((l) => l.cls === "town")) fail(pagePath + " @" + width + " zoom did not bring town names back");
-      if (focus === "towns" && !zoomed.labels.some((l) => l.cls === "bay")) fail(pagePath + " @" + width + " zoom did not bring bay names back");
+      /* Two + clicks zoom to the center of the plate. Town names sit on the rim, so at
+         this depth every town is outside the frame, and a name the frame would cut stays
+         hidden. That is the chart, not a missed label. Fail only when a quiet name is
+         fully on the plate, clear of the buttons, the tag and the compass, and still hidden. */
+      const hidden = await page.evaluate(() => {
+        const svg = document.querySelector(".lake-chart svg");
+        const win = svg.querySelector("#mapwindow rect");
+        const ctm = svg.getScreenCTM();
+        if (!win || !ctm) return [];
+        const fr = {
+          left: ctm.a * +win.getAttribute("x") + ctm.e,
+          top: ctm.d * +win.getAttribute("y") + ctm.f,
+          right: ctm.a * (+win.getAttribute("x") + +win.getAttribute("width")) + ctm.e,
+          bottom: ctm.d * (+win.getAttribute("y") + +win.getAttribute("height")) + ctm.f
+        };
+        const bar = document.querySelector(".lake-zoom").getBoundingClientRect();
+        const tag = svg.querySelector(".here-tag");
+        const here = svg.querySelector("text.here");
+        const cap = svg.querySelector(".rose-cap");
+        function boxOf(el) {
+          if (!el || getComputedStyle(el).display === "none") return null;
+          const r = el.getBoundingClientRect();
+          return r.width ? r : null;
+        }
+        const blocks = [boxOf(tag), boxOf(here), boxOf(cap)].filter(Boolean);
+        if (bar.width) blocks.push({ left: bar.left - 3, right: bar.right + 3, top: bar.top - 3, bottom: bar.bottom + 3, width: bar.width });
+        function hits(a, b) {
+          return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+        }
+        const focus = document.querySelector(".lake-chart").getAttribute("data-focus") || "";
+        const cls = focus === "bays" ? "town" : focus === "towns" ? "bay" : "";
+        if (!cls) return [];
+        const bad = [];
+        svg.querySelectorAll("#chart text." + cls).forEach((n) => {
+          if (n.classList.contains("minor") || n.closest("a.is-here")) return;
+          const r = n.getBoundingClientRect();
+          if (!r.width) return;
+          const inside = r.left >= fr.left + 0.75 && r.right <= fr.right - 0.75 && r.top >= fr.top + 0.75 && r.bottom <= fr.bottom - 0.75;
+          if (!inside || blocks.some((b) => hits(r, b))) return;
+          if (parseFloat(getComputedStyle(n).opacity) <= 0.5) bad.push(n.textContent);
+        });
+        return bad;
+      });
+      if (hidden.length) fail(pagePath + " @" + width + " zoom hid " + hidden.join(", ") + " inside the frame");
       const zitems = zoomed.pin ? zoomed.labels.concat([zoomed.pin]) : zoomed.labels;
       for (let i = 0; i < zitems.length; i++) {
         for (let j = i + 1; j < zitems.length; j++) {
@@ -435,13 +477,44 @@ async function checkZoomAnchor(browser, port) {
     if (drift > 6) fail("pinch at " + name + " drifted " + drift.toFixed(1) + "px");
   }
   await page.evaluate(() => document.querySelector(".lake-zoom button[data-z=reset]").click());
-  const wx = spots[2][1];
-  const wy = spots[2][2];
-  const wbefore = await under(wx, wy);
-  await page.mouse.move(wx, wy);
+  /* A plain wheel scrolls the page. It must not zoom. The scroll itself is animated,
+     so wait until it stops, then bring the chart back before the pinch check. */
+  await page.mouse.move(spots[2][1], spots[2][2]);
   for (let i = 0; i < 3; i++) await page.mouse.wheel({ deltaY: -100 });
+  let prevScroll = null;
+  for (let i = 0; i < 20; i++) {
+    const y = await page.evaluate(() => window.scrollY);
+    if (y === prevScroll) break;
+    prevScroll = y;
+    await new Promise((r) => setTimeout(r, 40));
+  }
+  const plain = await page.evaluate(() => {
+    const chart = document.querySelector("#chart");
+    const tr = chart.transform.baseVal.consolidate();
+    const m = tr ? tr.matrix : { a: 1, e: 0, f: 0 };
+    return { scale: m.a, tx: Math.abs(m.e), ty: Math.abs(m.f) };
+  });
+  if (Math.abs(plain.scale - 1) > 0.02 || plain.tx > 1 || plain.ty > 1) fail("plain wheel zoomed or grabbed the map");
+  await page.evaluate(() => document.querySelector(".lake-chart").scrollIntoView({ block: "center" }));
+  prevScroll = null;
+  for (let i = 0; i < 20; i++) {
+    const y = await page.evaluate(() => window.scrollY);
+    if (y === prevScroll) break;
+    prevScroll = y;
+    await new Promise((r) => setTimeout(r, 40));
+  }
+  const spot = await page.evaluate(() => {
+    const r = document.querySelector(".lake-chart svg").getBoundingClientRect();
+    return { x: r.left + r.width * 0.82, y: r.top + r.height * 0.32 };
+  });
+  await page.mouse.move(spot.x, spot.y);
+  const wbefore = await under(spot.x, spot.y);
+  await page.keyboard.down("Control");
+  for (let i = 0; i < 3; i++) await page.mouse.wheel({ deltaY: -100 });
+  await page.keyboard.up("Control");
+  await new Promise((r) => setTimeout(r, 150));
   const wafter = await screenOf(wbefore.ux, wbefore.uy);
-  if (Math.hypot(wafter.x - wx, wafter.y - wy) > 6) fail("wheel zoom drifted off the cursor");
+  if (Math.hypot(wafter.x - spot.x, wafter.y - spot.y) > 6) fail("pinch zoom drifted off the cursor");
   await page.evaluate(() => {
     const out = document.querySelector(".lake-zoom button[data-z=out]");
     out.click(); out.click(); out.click(); out.click(); out.click();

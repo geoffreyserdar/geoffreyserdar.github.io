@@ -7,8 +7,9 @@
   .lake-chart-slot .lake-chart-cap,.lake-chart-slot .lake-chart-places{padding-left:16px;padding-right:16px}
   .wrap > .lake-chart{width:calc(100% + 44px);max-width:none;max-height:none;margin-left:-22px;margin-right:-22px}
 }
-.lake-chart text.minor{opacity:0;transition:opacity .25s ease;pointer-events:none}
-.lake-chart svg text.minor.is-open{opacity:1}
+/* Names ease in. They snap off, so a closing name never fades across You are here. */
+.lake-chart text.minor{opacity:0;pointer-events:none}
+.lake-chart svg text.minor.is-open{opacity:1;transition:opacity .25s ease}
 .lake-chart[data-focus="bays"] .town,.lake-chart[data-focus="bays"] .town-dot{opacity:.82}
 .lake-chart[data-focus="towns"] .bay{opacity:.38}
 .lake-chart[data-focus="bays"] a.is-here .town,.lake-chart[data-focus="bays"] a.is-here .town-dot,.lake-chart[data-focus="towns"] a.is-here .bay{opacity:1}
@@ -54,9 +55,9 @@ details.lake-chart-places li span{color:#8A7B62}
 .lake-pin-card.is-docked .price{margin-top:0}
 .lake-pin-card .price{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-size:18px;font-weight:600;letter-spacing:.02em;margin-top:2px}
 .lake-pin-card .x{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:transparent;color:#24382F;font:600 18px/30px Inter,sans-serif;text-align:right;padding:0 9px 14px 0;box-sizing:border-box;cursor:pointer}
-.lake-zoom{position:absolute;z-index:3;right:12px;bottom:12px;display:flex;flex-direction:column;align-items:center;gap:8px}
-.lake-zoom button{position:relative;width:36px;height:36px;box-sizing:border-box;border:0;border-radius:2px;background:transparent;color:#24382F;font:600 17px/1 "Cormorant Garamond",Georgia,"Times New Roman",serif;cursor:pointer;padding:0;display:grid;place-items:center}
-.lake-zoom button::before{content:"";position:absolute;inset:-4px}
+/* The control is the 44px target. The plate inside stays 36px, 8px apart, 12px from the frame. */
+.lake-zoom{position:absolute;z-index:3;right:8px;bottom:8px;display:flex;flex-direction:column;align-items:center;gap:0}
+.lake-zoom button{position:relative;width:44px;height:44px;box-sizing:border-box;border:0;border-radius:2px;background:transparent;color:#24382F;font:600 17px/1 "Cormorant Garamond",Georgia,"Times New Roman",serif;cursor:pointer;padding:0;display:grid;place-items:center}
 .lake-zoom button span{width:36px;height:36px;display:grid;place-items:center;box-sizing:border-box;border:1px solid #24382F;border-radius:3px;background:#FAF7EF;box-shadow:0 1px 0 rgba(36,56,47,.28);pointer-events:none}
 .lake-zoom button:focus-visible{outline:2px solid #8C3A2A;outline-offset:2px}
 .lake-zoom-hint{position:absolute;z-index:3;right:64px;top:76.8%;margin:0;max-width:none;white-space:nowrap;text-align:right;pointer-events:none;font:italic 500 13px/1.2 "Cormorant Garamond",Georgia,"Times New Roman",serif;color:#24382F;background:rgba(247,241,228,.92);padding:2px 8px}
