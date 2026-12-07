@@ -26,6 +26,7 @@ This site has one page per Lake Minnetonka town, local guides, short explainer t
 - [Excelsior](https://geoffreyserdar.com/excelsior/)
 - [City of Minnetonka](https://geoffreyserdar.com/minnetonka/)
 - [Victoria](https://geoffreyserdar.com/victoria/)
+- [Lake Virginia, Victoria](https://geoffreyserdar.com/lake-virginia/)
 - [Greenwood](https://geoffreyserdar.com/greenwood/)
 - [Minnetrista](https://geoffreyserdar.com/minnetrista/)
 - [Shorewood](https://geoffreyserdar.com/shorewood/)

@@ -55,6 +55,16 @@
     if (a._trace !== undefined) return a._trace;
     a._trace = null;
     var poly = a.querySelector(".bay-water");
+    /* A lake drawn from its own outline (Lake Virginia) traces that outline; it is not part of #water. */
+    if (poly && a.hasAttribute("data-own-shore")) {
+      var own = poly.cloneNode(false);
+      own.setAttribute("class", "bay-trace");
+      own.setAttribute("pointer-events", "none");
+      own.setAttribute("aria-hidden", "true");
+      a.insertBefore(own, poly.nextSibling);
+      a._trace = own;
+      return own;
+    }
     var water = svg.querySelector("#water");
     var defs = svg.querySelector("defs");
     if (!poly || !water || !defs) return null;
@@ -351,12 +361,15 @@
     var rx1 = (bb ? bb.x + bb.w : cx) + reachPad;
     var ry1 = (bb ? bb.y + bb.h : cy) + reachPad;
     var step = 4 * kk;
+    var tinyLake = !!(bb && hereWater.closest("a") && hereWater.closest("a").hasAttribute("data-own-shore") && (bb.w < tw || bb.h < th));
     var best = null, bestScore = 1e12;
     for (var top = ry0; top <= ry1; top += step) {
       for (var left = rx0; left <= rx1; left += step) {
         var box = { x: left, y: top, w: tw, h: th };
         if (!boxFits(box, limit)) continue;
         if (hitsBox(box, blocked.tags) || hitsBox(box, [target])) continue;
+        /* A small lake (Lake Virginia) is smaller than its own tag: the tag sits beside it and points in, never on top of it. */
+        if (tinyLake && (hitsBox(box, [{ x: bb.x - 3, y: bb.y - 3, w: bb.w + 6, h: bb.h + 6 }]) || tagTouchesWater(box, water, other))) continue;
         var mx = box.x + box.w / 2, my = box.y + box.h / 2;
         var onHere = !!(hereWater && inLake(hereWater, null, mx, my));
         var wet = !onHere && tagOnWater(box, water, other);
@@ -476,6 +489,14 @@
   function tagOnWater(box, water, other) {
     /* Center decides: a tag may hang off a thin point of land and still sit on parchment. */
     return inLake(water, other, box.x + box.w / 2, box.y + box.h / 2);
+  }
+
+  /* Stricter than tagOnWater: any part of the tag (nine sample points) over water. */
+  function tagTouchesWater(box, water, other) {
+    for (var i = 0; i <= 2; i++) for (var j = 0; j <= 2; j++) {
+      if (inLake(water, other, box.x + box.w * i / 2, box.y + box.h * j / 2)) return true;
+    }
+    return false;
   }
 
   function hereArrow(x1, y1, x2, y2, kk) {

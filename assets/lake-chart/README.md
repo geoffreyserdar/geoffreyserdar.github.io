@@ -41,6 +41,8 @@ Add these on a page that has a sale. The numbers are positions on the chart, fro
 
 Bays: `wayzata-bay`, `upper-lake`, `browns-bay`, `crystal-bay`, `carsons-bay`, `st-albans`, `smithtown-bay`, `st-louis-bay`, `robinsons-bay`, `carman-bay`, `north-arm`.
 
+Lakes with their own page: `lake-virginia` (drawn from its own OpenStreetMap outline, relation 12855592, south of Smithtown Bay; it links to `/lake-virginia/` and carries `data-own-shore`, so its dashed trace follows its own outline instead of the Lake Minnetonka coast).
+
 Towns: `wayzata`, `woodland`, `minnetonka-beach`, `orono`, `mound`, `spring-park`, `minnetrista`, `excelsior`, `greenwood`, `shorewood`, `deephaven`, `tonka-bay`, `victoria`.
 
 Halsted Bay is drawn from its own outline (OpenStreetMap keeps it apart from the main lake) and named in dark italic on the water. It has no page, so it is not a link. The smaller bays, Libbs Lake, and Lake Minnewashta are drawn as names only. They have no page, so they are not links. Lake Minnewashta is its own lake, southwest of Excelsior. Do not invent a new id.

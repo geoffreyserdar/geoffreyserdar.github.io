@@ -79,10 +79,17 @@ const measure = () => {
     const b = n.getBBox();
     const pt = new DOMPoint(b.x + b.width / 2, b.y + b.height / 2);
     const region = n.closest("a") && n.closest("a").querySelector(".bay-water");
+    const ownShore = !!(n.closest("a") && n.closest("a").hasAttribute("data-own-shore"));
+    let nearOwn = false;
+    if (ownShore && region) {
+      const rb = region.getBBox();
+      nearOwn = b.x < rb.x + rb.width + 30 && b.x + b.width > rb.x - 30 && b.y < rb.y + rb.height + 30 && b.y + b.height > rb.y - 30;
+    }
     return {
       name: n.textContent,
-      onLake: !!(water && water.isPointInFill(pt)),
-      onBay: !!(region && region.isPointInFill(pt))
+      /* Lake Virginia is smaller than its own tag, so its tag sits beside the lake (within 30 units), never on it. */
+      onLake: !!(ownShore ? nearOwn : water && water.isPointInFill(pt)),
+      onBay: !!(ownShore ? nearOwn : region && region.isPointInFill(pt))
     };
   });
   function beside(shape, pt) {
@@ -133,7 +140,7 @@ const measure = () => {
     const onLake = id === "water" ? !!(shape && shape.isPointInFill(pt)) : (id === "minnewashta" ? withShape(shape, b) : beside(shape, pt));
     return { name: n.textContent, onLake };
   });
-  const waters = ["#water", "#minnewashta", "#libbs"].map((id) => svg.querySelector(id)).filter(Boolean);
+  const waters = ["#water", "#minnewashta", "#libbs", "#virginia"].map((id) => svg.querySelector(id)).filter(Boolean);
   const probe = svg.createSVGPoint();
   function inWater(x, y) {
     probe.x = x;
