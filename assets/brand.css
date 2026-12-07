@@ -5,7 +5,7 @@
    /assets/brand.css or /assets/house.css. */
 
 :root {
-  --font-head: "Playfair Display", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-head: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --font-ui: "Montserrat", "Inter", system-ui, -apple-system, Arial, sans-serif;
 
@@ -119,8 +119,8 @@ form.lead {
 
 form.lead h2,
 form.lead h3 {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-  font-weight: 700;
+  font-family: var(--font-head);
+  font-weight: 600;
   font-size: 28px;
   line-height: normal;
   letter-spacing: 0;

@@ -2,8 +2,8 @@
 /* /assets/type.css — Type System A, sitewide. Loaded last.
    Cormorant Garamond 600 headings, Inter 400 body, Montserrat 500/600 caps.
    Does not set layout (no widths, no margins). Colors live in /assets/brand.css.
-   On pages that load this sheet, headings stay Cormorant. Bay pages that do not
-   load it keep Playfair from brand.css. */
+   Every page loads this sheet and Cormorant Garamond + Inter (Geoffrey 2026-12-07:
+   one brand look; no Playfair anywhere). brand.css now defaults to Cormorant too. */
 :root {
   --font-head: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;

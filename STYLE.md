@@ -11,11 +11,10 @@ Three families. Always name a generic at the end of a stack so a missing web fon
 | Role | Token | Stack |
 | --- | --- | --- |
 | Headings on pages that load the type sheet | `--font-head` | Cormorant Garamond, Georgia, Times New Roman, serif |
-| Headings on bay pages | the face those pages load | Playfair Display, Georgia, Times New Roman, serif |
 | Body | `--font-body` | Inter, system-ui, Segoe UI, Arial, sans-serif |
 | UI, buttons, eyebrows | `--font-ui` | Montserrat, Inter, system-ui, Arial, sans-serif |
 
-Bay pages load Playfair Display and Inter. Pages that load `type.css` load Cormorant Garamond, Inter, and Montserrat, and that sheet puts Cormorant back in `--font-head`.
+Every page, bay pages included, loads Cormorant Garamond, Inter, and Montserrat from Google Fonts and links `/assets/type.css`. No Playfair Display and no Georgia-first stacks anywhere (Geoffrey, 2026-12-07); the Mac deploy gate `house-voice/font-gate.py` blocks them.
 
 Inputs, textareas, and selects set `font-family: var(--font-body)` so iOS cannot paint them in Times. The house button sets `font-family: var(--font-ui)`. Both set `-webkit-appearance: none`.
 
@@ -52,7 +51,7 @@ Hex values live only in `:root` in `assets/brand.css`. Everywhere else, use the 
 
 Body is 19px, 18px under 600px, line-height 1.65. Small running text is 16px. Legal and captions can go to 14px. Nothing meant to be read goes under 13px, and the lake chart’s tiny plate labels are the exception.
 
-Bay `h1` is Playfair Display, weight 900, `clamp(32px, 5.5vw, 50px)`. Bay `h2` is Playfair Display, 28px, weight 400, margin `44px 0 12px`. A heading inside `form.lead` uses that same face, size, and weight.
+Bay `h1` is Cormorant Garamond 600, `clamp(38px, 7vw, 60px)`. Bay `h2` is Cormorant Garamond 600, `clamp(30px, 5vw, 42px)`, margin `44px 0 12px`. A heading inside `form.lead` is Cormorant Garamond 600, 30px. The `<style id="house-type">` block on each bay page sets these.
 
 Whittier and the type sheet use Cormorant Garamond at 600 for headings, with tracked Montserrat small caps for eyebrows and UI.
 
