@@ -839,6 +839,7 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
       </div>
       <p class="section-caption">Range $275,000 to $2,650,000. 9 towns had a close; 5 stayed quiet.</p>
     </section>
+      <p class="section-body weekly-signup-cue" id="weeklySignupCue" style="margin:18px 0 0">Want this list every Monday? <a href="#signup">Sign up here</a> and I’ll email it to you.</p>
 
 
 
@@ -848,7 +849,6 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
     <p class="teaser-soft">Minnetonka led; Mound next at 5. Full by-town table and Geoffrey’s take below.</p>
   </div>
 
-  <p class="from-lander-note" id="alreadyUnlocked"> The week’s closes are below.</p>
 
   <div class="sheet-wrap" id="sheet" aria-hidden="false"><!-- 2) By city -->
     <!-- WEEKLY-HUB:BY-TOWN baked from weekly-towns.json; do not hand-edit numbers -->
@@ -909,31 +909,70 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
   </div>
 </div>
 <!-- /HOUSE:REACH-BAND -->
-<!-- SV:BEGIN seller-value 2026-10-26 -->
+<!-- SV:BEGIN seller-value 2026-10-26 | 2026-12-07: optional town or street field + first visit source capture + first person copy (Geoffrey GO) -->
 <span id="signup" aria-hidden="true"></span>
 <section class="sv-offer" id="sv-offer" data-sv="lmw_weekly_signup">
-<div id="svFields"><h2>Want this list each week?</h2><p>Leave your email and Geoffrey will set you up with the week’s closed sales around Lake Minnetonka, sent through Compass. Add your mobile only if you’d like a text.</p>
+<div id="svFields"><h2>Want this list each week?</h2><p>Leave your email and I’ll send you the week’s closed sales around Lake Minnetonka every Monday. Add your mobile only if you’d like a text.</p>
 <label for="svName">First name</label><input id="svName" autocomplete="given-name" placeholder="First name" required>
 <label for="svEmail">Email</label><input id="svEmail" type="email" autocomplete="email" placeholder="you@email.com" required>
 <label for="svPhone">Mobile (optional)</label><input id="svPhone" type="tel" autocomplete="tel" placeholder="Only if you want a text">
+<label for="svTown">Your town or street (optional)</label><input id="svTown" autocomplete="address-level2" placeholder="For example, Mound or your street">
 <p class="sv-err" id="svErr" role="alert">Please add your first name and a working email.</p>
 <button type="button" id="svBtn">Send me the weekly sales</button>
-<p class="sv-small">By submitting, you agree Serdar+Partners at Compass may contact you by call or text at the number you provide. Consent is not required to buy or sell. Reply STOP to opt out. <a href="/privacy">Privacy</a></p></div>
-<p id="svThanks" style="display:none;font-size:17px">Thank you. Geoffrey will get your weekly sales set up, and a short invite from Compass will follow.</p>
+<p class="sv-small">By submitting, you agree Serdar+Partners at Compass may email you this weekly list. If you add a mobile, Serdar+Partners at Compass may also call or text that number. Consent is not required to buy or sell. Reply STOP to opt out. <a href="/privacy">Privacy</a></p>
+<!-- Source capture: filled by the script below on load. Never shown. -->
+<input type="hidden" id="svSrcPageUrl" name="page_url">
+<input type="hidden" id="svSrcLandingUrl" name="landing_url">
+<input type="hidden" id="svSrcLandingReferrer" name="landing_referrer">
+<input type="hidden" id="svSrcFirstUtmSource" name="first_utm_source">
+<input type="hidden" id="svSrcFirstUtmMedium" name="first_utm_medium">
+<input type="hidden" id="svSrcFirstUtmCampaign" name="first_utm_campaign">
+<input type="hidden" id="svSrcFirstUtmContent" name="first_utm_content">
+<input type="hidden" id="svSrcFirstSeen" name="first_seen_ct">
+</div>
+<p id="svThanks" style="display:none;font-size:17px">Thank you. I’ll send you the week’s closed sales around Lake Minnetonka every Monday.</p>
 </section>
 <nav class="sv-bar" aria-label="Quick contact"><a class="sv-main" href="#sv-offer">Get weekly sales</a><a href="sms:+19522583100">Text Geoffrey</a></nav>
 <script>
+/* GS first touch source. Runs on every page that carries this block. Remembers the first tagged
+   visit or outside referrer for this browser tab, so a visitor who lands on a bay page from X and
+   then walks to the weekly page still submits with the X tags. Draft 2026-12-07. */
+(function(){var K='gs_first_touch';function q(n){try{return new URLSearchParams(location.search).get(n)||''}catch(e){return''}}
+function host(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return''}}
+var cur={utm_source:q('utm_source'),utm_medium:q('utm_medium'),utm_campaign:q('utm_campaign'),utm_content:q('utm_content'),gclid:q('gclid')};
+var ref=document.referrer||'',outside=ref&&host(ref)!==location.hostname.replace(/^www\./,'');
+var tagged=cur.utm_source||cur.utm_medium||cur.utm_campaign||cur.utm_content||cur.gclid;
+var ft=null;try{ft=JSON.parse(sessionStorage.getItem(K)||'null')}catch(e){}
+if(!ft){ft={landing_url:location.href,landing_referrer:outside?ref:'',first_seen_ct:new Date().toISOString(),
+ utm_source:cur.utm_source,utm_medium:cur.utm_medium,utm_campaign:cur.utm_campaign,utm_content:cur.utm_content,gclid:cur.gclid};
+ try{sessionStorage.setItem(K,JSON.stringify(ft))}catch(e){}}
+else if(tagged&&!(ft.utm_source||ft.utm_campaign||ft.gclid)){/* first page had no tags; a later tagged click in this tab wins */
+ ft.utm_source=cur.utm_source;ft.utm_medium=cur.utm_medium;ft.utm_campaign=cur.utm_campaign;ft.utm_content=cur.utm_content;ft.gclid=cur.gclid;
+ if(outside)ft.landing_referrer=ref;try{sessionStorage.setItem(K,JSON.stringify(ft))}catch(e){}}
+window.gsFirstTouch=ft;})();
+</script>
+<script>
 (function(){var I="lmw_weekly_signup",LT="weekly_signup";function q(n){try{return new URLSearchParams(location.search).get(n)||''}catch(e){return''}}
+function setH(id,v){var e=document.getElementById(id);if(e)e.value=v||''}
+var ft=window.gsFirstTouch||{};
+setH('svSrcPageUrl',location.href);setH('svSrcLandingUrl',ft.landing_url);setH('svSrcLandingReferrer',ft.landing_referrer);
+setH('svSrcFirstUtmSource',ft.utm_source);setH('svSrcFirstUtmMedium',ft.utm_medium);setH('svSrcFirstUtmCampaign',ft.utm_campaign);
+setH('svSrcFirstUtmContent',ft.utm_content);setH('svSrcFirstSeen',ft.first_seen_ct);
 document.getElementById('svBtn').addEventListener('click',function(){var g=function(i){var e=document.getElementById(i);return e?e.value.trim():''};
-var n=g('svName'),em=g('svEmail'),ph=g('svPhone'),ad=g('svAddr'),err=document.getElementById('svErr');
-if(!n||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)||(document.getElementById('svAddr')&&!ad)){err.textContent=document.getElementById('svAddr')?'Please add your first name, a working email and the address.':'Please add your first name and a working email.';err.style.display='block';return}
+var n=g('svName'),em=g('svEmail'),ph=g('svPhone'),town=g('svTown'),err=document.getElementById('svErr');
+if(!n||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent='Please add your first name and a working email.';err.style.display='block';return}
 err.style.display='none';var b=this;b.disabled=true;
+/* Last touch: the tags on the page where they pressed the button (same fields as today). */
 var src={utm_source:q('utm_source'),utm_medium:q('utm_medium'),utm_campaign:q('utm_campaign'),utm_content:q('utm_content'),gclid:q('gclid'),referrer:document.referrer||''};
+/* First touch: where this visit started. Falls back to last touch if storage is unavailable. */
+var first={page_url:location.href,landing_url:ft.landing_url||location.href,landing_referrer:ft.landing_referrer||'',
+ first_utm_source:ft.utm_source||src.utm_source,first_utm_medium:ft.utm_medium||src.utm_medium,
+ first_utm_campaign:ft.utm_campaign||src.utm_campaign,first_utm_content:ft.utm_content||src.utm_content,first_seen_ct:ft.first_seen_ct||''};
 var test=/test/i.test(n)?'TEST ':'';
-var p=Object.assign({name:n,email:em,phone:ph,address:ad,interest:I,lead_type:LT,interest_detail:test+(LT==='seller_value'?'Seller home value request':'Weekly lake sales signup'),page:location.pathname},src);
-try{fetch('https://lead-alert-4343.twil.io/lead-alert',{method:'POST',body:new URLSearchParams({name:n,phone:ph,email:em,interest:test+(LT==='seller_value'?'Home value: '+ad:'Weekly lake sales'),site:location.hostname+location.pathname,local:I})}).catch(function(){})}catch(e){}
+var p=Object.assign({name:n,email:em,phone:ph,address:'',town_or_street:town,interest:I,lead_type:LT,interest_detail:test+(LT==='seller_value'?'Seller home value request':'Weekly lake sales signup'),page:location.pathname},src,first);
+try{fetch('https://lead-alert-4343.twil.io/lead-alert',{method:'POST',body:new URLSearchParams({name:n,phone:ph,email:em,interest:test+(LT==='seller_value'?'Home value: '+town:'Weekly lake sales'),site:location.hostname+location.pathname,local:I})}).catch(function(){})}catch(e){}
 fetch('https://formspree.io/f/mpqerwwk',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(p)}).then(function(r){return r.ok}).catch(function(){return false}).then(function(ok){
-if(ok){document.getElementById('svFields').style.display='none';document.getElementById('svThanks').style.display='block';try{if(typeof gtag==='function')gtag('event','generate_lead',{lead_type:LT,page_path:location.pathname})}catch(e){}}
+if(ok){document.getElementById('svFields').style.display='none';document.getElementById('svThanks').style.display='block';try{if(typeof gtag==='function')gtag('event','generate_lead',{lead_type:LT,page_path:location.pathname,utm_source:first.first_utm_source,utm_campaign:first.first_utm_campaign})}catch(e){}}
 else{b.disabled=false;err.textContent='That didn\u2019t go through. Please try again, or text Geoffrey at 952 258 3100.';err.style.display='block'}});});})();
 </script>
 <!-- SV:END -->
@@ -1044,7 +1083,6 @@ else{b.disabled=false;err.textContent='That didn\u2019t go through. Please try a
     opts = opts || {};
     var sheet = document.getElementById('sheet');
     var gateCard = document.getElementById('gateCard'); // may be absent (funnel C)
-    var note = document.getElementById('alreadyUnlocked');
     var quietPhone = document.getElementById('headerPhoneQuiet');
     document.body.classList.remove('is-locked');
     if (sheet) {
@@ -1053,12 +1091,6 @@ else{b.disabled=false;err.textContent='That didn\u2019t go through. Please try a
     }
     if (gateCard) gateCard.style.display = 'none';
     if (quietPhone) quietPhone.classList.add('visible');
-    if (note) {
-      note.textContent = opts.fromStorage
-        ? 'You’re in. Scroll the week below, or just call if you’d rather talk it through.'
-        : 'You’re in. Scroll the week below, or just call if you’d rather talk it through.';
-      note.classList.add('visible');
-    }
     if (opts.scroll !== false && sheet) {
       setTimeout(function () {
         sheet.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1278,14 +1310,8 @@ else{b.disabled=false;err.textContent='That didn\u2019t go through. Please try a
     });
   })();
 
-  // Quiet towns are set in HTML from verified Closed pull (do not overwrite with full ring).
-  var QUIET_TOWNS = [
-    'Greenwood', 'Minnetonka Beach', 'Spring Park', 'Woodland'
-  ];
-  var quietEl = document.getElementById('quietBlurb');
-  if (quietEl) {
-    quietEl.textContent = 'No closes this week in: ' + QUIET_TOWNS.slice().sort().join(', ') + '.';
-  }
+  // Quiet towns: the #quietBlurb text baked in the HTML (refreshed each Monday by weekly_top.py) stands.
+  // 2026-12-07: removed a hard coded QUIET_TOWNS list that overwrote it with last month's towns.
 
   /* Funnel C: deep week open (lander owns the form). */
   revealSheet({ fromStorage: true, scroll: false });

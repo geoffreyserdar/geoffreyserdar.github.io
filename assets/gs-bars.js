@@ -95,3 +95,22 @@
     window.addEventListener('scroll',q,{passive:true});window.addEventListener('resize',rs);window.addEventListener('load',rs);rs();setTimeout(rs,600);
   }
 })();
+
+/* GS first visit source, site wide (2026-12-07, Geoffrey GO). gs-bars.js loads on every site page.
+   Remembers the first page of this browser tab's visit, its outside referrer and its UTM tags in
+   sessionStorage gs_first_touch, so the weekly signup form can say which post brought the visitor
+   even if they moved from a bay or town page to the weekly page. Same key and logic as the inline
+   copy on /lake-minnetonka-weekly/, so whichever runs first wins and the other leaves it alone. */
+(function(){var K='gs_first_touch';function q(n){try{return new URLSearchParams(location.search).get(n)||''}catch(e){return''}}
+function host(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return''}}
+var cur={utm_source:q('utm_source'),utm_medium:q('utm_medium'),utm_campaign:q('utm_campaign'),utm_content:q('utm_content'),gclid:q('gclid')};
+var ref=document.referrer||'',outside=ref&&host(ref)!==location.hostname.replace(/^www\./,'');
+var tagged=cur.utm_source||cur.utm_medium||cur.utm_campaign||cur.utm_content||cur.gclid;
+var ft=null;try{ft=JSON.parse(sessionStorage.getItem(K)||'null')}catch(e){}
+if(!ft){ft={landing_url:location.href,landing_referrer:outside?ref:'',first_seen_ct:new Date().toISOString(),
+ utm_source:cur.utm_source,utm_medium:cur.utm_medium,utm_campaign:cur.utm_campaign,utm_content:cur.utm_content,gclid:cur.gclid};
+ try{sessionStorage.setItem(K,JSON.stringify(ft))}catch(e){}}
+else if(tagged&&!(ft.utm_source||ft.utm_campaign||ft.gclid)){
+ ft.utm_source=cur.utm_source;ft.utm_medium=cur.utm_medium;ft.utm_campaign=cur.utm_campaign;ft.utm_content=cur.utm_content;ft.gclid=cur.gclid;
+ if(outside)ft.landing_referrer=ref;try{sessionStorage.setItem(K,JSON.stringify(ft))}catch(e){}}
+window.gsFirstTouch=ft;})();
