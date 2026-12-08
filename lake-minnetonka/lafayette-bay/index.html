@@ -44,6 +44,9 @@ details{border-bottom:1px solid var(--sand);padding:12px 0}summary{font-weight:6
 .sale .kicker{font:700 16px/1.4 Inter,system-ui,sans-serif;margin:0 0 10px}
 .sale h2{margin:0 0 12px;line-height:1.15}
 .landmark-img{width:100%;max-width:100%;height:auto;display:block;border-radius:4px;margin:0 0 16px}
+.club-photos{display:grid;grid-template-columns:1fr;gap:12px;margin:8px 0 16px}
+.club-photos img{width:100%;max-width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;display:block;border-radius:4px;background:var(--sand-deep)}
+@media (min-width:640px){.club-photos{grid-template-columns:1fr 1fr;gap:16px}}
 .sale p{margin:0 0 10px;font-size:16px;line-height:1.55}
 .sale p:last-child{margin:0}
 .map-fig{margin:8px 0 0}
@@ -248,7 +251,10 @@ else{b.disabled=false;err.textContent='That didn\u2019t go through. Please try a
 <p>The town grew up around it. In 1883 the land was platted and named Minnetonka Beach, and lots were auctioned at the hotel. The city's own history says businessmen paid big money for land they could not even reach in winter (<a href="https://www.ci.minnetonka-beach.mn.us/history" rel="noopener">City of Minnetonka Beach</a>).</p>
 <p>The resort business slowed in the 1890s, and Hill decided to close the hotel. In October 1897 it caught fire and burned to the ground in less than an hour. The site went to the founders of the Lafayette Club, and the clubhouse there now went up in 1924 (<a href="https://www.mngoodage.com/voices/mn-history/2017/06/grand-verandas/" rel="noopener">Minnesota Good Age</a>; <a href="https://www.ci.minnetonka-beach.mn.us/history" rel="noopener">City of Minnetonka Beach</a>).</p>
 </div>
-<!-- Room for one or two Geoffrey photos of the Lafayette Club (coming later). -->
+<figure class="club-photos">
+<img src="club-gingerbread.jpg" width="900" height="1200" alt="Building a gingerbread house at the Lafayette Club" loading="lazy">
+<img src="club-santa-elf.jpg" width="900" height="1200" alt="Holiday brunch with Santa's elf at the Lafayette Club" loading="lazy">
+</figure>
 <div class="guide club-personal">
 <p>It's my club now. My daughter takes swimming lessons there, I get a sauna in there all winter, and Saturday's all you can eat crab is one of the best deals on the lake. This week we built a gingerbread house there and had brunch with Santa.</p>
 </div>
