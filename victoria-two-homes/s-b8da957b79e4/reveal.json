@@ -1,0 +1,20 @@
+{
+  "homes": [
+    {
+      "label": "Parkview",
+      "address": "1085 Parkview Lane, Victoria, MN 55386",
+      "line": "Listed at $875,000 · 5 beds, 6 baths · 5,370 sq ft · 0.58 acre · built 2003",
+      "map": "https://maps.apple.com/?q=1085+Parkview+Lane,+Victoria,+MN+55386"
+    },
+    {
+      "label": "Pheasant Ridge",
+      "address": "10393 Pheasant Ridge Road, Victoria, MN 55318",
+      "line": "Listed at $2,679,900 · 5 beds, 6 baths · 6,104 sq ft · 1.40 acres · built 2025",
+      "map": "https://maps.apple.com/?q=10393+Pheasant+Ridge+Road,+Victoria,+MN+55318"
+    }
+  ],
+  "pdf": "two-homes.pdf",
+  "tour": "https://youtu.be/l5Ep6a7NGDQ",
+  "phone": "952-258-3100",
+  "as_of": "2026-12-08"
+}
