@@ -1,0 +1,635 @@
+/* Lake map: one interactive lake map with one tab per layer (Cities, Bays, Islands, ...).
+   Drop it on any page:
+     <div class="lm" data-lake-map data-src="/assets/lake-map/lake-minnetonka.json"
+          data-tabs="cities,bays,islands" data-default-tab="islands"></div>
+   Optional: data-view="chain" (start view), data-hash (open #island-<id>), data-toggles="off",
+   and <script type="application/json" class="lm-extra"> with extra "layers" or "views".
+   data-default-tab takes any layer id: cities, bays, islands, nearby-lakes.
+   A layer may set "extent" ([x, y, w, h]) to frame more than the lake, "aspect" for a taller map, and "base" to restyle the lake behind it.
+   Layers are data. A new tab (for example public boat launches) is one more entry in the
+   JSON "layers" list with type "points" or "areas"; nothing in this file changes.
+   Names open with the zoom: tier 1 at the whole lake, tiers 2 and 3 at the zoom set in
+   layer.labels.tiers. */
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var LakeMap = window.LakeMap = window.LakeMap || { maps: [] };
+
+  function el(tag, attrs, parent) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) if (attrs[k] !== undefined && attrs[k] !== null) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function h(tag, cls, parent, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  var mctx = null, wcache = {};
+  function textW(str, px, weight) {
+    var key = str + '|' + px + '|' + weight;
+    if (wcache[key]) return wcache[key];
+    if (!mctx) mctx = document.createElement('canvas').getContext('2d');
+    mctx.font = weight + ' ' + px + 'px Montserrat, Inter, system-ui, sans-serif';
+    return (wcache[key] = mctx.measureText(str).width);
+  }
+  function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function overlap(a, b) { return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h; }
+
+  function init(root) {
+    if (root.__lakeMap) return;
+    root.__lakeMap = true;
+    var src = root.getAttribute('data-src');
+    var extraEl = root.querySelector('script.lm-extra');
+    var extra = {};
+    try { if (extraEl) extra = JSON.parse(extraEl.textContent); } catch (e) { extra = {}; }
+    fetch(src, { credentials: 'same-origin' }).then(function (r) { return r.json(); })
+      .then(function (data) { build(root, data, extra); })
+      .catch(function () { /* the plain image stays */ });
+  }
+
+  function build(root, data, extra) {
+    var FULL = { x: data.viewBox[0], y: data.viewBox[1], w: data.viewBox[2], h: data.viewBox[3] };
+    var BASE_ASPECT = FULL.w / FULL.h;
+    /* a layer may set "extent": [x, y, w, h] to let the map frame more than the lake itself (Nearby Lakes does) */
+    function extent() { var L = byId[active], e = L && L.extent; return e ? { x: e[0], y: e[1], w: e[2], h: e[3] } : FULL; }
+    function aspect() { var r = fig && fig.getBoundingClientRect(); return r && r.width && r.height ? r.width / r.height : BASE_ASPECT; }
+    var views = {};
+    Object.keys(data.views || {}).forEach(function (k) { views[k] = data.views[k]; });
+    Object.keys(extra.views || {}).forEach(function (k) { views[k] = extra.views[k]; });
+    var all = (data.layers || []).concat(extra.layers || []);
+    var byId = {};
+    all.forEach(function (L) { byId[L.id] = L; L.children = []; });
+    all.forEach(function (L) { if (L.attach && byId[L.attach]) byId[L.attach].children.push(L); });
+    var tabIds = (root.getAttribute('data-tabs') || all.filter(function (L) { return !L.attach; }).map(function (L) { return L.id; }).join(','))
+      .split(',').map(function (s) { return s.trim(); }).filter(function (id) { return byId[id] && !byId[id].attach; });
+    if (!tabIds.length) return;
+    var active = root.getAttribute('data-default-tab');
+    if (tabIds.indexOf(active) < 0) active = tabIds[0];
+    var togglesOn = root.getAttribute('data-toggles') !== 'off';
+
+    var tabsBox = root.querySelector('.lm-tabs') || h('div', 'lm-tabs', root);
+    var bar = root.querySelector('.lm-bar') || h('div', 'lm-bar', root);
+    var fig = root.querySelector('.lm-figure');
+    var holder = root.querySelector('.lm-svg');
+    var cue = root.querySelector('.lm-cue');
+    var ctrl = root.querySelector('.lm-ctrl') || h('div', 'lm-ctrl', root);
+    var hint = root.querySelector('.lm-hint');
+    var panel = root.querySelector('.lm-panel');
+    var pageIntro = panel && panel.innerHTML.trim() ? panel.innerHTML : null, introTab = null;
+
+    var svg = el('svg', { viewBox: data.viewBox.join(' '), preserveAspectRatio: 'xMidYMid meet', role: 'group',
+      'aria-label': 'Interactive map of ' + data.name + '. Use the tabs to switch between layers.' });
+    var C = data.base.colors;
+    el('rect', { x: -2000, y: -2000, width: 5000, height: 5000, fill: C.land, 'class': 'lm-land' }, svg);
+    var waterEl = el('path', { d: data.base.water, fill: C.water, stroke: C.shore, 'fill-rule': 'evenodd', 'class': 'lm-water' }, svg);
+    var otherEl = el('path', { d: data.base.other_water, fill: C.other_water, stroke: C.shore, 'class': 'lm-water' }, svg);
+    /* a layer may restyle the base lake, for example a soft neutral Lake Minnetonka behind Nearby Lakes */
+    function styleBase(L) {
+      var b = L.base || {};
+      waterEl.setAttribute('fill', b.water || C.water); waterEl.setAttribute('stroke', b.shore || C.shore);
+      otherEl.setAttribute('fill', b.other_water || b.water || C.other_water); otherEl.setAttribute('stroke', b.shore || C.shore);
+    }
+    holder.innerHTML = '';
+    holder.appendChild(svg);
+    root.classList.add('lm-ready');
+
+    var view = { x: FULL.x, y: FULL.y, w: FULL.w, h: FULL.h };
+    var state = {};
+
+    /* ---------- layers ---------- */
+    function catOf(L, f) {
+      var cs = L.categories || [];
+      for (var i = 0; i < cs.length; i++) if (cs[i].id === f.cat) return cs[i];
+      return null;
+    }
+    function ensure(L) {
+      if (state[L.id]) return state[L.id];
+      var st = state[L.id] = { sel: null, hover: null, filter: 'all', toggles: {}, nodes: {}, pills: {} };
+      var g = st.g = el('g', { 'class': 'lm-layer lm-type-' + L.type + ' lm-l-' + L.id, 'data-layer': L.id }, svg);
+      var shapes = el('g', { 'class': 'lm-shapes' }, g);
+      st.toggleG = el('g', { 'class': 'lm-toggles' }, g);
+      st.leaders = el('g', { 'class': 'lm-leaders' }, g);
+      st.marks = el('g', { 'class': 'lm-marks' }, g);
+      st.labels = el('g', { 'class': 'lm-labels' }, g);
+      function addFeatures(layer, owner) {
+        (layer.features || []).forEach(function (f) {
+          f.__layer = layer;
+          var cat = catOf(layer, f);
+          var color = f.color || (cat && cat.color) || layer.color || '#6E5228';
+          var stroke = (cat && cat.stroke) || layer.stroke || '#FFFFFF';
+          var node = { f: f, color: color };
+          var interactive = !!f.panel;
+          if (layer.type === 'areas' && f.d) {
+            node.path = el('path', { d: f.d, fill: color, stroke: stroke, 'fill-rule': 'evenodd', 'class': 'lm-area', 'data-id': f.id }, shapes);
+            if (interactive) { node.path.setAttribute('tabindex', '0'); node.path.setAttribute('role', 'button'); node.path.setAttribute('aria-label', f.name); }
+          }
+          if (layer.type === 'points' || (layer.badges && layer.type === 'areas' && f.d)) {
+            var mg = node.mark = el('g', { 'class': 'lm-mark lm-mark-' + (layer.marker || 'dot') + (interactive ? '' : ' lm-static'), 'data-id': f.id }, st.marks);
+            el('circle', { 'class': 'hit', r: 1 }, mg);
+            if (layer.marker === 'square') el('rect', { 'class': 'dot', fill: color, stroke: stroke }, mg);
+            else el('circle', { 'class': 'dot', fill: color, stroke: '#FFFFFF' }, mg);
+            node.leader = el('line', { 'class': 'lm-leader', stroke: color }, st.leaders);
+            if (interactive) { mg.setAttribute('tabindex', '0'); mg.setAttribute('role', 'button'); mg.setAttribute('aria-label', f.name); }
+          }
+          var pg = node.pill = el('g', { 'class': 'lm-pill lm-pill-' + ((layer.labels && layer.labels.pill) || 'light') + ' lm-t' + (f.tier || 1) + (interactive ? '' : ' lm-static') + (f.ref ? ' lm-ref' : ''), 'data-id': f.id, 'aria-hidden': 'true' }, st.labels);
+          el('rect', {}, pg);
+          var t = el('text', { 'text-anchor': 'middle', 'dominant-baseline': 'central' }, pg);
+          t.textContent = f.short || f.name;
+          node.owner = owner;
+          st.nodes[f.id] = node;
+        });
+      }
+      addFeatures(L, L);
+      L.children.forEach(function (c) { addFeatures(c, L); });
+      (L.toggles || []).forEach(function (tg) {
+        var tgG = el('g', { 'class': 'lm-toggle', 'data-toggle': tg.id, display: 'none' }, st.toggleG);
+        el('path', { d: tg.d, fill: tg.fill, stroke: tg.stroke, 'class': 'lm-toggle-shape' }, tgG);
+        tg.__g = tgG;
+      });
+      g.addEventListener('click', function (ev) {
+        if (moved) return;
+        var t = ev.target.closest('[data-id]');
+        if (t) { var n = st.nodes[t.getAttribute('data-id')]; if (n && n.f.panel) select(n.f.id, false); return; }
+        var tg = ev.target.closest('[data-toggle]');
+        if (tg) showToggle(tg.getAttribute('data-toggle'));
+      });
+      g.addEventListener('keydown', function (ev) {
+        if (ev.key !== 'Enter' && ev.key !== ' ') return;
+        var t = ev.target.closest('[data-id]');
+        if (t) { ev.preventDefault(); select(t.getAttribute('data-id'), false); }
+      });
+      g.addEventListener('pointerover', function (ev) {
+        if (ev.pointerType !== 'mouse') return;
+        var t = ev.target.closest('[data-id]');
+        var id = t ? t.getAttribute('data-id') : null;
+        if (id !== st.hover) { st.hover = id; mark(); layout(); }
+      });
+      g.addEventListener('pointerleave', function () { if (st.hover) { st.hover = null; mark(); layout(); } });
+      return st;
+    }
+    function layer() { return byId[active]; }
+    function st() { return state[active]; }
+    function matches(L, f, filter) {
+      if (!filter || filter === 'all' || f.__layer !== L) return true;
+      return f.cat === filter;
+    }
+
+    /* ---------- view ---------- */
+    function px() { return svg.getBoundingClientRect().width || 800; }
+    function unit() { return view.w / px(); }
+    function fitBox(b, minW) {
+      var w = b[2] - b[0], hh = b[3] - b[1], cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
+      var A = aspect();
+      w = Math.max(w, hh * A, minW || 0);
+      w = Math.min(w, extent().w);
+      var v = { w: w, h: w / A, x: cx - w / 2, y: cy - w / A / 2 };
+      return clamp(v);
+    }
+    function clamp(v) {
+      var A = aspect();
+      var X = extent();
+      v.w = Math.min(Math.max(v.w, FULL.w / 9), X.w); v.h = v.w / A;
+      v.x = Math.min(Math.max(v.x, X.x), X.x + X.w - v.w);
+      if (v.h >= X.h) v.y = X.y + (X.h - v.h) / 2;
+      else v.y = Math.min(Math.max(v.y, X.y), X.y + X.h - v.h);
+      return v;
+    }
+    var anim = null;
+    function go(target, instant) {
+      if (anim) cancelAnimationFrame(anim);
+      var from = { x: view.x, y: view.y, w: view.w, h: view.h };
+      if (instant || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { view = target; apply(); return; }
+      var t0 = null;
+      function step(ts) {
+        if (!t0) t0 = ts;
+        var p = Math.min(1, (ts - t0) / 560), e = ease(p);
+        view = { x: from.x + (target.x - from.x) * e, y: from.y + (target.y - from.y) * e, w: from.w + (target.w - from.w) * e, h: from.h + (target.h - from.h) * e };
+        apply();
+        if (p < 1) anim = requestAnimationFrame(step); else anim = null;
+      }
+      anim = requestAnimationFrame(step);
+    }
+    function goView(name, instant) {
+      var v = views[name];
+      go(fitBox(v ? v.box : [FULL.x, FULL.y, FULL.x + FULL.w, FULL.y + FULL.h]), instant);
+    }
+    function zoomBy(f, cx, cy) {
+      if (cx === undefined) { cx = view.x + view.w / 2; cy = view.y + view.h / 2; }
+      var w = view.w * f;
+      var rx = (cx - view.x) / view.w, ry = (cy - view.y) / view.h;
+      go(clamp({ w: w, h: w / aspect(), x: cx - rx * w, y: cy - ry * (w / aspect()) }));
+    }
+    function apply() {
+      svg.setAttribute('viewBox', view.x + ' ' + view.y + ' ' + view.w + ' ' + view.h);
+      root.classList.toggle('lm-zoomed', view.w < extent().w - 0.5);
+      layout();
+    }
+
+    /* ---------- names, badges, leaders ---------- */
+    function layout() {
+      var L = layer(), s = st();
+      if (!L || !s) return;
+      var u = unit(), P = px(), narrow = P < 560;
+      var k = (P / view.w) / (900 / FULL.w);  /* reveal scale: 1 = the whole lake on a desktop-width map */
+      var tiers = (L.labels && L.labels.tiers) || {};
+      var placed = [], hiddenByZoom = 0;
+      var W = P, H = svg.getBoundingClientRect().height || P / BASE_ASPECT;
+      var zoomEl = fig && fig.querySelector('.lm-zoom');
+      [cue && !cue.hidden ? cue : null, zoomEl].forEach(function (ob) { if (!ob) return; var cr = ob.getBoundingClientRect(), sr = svg.getBoundingClientRect(); if (cr.width) placed.push({ x: cr.left - sr.left - 4, y: cr.top - sr.top - 4, w: cr.width + 8, h: cr.height + 8, id: '__ui' }); });
+      function toPx(x, y) { return [(x - view.x) / u, (y - view.y) / u]; }
+      var nodes = Object.keys(s.nodes).map(function (id) { return s.nodes[id]; });
+      // badges for small shapes, markers for points
+      var badges = [];
+      nodes.forEach(function (n) {
+        var f = n.f, lay = f.__layer, on = matches(L, f, s.filter);
+        if (n.path) n.path.classList.toggle('lm-off', !on);
+        if (!n.mark) return;
+        var show = on, r;
+        if (lay.type === 'areas') {
+          var b = f.bounds, size = Math.max(b[2] - b[0], b[3] - b[1]) / u;
+          show = on && size < (lay.badges.minPx || 11);
+          r = (lay.badges.r || 8) - (narrow ? 1.5 : 0);
+        } else r = (lay.r || 6) - (narrow ? 1 : 0);
+        n.badge = null;
+        if (!show) { n.mark.style.display = 'none'; n.leader.style.display = 'none'; return; }
+        var a = f.anchor || [f.x, f.y], p0 = toPx(a[0], a[1]);
+        n.badge = { n: n, ox: p0[0], oy: p0[1], x: p0[0], y: p0[1], r: r, fixed: lay.type === 'points' };
+        badges.push(n.badge);
+      });
+      for (var it = 0; it < 60; it++) {
+        var movedAny = false;
+        for (var i = 0; i < badges.length; i++) for (var j = i + 1; j < badges.length; j++) {
+          var A = badges[i], B = badges[j];
+          if (A.fixed && B.fixed) continue;
+          var dx = B.x - A.x, dy = B.y - A.y, d = Math.sqrt(dx * dx + dy * dy), need = A.r + B.r + 5;
+          if (d >= need) continue;
+          if (d < 0.01) { dx = Math.cos(i + j); dy = Math.sin(i + j); d = 1; }
+          var push = (need - d) / 2, ux = dx / d, uy = dy / d;
+          if (!A.fixed) { A.x -= ux * push * (B.fixed ? 2 : 1); A.y -= uy * push * (B.fixed ? 2 : 1); }
+          if (!B.fixed) { B.x += ux * push * (A.fixed ? 2 : 1); B.y += uy * push * (A.fixed ? 2 : 1); }
+          movedAny = true;
+        }
+        if (!movedAny) break;
+      }
+      badges.forEach(function (bd) {
+        var n = bd.n, f = n.f, sel = f.id === s.sel || f.id === s.hover;
+        var x = view.x + bd.x * u, y = view.y + bd.y * u, rr = bd.r * (sel ? 1.25 : 1);
+        n.mark.style.display = '';
+        n.mark.setAttribute('transform', 'translate(' + x + ' ' + y + ')');
+        var dot = n.mark.querySelector('.dot'), hit = n.mark.querySelector('.hit');
+        hit.setAttribute('r', (bd.r + 9) * u);
+        if (dot.tagName === 'rect') { dot.setAttribute('x', -rr * u); dot.setAttribute('y', -rr * u); dot.setAttribute('width', 2 * rr * u); dot.setAttribute('height', 2 * rr * u); }
+        else dot.setAttribute('r', rr * u);
+        var moved2 = Math.abs(bd.x - bd.ox) + Math.abs(bd.y - bd.oy) > 3;
+        n.leader.style.display = moved2 ? '' : 'none';
+        if (moved2) {
+          var a = f.anchor || [f.x, f.y];
+          n.leader.setAttribute('x1', a[0]); n.leader.setAttribute('y1', a[1]); n.leader.setAttribute('x2', x); n.leader.setAttribute('y2', y);
+        }
+        placed.push({ x: bd.x - bd.r - 2, y: bd.y - bd.r - 2, w: 2 * bd.r + 4, h: 2 * bd.r + 4, id: f.id, badge: true });
+      });
+      // island shapes a name should not cover when it can sit beside them instead
+      var shapes = [];
+      nodes.forEach(function (n) {
+        var f = n.f, lay = f.__layer;
+        if (lay.type !== 'areas' || (lay.labels && lay.labels.inside) || n.badge || !f.bounds || !f.d || !matches(L, f, s.filter)) return;
+        var b0 = toPx(f.bounds[0], f.bounds[1]), b1 = toPx(f.bounds[2], f.bounds[3]);
+        shapes.push({ x: b0[0], y: b0[1], w: b1[0] - b0[0], h: b1[1] - b0[1], id: f.id });
+      });
+      // names, in order of importance
+      var order = nodes.slice().sort(function (a, b) {
+        function pri(n) {
+          var f = n.f;
+          if (f.id === s.sel) return -3;
+          if (f.id === s.hover) return -2;
+          return (f.tier || 1) * 10 - (f.__layer === L ? 0 : -1);
+        }
+        var d = pri(a) - pri(b);
+        if (d) return d;
+        var ab = a.f.bounds ? (a.f.bounds[2] - a.f.bounds[0]) * (a.f.bounds[3] - a.f.bounds[1]) : 0;
+        var bb = b.f.bounds ? (b.f.bounds[2] - b.f.bounds[0]) * (b.f.bounds[3] - b.f.bounds[1]) : 0;
+        return bb - ab;
+      });
+      var maxNeed = 1;
+      order.forEach(function (n) {
+        var f = n.f, lay = f.__layer, pill = n.pill;
+        var on = matches(L, f, s.filter);
+        var tier = f.tier || 1, need = tier > 1 ? (((lay.labels && lay.labels.tiers) || tiers)[String(tier)] || 1.6) : 0;
+        if (need > maxNeed) maxNeed = need;
+        var forced = f.id === s.sel || f.id === s.hover;
+        var want = on && (forced || k >= need - 0.001);
+        if (on && !want) hiddenByZoom++;
+        if (!want) { pill.classList.remove('on'); return; }
+        var fs = (tier === 1 ? 13.5 : tier === 2 ? 12.5 : 12) - (narrow ? 1 : 0);
+        var weight = tier === 1 ? 700 : 600;
+        var label = (narrow && f.mini) || f.short || f.name;
+        pill.querySelector('text').textContent = label;
+        var tw = textW(label, fs, weight), pw = tw + 16, ph = Math.round(fs * 1.9);
+        var cands = [];
+        var a = f.anchor || [f.x, f.y], p0 = toPx(a[0], a[1]);
+        if (f.spots && (p0[0] < pw / 2 || p0[1] < ph || p0[0] > W - pw / 2 || p0[1] > H - ph)) {
+          /* the main name spot is off the map: use the spot nearest the middle of what is showing */
+          var best = null, bd2 = Infinity;
+          f.spots.forEach(function (sp) {
+            var q = toPx(sp[0], sp[1]);
+            if (q[0] < pw / 2 || q[1] < ph || q[0] > W - pw / 2 || q[1] > H - ph) return;
+            var d2 = Math.pow(q[0] - W / 2, 2) + Math.pow(q[1] - H / 2, 2);
+            if (d2 < bd2) { bd2 = d2; best = q; }
+          });
+          if (best) p0 = best;
+        }
+        var bxy = n.badge ? [n.badge.x, n.badge.y] : p0;
+        if (bxy[0] < 0 || bxy[1] < 0 || bxy[0] > W || bxy[1] > H) { pill.classList.remove('on'); return; }
+        var inside = lay.labels && lay.labels.inside;
+        if (n.badge) {
+          var bx = n.badge.x, by = n.badge.y, r = n.badge.r + 5;
+          cands = sides(f.side, function (sd) { return around(bx - r, by - r, 2 * r, 2 * r, sd); });
+        } else if (f.bounds) {
+          var b0 = toPx(f.bounds[0], f.bounds[1]), b1 = toPx(f.bounds[2], f.bounds[3]);
+          var bw = b1[0] - b0[0], bh = b1[1] - b0[1];
+          if (inside) {
+            var cx0 = Math.min(Math.max(p0[0] - pw / 2, 6), W - pw - 6), cy0 = Math.min(Math.max(p0[1] - ph / 2, 6), H - ph - 6);
+            [[0, 0], [0, ph + 4], [0, -ph - 4], [pw * 0.4, 0], [-pw * 0.4, 0], [0, 2 * ph + 8], [0, -2 * ph - 8]].forEach(function (o) { cands.push({ x: cx0 + o[0], y: cy0 + o[1] }); });
+          } else {
+            if (lay.type !== 'areas' || (bw > pw * 0.9 && bh > ph * 1.4)) cands.push({ x: p0[0] - pw / 2, y: p0[1] - ph / 2 });
+            cands = cands.concat(sides(f.side, function (sd) { return around(b0[0] - 3, b0[1] - 3, bw + 6, bh + 6, sd); }));
+          }
+        } else cands.push({ x: p0[0] - pw / 2, y: p0[1] - ph / 2 });
+        function around(x, y, w, hh, sd) {
+          if (sd === 'r') return { x: x + w + 2, y: y + hh / 2 - ph / 2 };
+          if (sd === 'l') return { x: x - pw - 2, y: y + hh / 2 - ph / 2 };
+          if (sd === 't') return { x: x + w / 2 - pw / 2, y: y - ph - 2 };
+          return { x: x + w / 2 - pw / 2, y: y + hh + 2 };
+        }
+        /* score each spot: earlier candidates are closer to the name's own shape; a major
+           name may sit over a small badge at a small cost rather than drift away from its island */
+        var pick = null, bestScore = Infinity;
+        for (var c = 0; c < cands.length; c++) {
+          var box = { x: Math.min(Math.max(cands[c].x, 4), W - pw - 4), y: Math.min(Math.max(cands[c].y, 4), H - ph - 4), w: pw, h: ph };
+          if (Math.abs(box.x - cands[c].x) > pw * 0.6 || Math.abs(box.y - cands[c].y) > ph * 1.2) continue;
+          var hit = false, badgeHits = 0;
+          for (var q = 0; q < placed.length; q++) {
+            if (placed[q].id === f.id || !overlap(box, placed[q])) continue;
+            if (placed[q].badge && tier === 1) badgeHits++;
+            else { hit = true; break; }
+          }
+          if (hit) continue;
+          var shapeHits = 0;
+          for (var q2 = 0; q2 < shapes.length; q2++) if (shapes[q2].id !== f.id && overlap(box, shapes[q2])) shapeHits++;
+          var score = c + badgeHits * 1.5 + shapeHits * 3;
+          if (score < bestScore) { bestScore = score; pick = box; }
+        }
+        if (!pick && forced && cands.length) pick = { x: Math.min(Math.max(cands[0].x, 4), W - pw - 4), y: Math.min(Math.max(cands[0].y, 4), H - ph - 4), w: pw, h: ph };
+        if (!pick) { pill.classList.remove('on'); return; }
+        placed.push({ x: pick.x - 3, y: pick.y - 2, w: pick.w + 6, h: pick.h + 4, id: f.id });
+        var rect = pill.querySelector('rect'), text = pill.querySelector('text');
+        rect.setAttribute('x', view.x + pick.x * u); rect.setAttribute('y', view.y + pick.y * u);
+        rect.setAttribute('width', pw * u); rect.setAttribute('height', ph * u); rect.setAttribute('rx', ph / 2 * u);
+        text.setAttribute('x', view.x + (pick.x + pw / 2) * u); text.setAttribute('y', view.y + (pick.y + ph / 2 + 0.5) * u);
+        text.setAttribute('font-size', fs * u); text.setAttribute('font-weight', weight);
+        pill.classList.add('on');
+        pill.classList.toggle('sel', f.id === s.sel);
+      });
+      if (cue) {
+        var showCue = hiddenByZoom > 0 && k < maxNeed;
+        cue.hidden = !showCue;
+      }
+    }
+    function sides(pref, fn) {
+      var order = [pref || 'r', 'r', 'l', 't', 'b'], out = [], seen = {};
+      order.forEach(function (sd) { if (!seen[sd]) { seen[sd] = 1; out.push(fn(sd)); } });
+      return out;
+    }
+    function mark() {
+      var s = st();
+      Object.keys(s.nodes).forEach(function (id) {
+        var n = s.nodes[id], on = id === s.sel, hv = id === s.hover;
+        if (n.path) { n.path.classList.toggle('sel', on); n.path.classList.toggle('hov', hv); if (on) n.path.parentNode.appendChild(n.path); }
+        if (n.mark) { n.mark.classList.toggle('sel', on); n.mark.classList.toggle('hov', hv); }
+      });
+      s.g.classList.toggle('lm-has-sel', !!s.sel);
+    }
+
+    /* ---------- panel, selection, filters ---------- */
+    function introFor(L) { return (pageIntro && L.id === introTab) ? pageIntro : L.intro; }
+    function showPanel(html) { if (panel) { panel.innerHTML = html; panel.hidden = false; } }
+    function select(id, zoom) {
+      var L = layer(), s = st(), n = s.nodes[id];
+      if (!n || !n.f.panel) return;
+      s.sel = id;
+      mark();
+      showPanel(n.f.panel);
+      if (zoom && n.f.bounds) {
+        var b = n.f.bounds, w = Math.max(b[2] - b[0], b[3] - b[1]);
+        go(fitBox([b[0] - w, b[1] - w, b[2] + w, b[3] + w], 150));
+      } else layout();
+      root.dispatchEvent(new CustomEvent('lakemap:select', { bubbles: true, detail: { layer: L.id, id: id } }));
+    }
+    function showToggle(tid) {
+      var L = layer(), s = st();
+      (L.toggles || []).forEach(function (tg) {
+        if (tg.id !== tid) return;
+        var on = s.toggles[tid] = !s.toggles[tid];
+        tg.__g.setAttribute('display', on ? 'inline' : 'none');
+        var chip = bar.querySelector('[data-toggle="' + tid + '"]');
+        if (chip) chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (on) { showPanel(tg.panel); go(fitBox(tg.bounds, 260)); }
+        else showPanel(s.sel ? s.nodes[s.sel].f.panel : introFor(L));
+      });
+    }
+    function setFilter(fid) {
+      var L = layer(), s = st();
+      s.filter = fid;
+      bar.querySelectorAll('[data-filter]').forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-filter') === fid ? 'true' : 'false'); });
+      if (fid === 'all') startView(L);
+      else {
+        var xs = [], ys = [];
+        L.features.forEach(function (f) { if (f.cat === fid) { xs.push(f.bounds[0], f.bounds[2]); ys.push(f.bounds[1], f.bounds[3]); } });
+        if (xs.length) go(fitBox([Math.min.apply(null, xs) - 30, Math.min.apply(null, ys) - 30, Math.max.apply(null, xs) + 30, Math.max.apply(null, ys) + 30]));
+        else layout();
+      }
+      root.dispatchEvent(new CustomEvent('lakemap:filter', { bubbles: true, detail: { layer: L.id, filter: fid } }));
+    }
+    function startView(L, instant) {
+      var v = L.id === introTab ? root.getAttribute('data-view') : null;
+      if (!v && L.start) v = px() < 560 ? L.start.narrow : L.start.wide;
+      goView(v || 'all', instant);
+    }
+
+    /* ---------- tabs, bar, controls ---------- */
+    function buildTabs() {
+      tabsBox.innerHTML = '';
+      tabsBox.hidden = tabIds.length < 2;
+      tabsBox.setAttribute('role', 'tablist');
+      tabsBox.setAttribute('aria-label', 'Map layers');
+      tabIds.forEach(function (id) {
+        var b = h('button', 'lm-tab', tabsBox, byId[id].tab || id);
+        b.type = 'button';
+        b.setAttribute('role', 'tab');
+        b.setAttribute('data-tab', id);
+        b.addEventListener('click', function () { setTab(id); });
+      });
+    }
+    function buildBar(L) {
+      bar.innerHTML = '';
+      var s = st();
+      if (L.filters && L.categories) {
+        var allB = h('button', 'lm-chip', bar, L.all_label || 'All');
+        allB.type = 'button'; allB.setAttribute('data-filter', 'all');
+        L.categories.forEach(function (c) {
+          var b = h('button', 'lm-chip', bar);
+          b.type = 'button'; b.setAttribute('data-filter', c.id);
+          var sw = h('i', 'lm-sw', b); sw.style.setProperty('--sw', c.color); sw.style.setProperty('--sw-line', c.stroke || c.color);
+          h('span', '', b, ((px() < 560 && c.mini) || c.label) + (c.count ? ' ' + c.count : ''));
+        });
+      }
+      if (togglesOn) (L.toggles || []).forEach(function (tg) {
+        var b = h('button', 'lm-chip lm-chip-toggle', bar);
+        b.type = 'button'; b.setAttribute('data-toggle', tg.id);
+        b.setAttribute('aria-pressed', s.toggles[tg.id] ? 'true' : 'false');
+        var sw = h('i', 'lm-sw lm-sw-dash', b); sw.style.setProperty('--sw-line', tg.stroke);
+        h('span', '', b, (px() < 560 && tg.mini) || tg.label);
+      });
+      bar.hidden = !bar.children.length;
+      bar.querySelectorAll('[data-filter]').forEach(function (c) {
+        c.setAttribute('aria-pressed', c.getAttribute('data-filter') === s.filter ? 'true' : 'false');
+        c.addEventListener('click', function () { setFilter(c.getAttribute('data-filter')); });
+      });
+      bar.querySelectorAll('[data-toggle]').forEach(function (c) { c.addEventListener('click', function () { showToggle(c.getAttribute('data-toggle')); }); });
+    }
+    function buildCtrl(L) {
+      ctrl.innerHTML = '';
+      var vlist = (root.getAttribute('data-views') || (L.views || ['all']).join(',')).split(',');
+      var vb = h('div', 'lm-views', ctrl);
+      vlist.forEach(function (v) {
+        v = v.trim();
+        if (!views[v]) return;
+        var b = h('button', 'lm-viewbtn', vb, (px() < 560 && views[v].short) || views[v].label);
+        b.type = 'button';
+        b.addEventListener('click', function () { goView(v); });
+      });
+      var zb = fig.querySelector('.lm-zoom') || h('div', 'lm-zoom', fig);
+      zb.innerHTML = '';
+      [['in', '+', 'Zoom in'], ['out', '\u2212', 'Zoom out']].forEach(function (z) {
+        var b = h('button', 'lm-zbtn', zb, z[1]);
+        b.type = 'button'; b.setAttribute('aria-label', z[2]);
+        b.addEventListener('click', function () { zoomBy(z[0] === 'in' ? 0.6 : 1 / 0.6); });
+      });
+      if (hint) hint.textContent = L.hint || '';
+    }
+    function setTab(id, instant) {
+      if (!byId[id]) return;
+      active = id;
+      var L = layer(), s = ensure(L);
+      Object.keys(state).forEach(function (k) { state[k].g.style.display = k === id ? '' : 'none'; });
+      tabsBox.querySelectorAll('[data-tab]').forEach(function (b) {
+        var on = b.getAttribute('data-tab') === id;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+      });
+      root.setAttribute('data-active', id);
+      styleBase(L);
+      if (fig) fig.style.aspectRatio = (L.aspect && px() >= 560) ? String(L.aspect) : '';  /* a layer may ask for a taller map on wide screens */
+      buildBar(L); buildCtrl(L);
+      showPanel(s.sel ? s.nodes[s.sel].f.panel : introFor(L));
+      mark();
+      startView(L, instant);
+      root.dispatchEvent(new CustomEvent('lakemap:tab', { bubbles: true, detail: { layer: id } }));
+    }
+    if (cue) cue.addEventListener('click', function () { zoomBy(0.6); });
+
+    /* ---------- pan and pinch (whole-lake view: one finger scrolls the page) ---------- */
+    var moved = false, pts = {}, start = null;
+    svg.addEventListener('pointerdown', function (ev) {
+      pts[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+      var ids = Object.keys(pts);
+      start = { view: { x: view.x, y: view.y, w: view.w, h: view.h }, pts: JSON.parse(JSON.stringify(pts)) };
+      if (ids.length === 1) moved = false;
+    });
+    svg.addEventListener('pointermove', function (ev) {
+      if (!pts[ev.pointerId] || !start) return;
+      pts[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+      var ids = Object.keys(pts), rect = svg.getBoundingClientRect(), u = start.view.w / rect.width;
+      if (ids.length >= 2 && start.pts[ids[0]] && start.pts[ids[1]]) {
+        var a0 = start.pts[ids[0]], b0 = start.pts[ids[1]], a1 = pts[ids[0]], b1 = pts[ids[1]];
+        var d0 = Math.hypot(a0.x - b0.x, a0.y - b0.y), d1 = Math.hypot(a1.x - b1.x, a1.y - b1.y);
+        if (d0 < 10) return;
+        var mx = ((a0.x + b0.x) / 2 - rect.left) * u + start.view.x, my = ((a0.y + b0.y) / 2 - rect.top) * u + start.view.y;
+        var w = start.view.w * d0 / d1;
+        var rx = (mx - start.view.x) / start.view.w, ry = (my - start.view.y) / start.view.h;
+        view = clamp({ w: w, h: w / aspect(), x: mx - rx * w, y: my - ry * (w / aspect()) });
+        moved = true; apply(); return;
+      }
+      if (start.view.w >= extent().w - 0.5) return;
+      var p0 = start.pts[ev.pointerId]; if (!p0) return;
+      var dx = ev.clientX - p0.x, dy = ev.clientY - p0.y;
+      if (!moved && Math.abs(dx) + Math.abs(dy) < 5) return;
+      if (!moved) { try { svg.setPointerCapture(ev.pointerId); } catch (e) {} }
+      moved = true;
+      view = clamp({ x: start.view.x - dx * u, y: start.view.y - dy * u, w: start.view.w, h: start.view.h });
+      apply();
+    });
+    function up(ev) { delete pts[ev.pointerId]; start = Object.keys(pts).length ? { view: { x: view.x, y: view.y, w: view.w, h: view.h }, pts: JSON.parse(JSON.stringify(pts)) } : null; setTimeout(function () { if (!start) moved = false; }, 0); }
+    svg.addEventListener('pointerup', up);
+    svg.addEventListener('pointercancel', up);
+    svg.addEventListener('wheel', function (ev) {
+      if (!ev.ctrlKey) return;
+      ev.preventDefault();
+      var rect = svg.getBoundingClientRect(), u = unit();
+      zoomBy(Math.exp(ev.deltaY * 0.01), view.x + (ev.clientX - rect.left) * u, view.y + (ev.clientY - rect.top) * u);
+    }, { passive: false });
+    var rz = null;
+    window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { view = clamp({ x: view.x, y: view.y, w: view.w, h: view.h }); apply(); }, 80); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { wcache = {}; layout(); });
+
+    /* ---------- go ---------- */
+    introTab = active;
+    buildTabs();
+    setTab(active, true);
+    var api = {
+      root: root,
+      setTab: setTab,
+      select: function (layerId, id, zoom) { if (active !== layerId) setTab(layerId, true); select(id, zoom !== false); },
+      filter: function (layerId, fid) { if (active !== layerId) setTab(layerId, true); setFilter(fid); },
+      view: goView
+    };
+    root.lakeMap = api;
+    LakeMap.maps.push(api);
+    if (root.hasAttribute('data-hash')) {
+      var hsh = (location.hash || '').slice(1);
+      tabIds.forEach(function (id) {
+        var L = byId[id];
+        if (L.hash && hsh.indexOf(L.hash) === 0) { var fid = hsh.slice(L.hash.length); ensure(L); if (state[id].nodes[fid]) api.select(id, fid, true); }
+      });
+    }
+  }
+
+  /* "Show on the map" buttons anywhere on the page: data-map-show="islands:phelps".
+     Cards with data-map-item="islands:phelps" and data-cat follow the map's filter. */
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-map-show]');
+    if (!b) return;
+    var parts = b.getAttribute('data-map-show').split(':');
+    var m = LakeMap.maps[0];
+    if (!m) return;
+    m.root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    m.select(parts[0], parts[1], true);
+  });
+  document.addEventListener('lakemap:filter', function (ev) {
+    var lid = ev.detail.layer, fid = ev.detail.filter, any = false;
+    document.querySelectorAll('[data-map-item^="' + lid + ':"]').forEach(function (card) {
+      card.hidden = !(fid === 'all' || card.getAttribute('data-cat') === fid);
+      any = true;
+    });
+    if (!any) return;
+    document.querySelectorAll('[data-map-group]').forEach(function (sec) { sec.hidden = !sec.querySelector('[data-map-item]:not([hidden])'); });
+    document.querySelectorAll('[data-map-filter-note]').forEach(function (n) { n.hidden = fid === 'all'; });
+  });
+
+  function boot() { document.querySelectorAll('[data-lake-map]').forEach(init); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();

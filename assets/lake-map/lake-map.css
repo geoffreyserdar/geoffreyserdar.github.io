@@ -1,0 +1,93 @@
+/* Lake map: tabs, chips, the map, its names and the panel. Colors for the drawing itself
+   (water, land, island and bay fills) come from the map data, not from this file. */
+.lm { margin: 8px 0 0; }
+.lm-tabs { display: flex; gap: 4px; padding: 4px; margin: 0 0 14px; background: var(--sand); border-radius: 999px; width: max-content; max-width: 100%; }
+.lm-tab { -webkit-appearance: none; appearance: none; border: 0; background: transparent; color: var(--ink-soft); font-family: var(--font-ui); font-size: 14px; font-weight: 700; letter-spacing: .04em; padding: 10px 22px; min-height: 44px; border-radius: 999px; cursor: pointer; }
+.lm-tab[aria-selected="true"] { background: var(--ink-head); color: var(--parchment); }
+.lm-tab:focus-visible, .lm-chip:focus-visible, .lm-viewbtn:focus-visible, .lm-zbtn:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+@media (max-width: 480px) { .lm-tabs { width: 100%; } .lm-tab { flex: 1 1 auto; padding: 10px 6px; font-size: 12.5px; letter-spacing: .02em; white-space: nowrap; } }
+.lm-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.lm-chip { -webkit-appearance: none; appearance: none; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--parchment); color: var(--ink-head); border-radius: 999px; padding: 7px 14px 7px 10px; min-height: 40px; font-family: var(--font-ui); font-size: 13px; font-weight: 600; line-height: 1.2; cursor: pointer; }
+.lm-chip[data-filter="all"] { padding-left: 14px; }
+.lm-chip[aria-pressed="true"] { border-color: var(--ink-head); box-shadow: inset 0 0 0 1px var(--ink-head); background: var(--sand); }
+.lm-sw { width: 16px; height: 16px; border-radius: 50%; background: var(--sw); box-shadow: 0 0 0 1.5px var(--sw-line); display: inline-block; flex: none; }
+.lm-sw-dash { background: transparent; box-shadow: none; border: 2px dashed var(--sw-line); border-radius: 4px; }
+.lm-figure { position: relative; margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; aspect-ratio: 768 / 556; background: var(--sand); }
+.lm-svg, .lm-svg img, .lm-svg svg { display: block; width: 100%; height: 100%; }
+.lm-svg img { object-fit: cover; }
+.lm-svg svg { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.lm.lm-zoomed .lm-svg svg { touch-action: none; cursor: grab; }
+.lm-svg path { vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.lm-water { stroke-width: 1; }
+.lm-area { cursor: pointer; outline: none; transition: opacity .2s ease, stroke-width .15s ease; }
+.lm-type-areas .lm-area { stroke-width: 1.1; }
+.lm-l-islands .lm-area { stroke-width: 1.3; }
+.lm-area.hov, .lm-area:focus-visible { stroke-width: 2.4; }
+.lm-area.sel { stroke-width: 3; }
+.lm-area.lm-off { opacity: .14; pointer-events: none; }
+.lm-l-cities.lm-has-sel .lm-area:not(.sel), .lm-l-bays.lm-has-sel .lm-area:not(.sel) { opacity: .55; }
+.lm-l-cities .lm-area.sel { stroke: var(--ink-head); }
+.lm-l-bays .lm-area.sel { stroke: var(--ink-head); }
+.lm-toggle-shape { stroke-width: 2.6; stroke-dasharray: 7 5; }
+.lm-mark { cursor: pointer; outline: none; }
+.lm-mark .hit { fill: transparent; }
+.lm-mark .dot { stroke-width: 2.2; vector-effect: non-scaling-stroke; }
+.lm-mark.sel .dot, .lm-mark.hov .dot, .lm-mark:focus-visible .dot { stroke: var(--ink-head); stroke-width: 2.6; }
+.lm-mark.lm-static { cursor: default; pointer-events: none; }
+.lm-leader { stroke-width: 1.4; vector-effect: non-scaling-stroke; opacity: .8; }
+.lm-pill { opacity: 0; pointer-events: none; transition: opacity .28s ease; cursor: pointer; }
+.lm-pill.on { opacity: 1; pointer-events: auto; }
+.lm-pill.lm-static { pointer-events: none; }
+.lm-pill text { font-family: var(--font-ui); letter-spacing: .01em; }
+.lm-pill-light rect { fill: var(--parchment); stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.lm-pill-light text { fill: var(--ink-head); }
+.lm-pill-light.lm-t2 text, .lm-pill-light.lm-t3 text { fill: var(--ink-soft); }
+.lm-pill-dark rect { fill: var(--ink-head); stroke: var(--parchment); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.lm-pill-dark text { fill: var(--parchment); }
+.lm-pill-dark.lm-t2 rect { fill: var(--ink-soft); }
+.lm-pill.sel rect { fill: var(--ink-head); stroke: var(--brass-soft); }
+.lm-pill.sel text { fill: var(--parchment); }
+.lm .lm-cue { position: absolute; left: 12px; bottom: 12px; -webkit-appearance: none; appearance: none; border: 1px solid var(--line); background: var(--parchment); color: var(--ink-soft); border-radius: 999px; padding: 6px 12px; min-height: 32px; font-family: var(--font-ui); font-size: 12px; font-weight: 600; letter-spacing: .02em; cursor: pointer; opacity: .94; }
+.lm .lm-cue[hidden] { display: none; }
+.lm-ctrl { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin: 12px 0 0; }
+.lm-views { display: flex; flex-wrap: wrap; gap: 8px; }
+.lm-viewbtn { -webkit-appearance: none; appearance: none; border: 1px solid var(--brass); background: transparent; color: var(--brass-text); border-radius: 999px; padding: 8px 14px; min-height: 40px; font-family: var(--font-ui); font-size: 13px; font-weight: 600; cursor: pointer; }
+.lm-viewbtn:hover { background: var(--sand); }
+.lm-zoom { position: absolute; right: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 8px; }
+.lm-zbtn { -webkit-appearance: none; appearance: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); background: var(--parchment); color: var(--ink-head); font-family: var(--font-ui); font-size: 22px; font-weight: 600; line-height: 1; cursor: pointer; padding: 0; }
+.lm-hint { font-family: var(--font-ui); font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+.lm-panel { margin: 16px 0 0; padding: 20px 22px; background: var(--sand); border-radius: 10px; border-left: 4px solid var(--brass); }
+.lm-panel-kicker { font-family: var(--font-ui); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--brass-text); margin: 0 0 4px; }
+.lm-panel-name { font-family: var(--font-head); font-weight: 600; font-size: 30px; line-height: 1.1; color: var(--ink-head); margin: 0 0 10px; }
+.lm-panel-name span { font-style: italic; font-weight: 500; font-size: .62em; color: var(--ink-soft); }
+.lm-meta { list-style: none; padding: 0; margin: 0 0 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; font-size: 16px; line-height: 1.45; }
+.lm-meta b { display: block; font-family: var(--font-ui); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--brass-text); }
+.lm-meta a { color: var(--brass-text); }
+@media (max-width: 640px) { .lm-meta { grid-template-columns: 1fr; } }
+.lm-panel-story { font-size: 17px; margin: 0 0 10px; }
+.lm-panel-cta { margin: 4px 0 8px; }
+.lm-go { display: inline-block; background: var(--brass-fill); color: var(--parchment); font-family: var(--font-ui); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: 12px 18px; border-radius: var(--radius); }
+.lm-panel-links { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-family: var(--font-ui); font-size: 13px; font-weight: 600; }
+.lm-panel-links a { color: var(--brass-text); }
+.lm-tabs[hidden], .lm-bar[hidden] { display: none; }
+@media (max-width: 600px) {
+  .lm-figure { aspect-ratio: 1 / 1; }
+  .lm-bar { gap: 6px; }
+  .lm-chip { padding: 6px 12px 6px 9px; font-size: 12.5px; min-height: 38px; }
+  .lm-zoom { right: 8px; bottom: 8px; gap: 6px; }
+  .lm-zbtn { width: 40px; height: 40px; font-size: 20px; }
+  .lm .lm-cue { left: 8px; bottom: 8px; }
+  .lm-viewbtn { padding: 8px 12px; font-size: 12.5px; }
+  .lm-views { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+  .lm-views::-webkit-scrollbar { display: none; }
+  .lm-viewbtn { flex: none; }
+}
+
+/* Nearby Lakes: a soft gray Lake Minnetonka as the reference, colored lakes around it */
+.lm-l-nearby-lakes .lm-area { stroke-width: 1.2; }
+.lm-l-nearby-lakes.lm-has-sel .lm-area:not(.sel) { opacity: .6; }
+.lm-l-nearby-lakes .lm-area.sel { stroke: var(--ink-head); }
+.lm-pill.lm-ref rect { fill: transparent; stroke: none; }
+.lm-pill.lm-ref text { fill: var(--muted); font-weight: 600; letter-spacing: .08em; }
+.lm[data-active="nearby-lakes"] .lm-cue { left: auto; right: 68px; }
+@media (max-width: 600px) { .lm[data-active="nearby-lakes"] .lm-cue { left: 8px; right: auto; } }
