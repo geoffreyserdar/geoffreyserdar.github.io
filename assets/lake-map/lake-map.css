@@ -91,3 +91,10 @@
 .lm-pill.lm-ref text { fill: var(--muted); font-weight: 600; letter-spacing: .08em; }
 .lm[data-active="nearby-lakes"] .lm-cue { left: auto; right: 68px; }
 @media (max-width: 600px) { .lm[data-active="nearby-lakes"] .lm-cue { left: 8px; right: auto; } }
+
+/* You are here tag and sale pins (added 2026-12-14 for town, bay and lake pages) */
+.lm-here-tag { fill: #FBF6EA; stroke: #8C3A2A; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.lm-here-text { fill: #8C3A2A; font-family: var(--font-ui, Montserrat, Inter, system-ui, sans-serif); letter-spacing: .02em; }
+.lm-here-line { stroke: #8C3A2A; stroke-width: 1.4; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.lm-here-dot { fill: #8C3A2A; stroke: #FBF6EA; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.lm-mark-pin .lm-pin-outer { stroke-width: 2.4; }

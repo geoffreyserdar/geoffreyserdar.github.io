@@ -3,6 +3,9 @@
      <div class="lm" data-lake-map data-src="/assets/lake-map/lake-minnetonka.json"
           data-tabs="cities,bays,islands" data-default-tab="islands"></div>
    Optional: data-view="chain" (start view), data-hash (open #island-<id>), data-toggles="off",
+   data-focus="cities:shorewood" (open centered and zoomed on that place, with a "You are here" tag),
+   data-here="bays:st-albans" (the tag only, no zoom), data-pins='[...]'
+   (sale pins: [{"x":..,"y":..,"addr":"Street name","town":"..","sold":"..","price":".."}]),
    and <script type="application/json" class="lm-extra"> with extra "layers" or "views".
    data-default-tab takes any layer id: cities, bays, islands, nearby-lakes.
    A layer may set "extent" ([x, y, w, h]) to frame more than the lake, "aspect" for a taller map, and "base" to restyle the lake behind it.
@@ -63,10 +66,37 @@
     var all = (data.layers || []).concat(extra.layers || []);
     var byId = {};
     all.forEach(function (L) { byId[L.id] = L; L.children = []; });
-    all.forEach(function (L) { if (L.attach && byId[L.attach]) byId[L.attach].children.push(L); });
+    var overlays = [];
+    all.forEach(function (L) { if (L.attach === '*') overlays.push(L); else if (L.attach && byId[L.attach]) byId[L.attach].children.push(L); });
     var tabIds = (root.getAttribute('data-tabs') || all.filter(function (L) { return !L.attach; }).map(function (L) { return L.id; }).join(','))
       .split(',').map(function (s) { return s.trim(); }).filter(function (id) { return byId[id] && !byId[id].attach; });
     if (!tabIds.length) return;
+    tabIds.forEach(function (id) { overlays.forEach(function (o) { byId[id].children.push(o); }); });
+
+    /* sale pins carried over from the old chart: one overlay layer on every tab */
+    var pins = extra.pins;
+    if (!pins && root.getAttribute('data-pins')) { try { pins = JSON.parse(root.getAttribute('data-pins')); } catch (e) { pins = null; } }
+    if (pins && pins.length) {
+      var pinLayer = { id: 'sale-pins', attach: '*', type: 'points', marker: 'pin', r: 6, color: '#8C3A2A', labels: { pill: 'light' }, features: [], children: [] };
+      pins.forEach(function (p, i) {
+        var meta = [[p.town ? '<li><b>Town</b>' + p.town + '</li>' : '', p.sold ? '<li><b>Sold</b>' + p.sold + '</li>' : '', p.price ? '<li><b>Price</b>' + p.price + '</li>' : ''].join('')];
+        pinLayer.features.push({ id: 'sale-pin-' + (i + 1), name: p.addr || 'Sale', x: +p.x, y: +p.y, tier: 1,
+          panel: '<p class="lm-panel-kicker">Sale on the map</p><h3 class="lm-panel-name">' + (p.addr || 'Sale') + '</h3>' + (meta[0] ? '<ul class="lm-meta">' + meta[0] + '</ul>' : '') });
+      });
+      byId[pinLayer.id] = pinLayer;
+      tabIds.forEach(function (id) { byId[id].children.push(pinLayer); });
+    }
+
+    /* You are here: data-focus zooms to the place on the opening tab; data-here only marks it */
+    function placeOf(spec) {
+      if (!spec) return null;
+      var parts = spec.split(':'), lid = parts.length > 1 ? parts[0].trim() : null, fid = parts[parts.length - 1].trim();
+      var ids = lid ? [lid] : tabIds, found = null;
+      ids.forEach(function (id) { var L = byId[id]; if (!L || found) return; [].concat(L.features || [], [].concat.apply([], (L.children || []).map(function (c) { return c.features || []; }))).forEach(function (f) { if (!found && f.id === fid) found = { layer: id, f: f }; }); });
+      return found;
+    }
+    var focusSpec = root.getAttribute('data-focus');
+    var herePlace = placeOf(focusSpec || root.getAttribute('data-here'));
     var active = root.getAttribute('data-default-tab');
     if (tabIds.indexOf(active) < 0) active = tabIds[0];
     var togglesOn = root.getAttribute('data-toggles') !== 'off';
@@ -95,6 +125,7 @@
     }
     holder.innerHTML = '';
     holder.appendChild(svg);
+    var hereG = el('g', { 'class': 'lm-here', 'pointer-events': 'none' }, svg);
     root.classList.add('lm-ready');
 
     var view = { x: FULL.x, y: FULL.y, w: FULL.w, h: FULL.h };
@@ -130,7 +161,11 @@
           if (layer.type === 'points' || (layer.badges && layer.type === 'areas' && f.d)) {
             var mg = node.mark = el('g', { 'class': 'lm-mark lm-mark-' + (layer.marker || 'dot') + (interactive ? '' : ' lm-static'), 'data-id': f.id }, st.marks);
             el('circle', { 'class': 'hit', r: 1 }, mg);
-            if (layer.marker === 'square') el('rect', { 'class': 'dot', fill: color, stroke: stroke }, mg);
+            if (layer.marker === 'pin') {
+              el('circle', { 'class': 'dot lm-pin-outer', fill: '#F6EFE0', stroke: color }, mg);
+              el('circle', { 'class': 'lm-pin-inner', fill: color }, mg);
+            }
+            else if (layer.marker === 'square') el('rect', { 'class': 'dot', fill: color, stroke: stroke }, mg);
             else el('circle', { 'class': 'dot', fill: color, stroke: '#FFFFFF' }, mg);
             node.leader = el('line', { 'class': 'lm-leader', stroke: color }, st.leaders);
             if (interactive) { mg.setAttribute('tabindex', '0'); mg.setAttribute('role', 'button'); mg.setAttribute('aria-label', f.name); }
@@ -284,6 +319,8 @@
         hit.setAttribute('r', (bd.r + 9) * u);
         if (dot.tagName === 'rect') { dot.setAttribute('x', -rr * u); dot.setAttribute('y', -rr * u); dot.setAttribute('width', 2 * rr * u); dot.setAttribute('height', 2 * rr * u); }
         else dot.setAttribute('r', rr * u);
+        var pinIn = n.mark.querySelector('.lm-pin-inner');
+        if (pinIn) pinIn.setAttribute('r', rr * 0.4 * u);
         var moved2 = Math.abs(bd.x - bd.ox) + Math.abs(bd.y - bd.oy) > 3;
         n.leader.style.display = moved2 ? '' : 'none';
         if (moved2) {
@@ -394,10 +431,37 @@
         pill.classList.add('on');
         pill.classList.toggle('sel', f.id === s.sel);
       });
+      drawHere(placed, W, H, u, narrow);
       if (cue) {
         var showCue = hiddenByZoom > 0 && k < maxNeed;
         cue.hidden = !showCue;
       }
+    }
+    function drawHere(placed, W, H, u, narrow) {
+      while (hereG.firstChild) hereG.removeChild(hereG.firstChild);
+      if (!herePlace) return;
+      var f = herePlace.f, a = f.anchor || (f.bounds ? [(f.bounds[0] + f.bounds[2]) / 2, (f.bounds[1] + f.bounds[3]) / 2] : [f.x, f.y]);
+      var cx = (a[0] - view.x) / u, cy = (a[1] - view.y) / u;
+      if (cx < -20 || cy < -20 || cx > W + 20 || cy > H + 20) return;
+      var fs = narrow ? 11 : 12, label = 'You are here';
+      var tw = textW(label, fs, 700), pw = tw + 16, ph = Math.round(fs * 1.8), gap = 12;
+      var spots = [[cx - pw / 2, cy - gap - ph], [cx - pw / 2, cy + gap], [cx + gap, cy - ph / 2], [cx - gap - pw, cy - ph / 2]];
+      var pick = null;
+      for (var i = 0; i < spots.length && !pick; i++) {
+        var box = { x: spots[i][0], y: spots[i][1], w: pw, h: ph };
+        if (box.x < 4 || box.y < 4 || box.x + pw > W - 4 || box.y + ph > H - 4) continue;
+        var hit = placed.some(function (p) { return overlap(box, p); });
+        if (!hit || i === spots.length - 1) pick = box;
+      }
+      if (!pick) pick = { x: Math.min(Math.max(cx - pw / 2, 4), W - pw - 4), y: Math.min(Math.max(cy - gap - ph, 4), H - ph - 4), w: pw, h: ph };
+      var X = function (v) { return view.x + v * u; };
+      var tx = Math.min(Math.max(cx, pick.x + 6), pick.x + pw - 6), ty = cy < pick.y ? pick.y : (cy > pick.y + ph ? pick.y + ph : pick.y + ph / 2);
+      var dist = Math.hypot(cx - tx, cy - ty);
+      if (dist > 10) el('line', { x1: X(cx), y1: X(cy), x2: X(tx), y2: X(ty), 'class': 'lm-here-line' }, hereG);
+      el('circle', { cx: X(cx), cy: X(cy), r: 4.5 * u, 'class': 'lm-here-dot' }, hereG);
+      el('rect', { x: X(pick.x), y: X(pick.y), width: pw * u, height: ph * u, rx: 4 * u, 'class': 'lm-here-tag' }, hereG);
+      var t = el('text', { x: X(pick.x + pw / 2), y: X(pick.y + ph / 2 + 0.5), 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': fs * u, 'font-weight': 700, 'class': 'lm-here-text' }, hereG);
+      t.textContent = label;
     }
     function sides(pref, fn) {
       var order = [pref || 'r', 'r', 'l', 't', 'b'], out = [], seen = {};
@@ -590,6 +654,13 @@
     introTab = active;
     buildTabs();
     setTab(active, true);
+    var focusPlace = focusSpec ? placeOf(focusSpec) : null;
+    if (focusPlace && focusPlace.layer === active && focusPlace.f.bounds) {
+      var fb = focusPlace.f.bounds, fw = fb[2] - fb[0], fh = fb[3] - fb[1], pad = Math.max(fw, fh) * 0.35 + 20;
+      ensure(layer());
+      if (focusPlace.f.panel) select(focusPlace.f.id, false);
+      go(fitBox([fb[0] - pad, fb[1] - pad, fb[2] + pad, fb[3] + pad], 150), true);
+    }
     var api = {
       root: root,
       setTab: setTab,
