@@ -17,6 +17,7 @@
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
   var LakeMap = window.LakeMap = window.LakeMap || { maps: [] };
+  var clipSeq = LakeMap.clipSeq || 0;
 
   function el(tag, attrs, parent) {
     var n = document.createElementNS(NS, tag);
@@ -126,7 +127,38 @@
     holder.innerHTML = '';
     holder.appendChild(svg);
     var hereG = el('g', { 'class': 'lm-here', 'pointer-events': 'none' }, svg);
+    /* bay fills follow the real water: clip the bays layer to the lake water polygon */
+    var defs = el('defs', {}, svg);
+    var clipW = el('clipPath', { id: 'lm-clip-water-' + (++clipSeq), clipPathUnits: 'userSpaceOnUse' }, defs);
+    LakeMap.clipSeq = clipSeq;
+    el('path', { d: data.base.water, 'clip-rule': 'evenodd' }, clipW);
+    svg.insertBefore(defs, svg.firstChild);
+    var topLabels = el('g', { 'class': 'lm-top-labels' }, svg);
     root.classList.add('lm-ready');
+    /* name pills now live in the top label layer, outside their tab's group: route their taps,
+       keyboard and hover to the active tab */
+    topLabels.addEventListener('click', function (ev) {
+      if (moved) return;
+      var t = ev.target.closest('[data-id]');
+      if (!t) return;
+      var s0 = st(); if (!s0) return;
+      var n = s0.nodes[t.getAttribute('data-id')];
+      if (n && n.f.panel) select(n.f.id, false);
+    });
+    topLabels.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Enter' && ev.key !== ' ') return;
+      var t = ev.target.closest('[data-id]');
+      var s0 = st(); if (!t || !s0) return;
+      ev.preventDefault(); select(t.getAttribute('data-id'), false);
+    });
+    topLabels.addEventListener('pointerover', function (ev) {
+      if (ev.pointerType !== 'mouse') return;
+      var t = ev.target.closest('[data-id]');
+      var s0 = st(); if (!s0) return;
+      var id = t ? t.getAttribute('data-id') : null;
+      if (id !== s0.hover) { s0.hover = id; mark(); layout(); }
+    });
+    topLabels.addEventListener('pointerleave', function () { var s0 = st(); if (s0 && s0.hover) { s0.hover = null; mark(); layout(); } });
 
     var view = { x: FULL.x, y: FULL.y, w: FULL.w, h: FULL.h };
     var state = {};
@@ -142,6 +174,7 @@
       var st = state[L.id] = { sel: null, hover: null, filter: 'all', toggles: {}, nodes: {}, pills: {} };
       var g = st.g = el('g', { 'class': 'lm-layer lm-type-' + L.type + ' lm-l-' + L.id, 'data-layer': L.id }, svg);
       var shapes = el('g', { 'class': 'lm-shapes' }, g);
+      if (L.id === 'bays') shapes.setAttribute('clip-path', 'url(#' + clipW.getAttribute('id') + ')');
       st.toggleG = el('g', { 'class': 'lm-toggles' }, g);
       st.leaders = el('g', { 'class': 'lm-leaders' }, g);
       st.marks = el('g', { 'class': 'lm-marks' }, g);
@@ -149,9 +182,14 @@
       /* 2026-12-14 hit order: name pills and badges sit UNDER the island/area shapes, so a
          neighbour's label or badge can never steal a tap on a small island. Pills stay
          clickable wherever no shape covers them. */
-      g.insertBefore(st.labels, shapes);
+      /* 2026-12-14 hit order: badges and leader lines sit UNDER the shapes, so a neighbour's
+         badge can never steal a tap on a small island. Name pills are lifted into the single
+         top-most label layer (topLabels) so every name paints above all colored fills. */
       g.insertBefore(st.marks, shapes);
       g.insertBefore(st.leaders, shapes);
+      g.removeChild(st.labels);
+      st.labels.setAttribute('data-layer', L.id);
+      topLabels.appendChild(st.labels);
       function addFeatures(layer, owner) {
         (layer.features || []).forEach(function (f) {
           f.__layer = layer;
@@ -255,8 +293,31 @@
       anim = requestAnimationFrame(step);
     }
     function goView(name, instant) {
+      if (name === 'here') {
+        var hp = hereTarget();
+        if (hp && hp.f.bounds) {
+          var hb = hp.f.bounds, hw = Math.max(hb[2] - hb[0], hb[3] - hb[1]), hpad = Math.max(hw * 0.35, 20);
+          /* 2026-12-14: stay on the tab the visitor is using; just frame the page's place */
+          go(fitBox([hb[0] - hpad, hb[1] - hpad, hb[2] + hpad, hb[3] + hpad], 150), instant);
+          return;
+        }
+        name = 'all';
+      }
       var v = views[name];
       go(fitBox(v ? v.box : [FULL.x, FULL.y, FULL.x + FULL.w, FULL.y + FULL.h]), instant);
+    }
+    /* "This town / bay / island / lake": the page's own place (data-focus or data-here) */
+    function hereTarget() {
+      var fp = focusSpec ? placeOf(focusSpec) : null;
+      if (fp) return fp;
+      var hs = root.getAttribute('data-here');
+      return hs ? placeOf(hs) : null;
+    }
+    function hereLabel() {
+      var hp = hereTarget();
+      if (!hp) return null;
+      /* name the button for the tab in view; the page's place when that tab has no feature there */
+      return { cities: 'This town', bays: 'This bay', islands: 'This island', 'nearby-lakes': 'This lake' }[active] || 'This place';
     }
     function zoomBy(f, cx, cy) {
       if (cx === undefined) { cx = view.x + view.w / 2; cy = view.y + view.h / 2; }
@@ -343,6 +404,9 @@
         var b0 = toPx(f.bounds[0], f.bounds[1]), b1 = toPx(f.bounds[2], f.bounds[3]);
         shapes.push({ x: b0[0], y: b0[1], w: b1[0] - b0[0], h: b1[1] - b0[1], id: f.id });
       });
+      /* 2026-12-14: reserve the You are here tag first so no name is placed under it */
+      herePlan = planHere(W, H, narrow);
+      if (herePlan) placed.push({ x: herePlan.box.x - 3, y: herePlan.box.y - 2, w: herePlan.box.w + 6, h: herePlan.box.h + 4, id: '__here' });
       // names, in order of importance
       var order = nodes.slice().sort(function (a, b) {
         function pri(n) {
@@ -408,21 +472,51 @@
           if (sd === 't') return { x: x + w / 2 - pw / 2, y: y - ph - 2 };
           return { x: x + w / 2 - pw / 2, y: y + hh + 2 };
         }
+        /* 2026-12-14: more spots around the feature (slid along each side, then one step further out) */
+        (function () {
+          var base = cands.slice(), extra = [];
+          base.forEach(function (c0) {
+            [ph + 6, -(ph + 6), pw * 0.5 + 6, -(pw * 0.5 + 6)].forEach(function (d) { extra.push({ x: c0.x + d, y: c0.y }); });
+            [ph + 6, -(ph + 6)].forEach(function (d) { extra.push({ x: c0.x, y: c0.y + d }); });
+          });
+          if (f.bounds) {
+            var e0 = toPx(f.bounds[0], f.bounds[1]), e1 = toPx(f.bounds[2], f.bounds[3]);
+            ['t', 'b', 'r', 'l'].forEach(function (sd) {
+              var c1 = around(e0[0] - 3, e0[1] - 3, e1[0] - e0[0] + 6, e1[1] - e0[1] + 6, sd);
+              if (sd === 't' || sd === 'b') extra.push({ x: c1.x, y: c1.y + (sd === 't' ? -ph - 4 : ph + 4) });
+              else extra.push({ x: c1.x + (sd === 'l' ? -pw * 0.5 - 4 : pw * 0.5 + 4), y: c1.y });
+            });
+          }
+          cands = base.concat(extra);
+        })();
         /* score each spot: earlier candidates are closer to the name's own shape; a major
            name may sit over a small badge at a small cost rather than drift away from its island */
         var pick = null, bestScore = Infinity;
         for (var c = 0; c < cands.length; c++) {
           var box = { x: Math.min(Math.max(cands[c].x, 4), W - pw - 4), y: Math.min(Math.max(cands[c].y, 4), H - ph - 4), w: pw, h: ph };
           if (Math.abs(box.x - cands[c].x) > pw * 0.6 || Math.abs(box.y - cands[c].y) > ph * 1.2) continue;
+          /* keep the whole name inside the frame: if clamping moved it, it must end fully inside */
+          if (box.x < 3.5 || box.y < 3.5 || box.x + pw > W - 3.5 || box.y + ph > H - 3.5) continue;
+          /* keep it near its own feature */
+          var fcx = Math.min(Math.max(p0[0], f.bounds ? toPx(f.bounds[0], f.bounds[1])[0] : p0[0]), f.bounds ? toPx(f.bounds[2], f.bounds[3])[0] : p0[0]);
+          var fcy = Math.min(Math.max(p0[1], f.bounds ? toPx(f.bounds[0], f.bounds[1])[1] : p0[1]), f.bounds ? toPx(f.bounds[2], f.bounds[3])[1] : p0[1]);
+          var ndx = Math.max(box.x - fcx, fcx - (box.x + pw), 0), ndy = Math.max(box.y - fcy, fcy - (box.y + ph), 0);
+          if (!n.badge && Math.hypot(ndx, ndy) > Math.max(pw, 70)) continue;
           var hit = false, badgeHits = 0;
           for (var q = 0; q < placed.length; q++) {
             if (placed[q].id === f.id || !overlap(box, placed[q])) continue;
-            if (placed[q].badge && tier === 1) badgeHits++;
-            else { hit = true; break; }
+            /* 2026-12-14: names sit on the top layer, so a name over another island's badge would
+               steal its tap: badges are hard obstacles now */
+            hit = true; break;
           }
           if (hit) continue;
           var shapeHits = 0;
-          for (var q2 = 0; q2 < shapes.length; q2++) if (shapes[q2].id !== f.id && overlap(box, shapes[q2])) shapeHits++;
+          for (var q2 = 0; q2 < shapes.length; q2++) if (shapes[q2].id !== f.id && overlap(box, shapes[q2])) {
+            /* never cover a small island (under 40px): its whole tap target would be under the name */
+            if (shapes[q2].w < 40 && shapes[q2].h < 40) { shapeHits = 99; break; }
+            shapeHits++;
+          }
+          if (shapeHits >= 99) continue;
           var score = c + badgeHits * 1.5 + shapeHits * 3;
           if (score < bestScore) { bestScore = score; pick = box; }
         }
@@ -443,33 +537,49 @@
         cue.hidden = !showCue;
       }
     }
-    function drawHere(placed, W, H, u, narrow) {
-      while (hereG.firstChild) hereG.removeChild(hereG.firstChild);
-      /* 2026-12-14: keep the You are here tag above the shapes. A selected shape is raised to the
-         end of its group, which hid the tag on /minnetonka/ where the city fill sits under it. */
-      if (svg.lastChild !== hereG) svg.appendChild(hereG);
-      if (!herePlace) return;
+    function planHere(W, H, narrow, placed) {
+      if (!herePlace) return null;
+      placed = placed || [];
       var f = herePlace.f, a = f.anchor || (f.bounds ? [(f.bounds[0] + f.bounds[2]) / 2, (f.bounds[1] + f.bounds[3]) / 2] : [f.x, f.y]);
-      var cx = (a[0] - view.x) / u, cy = (a[1] - view.y) / u;
-      if (cx < -20 || cy < -20 || cx > W + 20 || cy > H + 20) return;
+      var cx = (a[0] - view.x) / unit(), cy = (a[1] - view.y) / unit();
+      if (cx < -20 || cy < -20 || cx > W + 20 || cy > H + 20) return null;
       var fs = narrow ? 11 : 12, label = 'You are here';
       var tw = textW(label, fs, 700), pw = tw + 16, ph = Math.round(fs * 1.8), gap = 12;
-      var spots = [[cx - pw / 2, cy - gap - ph], [cx - pw / 2, cy + gap], [cx + gap, cy - ph / 2], [cx - gap - pw, cy - ph / 2]];
+      var spots = [[cx - pw / 2, cy - gap - ph], [cx - pw / 2, cy + gap], [cx + gap, cy - ph / 2], [cx - gap - pw, cy - ph / 2],
+        [cx - pw / 2, cy - gap - 2 * ph - 6], [cx - pw / 2, cy + gap + ph + 6], [cx + gap, cy - gap - ph], [cx - gap - pw, cy - gap - ph], [cx + gap, cy + gap], [cx - gap - pw, cy + gap]];
       var pick = null;
       for (var i = 0; i < spots.length && !pick; i++) {
         var box = { x: spots[i][0], y: spots[i][1], w: pw, h: ph };
         if (box.x < 4 || box.y < 4 || box.x + pw > W - 4 || box.y + ph > H - 4) continue;
-        var hit = placed.some(function (p) { return overlap(box, p); });
-        if (!hit || i === spots.length - 1) pick = box;
+        if (!placed.some(function (p) { return overlap(box, p); })) pick = box;
+      }
+      if (!pick) for (var j = 0; j < spots.length && !pick; j++) {
+        var b2 = { x: spots[j][0], y: spots[j][1], w: pw, h: ph };
+        if (b2.x >= 4 && b2.y >= 4 && b2.x + pw <= W - 4 && b2.y + ph <= H - 4) pick = b2;
       }
       if (!pick) pick = { x: Math.min(Math.max(cx - pw / 2, 4), W - pw - 4), y: Math.min(Math.max(cy - gap - ph, 4), H - ph - 4), w: pw, h: ph };
+      return { box: pick, cx: cx, cy: cy, fs: fs, label: label };
+    }
+    var herePlan = null;
+    function drawHere(placed, W, H, u, narrow) {
+      while (hereG.firstChild) hereG.removeChild(hereG.firstChild);
+      /* 2026-12-14: keep the You are here tag above the shapes. A selected shape is raised to the
+         end of its group, which hid the tag on /minnetonka/ where the city fill sits under it. */
+      /* names above every fill, the You are here tag above the names */
+      if (svg.lastChild !== topLabels && hereG.previousSibling !== topLabels) svg.appendChild(topLabels);
+      if (svg.lastChild !== hereG) svg.appendChild(hereG);
+      var plan = herePlan || planHere(W, H, narrow, placed);
+      if (!plan) return;
+      var pick = plan.box, cx = plan.cx, cy = plan.cy, fs = plan.fs, label = plan.label, pw = pick.w, ph = pick.h;
       var X = function (v) { return view.x + v * u; };
+      /* 2026-12-14: y positions must use view.y (view.x differs whenever the view is not square-aligned, which shifted the You are here tag onto names) */
+      var Y = function (v) { return view.y + v * u; };
       var tx = Math.min(Math.max(cx, pick.x + 6), pick.x + pw - 6), ty = cy < pick.y ? pick.y : (cy > pick.y + ph ? pick.y + ph : pick.y + ph / 2);
       var dist = Math.hypot(cx - tx, cy - ty);
-      if (dist > 10) el('line', { x1: X(cx), y1: X(cy), x2: X(tx), y2: X(ty), 'class': 'lm-here-line' }, hereG);
-      el('circle', { cx: X(cx), cy: X(cy), r: 4.5 * u, 'class': 'lm-here-dot' }, hereG);
-      el('rect', { x: X(pick.x), y: X(pick.y), width: pw * u, height: ph * u, rx: 4 * u, 'class': 'lm-here-tag' }, hereG);
-      var t = el('text', { x: X(pick.x + pw / 2), y: X(pick.y + ph / 2 + 0.5), 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': fs * u, 'font-weight': 700, 'class': 'lm-here-text' }, hereG);
+      if (dist > 10) el('line', { x1: X(cx), y1: Y(cy), x2: X(tx), y2: Y(ty), 'class': 'lm-here-line' }, hereG);
+      el('circle', { cx: X(cx), cy: Y(cy), r: 4.5 * u, 'class': 'lm-here-dot' }, hereG);
+      el('rect', { x: X(pick.x), y: Y(pick.y), width: pw * u, height: ph * u, rx: 4 * u, 'class': 'lm-here-tag' }, hereG);
+      var t = el('text', { x: X(pick.x + pw / 2), y: Y(pick.y + ph / 2 + 0.5), 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': fs * u, 'font-weight': 700, 'class': 'lm-here-text' }, hereG);
       t.textContent = label;
     }
     function sides(pref, fn) {
@@ -576,12 +686,18 @@
     }
     function buildCtrl(L) {
       ctrl.innerHTML = '';
-      var vlist = (root.getAttribute('data-views') || (L.views || ['all']).join(',')).split(',');
+      /* 2026-12-14: every tab gets the layer's full set of views; a page's data-views can only add
+         (for example the Islands drive-in view), never shrink the set */
+      var vlist = (L.views || ['all']).slice();
+      (root.getAttribute('data-views') || '').split(',').forEach(function (v) { v = v.trim(); if (v && views[v] && vlist.indexOf(v) < 0 && !(v === 'chain' && L.id !== 'islands')) vlist.push(v); });
       var vb = h('div', 'lm-views', ctrl);
       vlist.forEach(function (v) {
         v = v.trim();
         if (!views[v]) return;
-        var b = h('button', 'lm-viewbtn', vb, (px() < 560 && views[v].short) || views[v].label);
+        var text = (px() < 560 && views[v].short) || views[v].label;
+        if (v === 'here') { text = hereLabel(); if (!text) return; }
+        var b = h('button', 'lm-viewbtn', vb, text);
+        b.setAttribute('data-view', v);
         b.type = 'button';
         b.addEventListener('click', function () { goView(v); });
       });
@@ -598,7 +714,7 @@
       if (!byId[id]) return;
       active = id;
       var L = layer(), s = ensure(L);
-      Object.keys(state).forEach(function (k) { state[k].g.style.display = k === id ? '' : 'none'; });
+      Object.keys(state).forEach(function (k) { state[k].g.style.display = k === id ? '' : 'none'; if (state[k].labels) state[k].labels.style.display = k === id ? '' : 'none'; });
       tabsBox.querySelectorAll('[data-tab]').forEach(function (b) {
         var on = b.getAttribute('data-tab') === id;
         b.setAttribute('aria-selected', on ? 'true' : 'false');
