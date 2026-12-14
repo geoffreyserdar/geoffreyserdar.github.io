@@ -980,6 +980,13 @@ else{b.disabled=false;err.textContent='That didn\u2019t go through. Please try a
 
 .vr-wrap{max-width:1000px;margin:0 auto;padding:56px 24px 0}
 </style>
+<div id="minnetonka-lake-map">
+<!-- lake map: one map, four tabs (Cities, Bays, Islands, Nearby Lakes), opens on this page -->
+<link rel="stylesheet" href="/assets/lake-map/lake-map.css">
+<div class="lm" data-lake-map data-src="/assets/lake-map/lake-minnetonka.json" data-tabs="cities,bays,islands,nearby-lakes" data-default-tab="cities" data-focus="cities:minnetonka"><div class="lm-tabs"></div><div class="lm-bar"></div><figure class="lm-figure" aria-label="Interactive map of Lake Minnetonka"><div class="lm-svg"><img src="/lake-minnetonka-islands/img/lake-minnetonka-islands-map.webp" width="1200" height="870" loading="lazy" decoding="async" alt="Map of Lake Minnetonka with its cities, bays, islands and nearby lakes"></div><button type="button" class="chip lm-cue" hidden>Zoom in to see more</button></figure><div class="lm-ctrl"></div><p class="lm-hint"></p><div class="lm-panel" aria-live="polite"></div></div>
+<script src="/assets/lake-map/lake-map.js" defer></script>
+</div>
+
 <div class="vr-wrap">
   <figure class="vr-fig" id="burwell-house">
     <picture><img src="/minnetonka/img/burwell-house-e-800.webp" srcset="/minnetonka/img/burwell-house-e-800.webp 800w, /minnetonka/img/burwell-house-e-1200.webp 1200w" sizes="(min-width:760px) 430px, 100vw" width="800" height="600" loading="lazy" decoding="async" alt="The yellow 1883 Burwell House among trees at Minnetonka Mills Park"></picture>

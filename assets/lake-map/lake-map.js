@@ -146,6 +146,12 @@
       st.leaders = el('g', { 'class': 'lm-leaders' }, g);
       st.marks = el('g', { 'class': 'lm-marks' }, g);
       st.labels = el('g', { 'class': 'lm-labels' }, g);
+      /* 2026-12-14 hit order: name pills and badges sit UNDER the island/area shapes, so a
+         neighbour's label or badge can never steal a tap on a small island. Pills stay
+         clickable wherever no shape covers them. */
+      g.insertBefore(st.labels, shapes);
+      g.insertBefore(st.marks, shapes);
+      g.insertBefore(st.leaders, shapes);
       function addFeatures(layer, owner) {
         (layer.features || []).forEach(function (f) {
           f.__layer = layer;
@@ -439,6 +445,9 @@
     }
     function drawHere(placed, W, H, u, narrow) {
       while (hereG.firstChild) hereG.removeChild(hereG.firstChild);
+      /* 2026-12-14: keep the You are here tag above the shapes. A selected shape is raised to the
+         end of its group, which hid the tag on /minnetonka/ where the city fill sits under it. */
+      if (svg.lastChild !== hereG) svg.appendChild(hereG);
       if (!herePlace) return;
       var f = herePlace.f, a = f.anchor || (f.bounds ? [(f.bounds[0] + f.bounds[2]) / 2, (f.bounds[1] + f.bounds[3]) / 2] : [f.x, f.y]);
       var cx = (a[0] - view.x) / u, cy = (a[1] - view.y) / u;
