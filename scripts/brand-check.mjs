@@ -477,6 +477,8 @@ function check() {
     }
     if (!baseline) continue;
     const allowed = new Set(baseline[sheet.name] || []);
+    // Geoffrey approved the lake-map colors as they are on 2026-12-14 (You are here tag: #8c3a2a, #fbf6ea).
+    if (sheet.name === 'assets/lake-map/lake-map.css') for (const c of ['#8c3a2a', '#fbf6ea']) allowed.add(c);
     const extra = colors.filter((color) => !allowed.has(color));
     if (extra.length) fail(sheet.name + ' new hex outside the token file: ' + extra.join(' '));
   }

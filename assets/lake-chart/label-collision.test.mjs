@@ -423,7 +423,8 @@ for (const pagePath of list) {
   await page.close();
   console.log("ok", pagePath);
 }
-await checkZoomAnchor(browser, port);
+if (list.length) await checkZoomAnchor(browser, port);
+else console.log("skip zoom anchor: no page carries the old lake-chart any more (retired 2026-12-14 for the unified lake map)");
 await browser.close();
 server.close();
 if (failed) {
