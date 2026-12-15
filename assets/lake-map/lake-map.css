@@ -5,7 +5,11 @@
 .lm-tab { -webkit-appearance: none; appearance: none; border: 0; background: transparent; color: var(--ink-soft); font-family: var(--font-ui); font-size: 14px; font-weight: 700; letter-spacing: .04em; padding: 10px 22px; min-height: 44px; border-radius: 999px; cursor: pointer; }
 .lm-tab[aria-selected="true"] { background: var(--ink-head); color: var(--parchment); }
 .lm-tab:focus-visible, .lm-chip:focus-visible, .lm-viewbtn:focus-visible, .lm-zbtn:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
-@media (max-width: 480px) { .lm-tabs { width: 100%; } .lm-tab { flex: 1 1 auto; padding: 10px 6px; font-size: 12.5px; letter-spacing: .02em; white-space: nowrap; } }
+@media (max-width: 480px) {
+  .lm-tabs { width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .lm-tabs::-webkit-scrollbar { display: none; }
+  .lm-tab { flex: 1 1 auto; padding: 10px 8px; font-size: 13px; letter-spacing: 0; white-space: nowrap; }
+}
 .lm-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
 .lm-chip { -webkit-appearance: none; appearance: none; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--parchment); color: var(--ink-head); border-radius: 999px; padding: 7px 14px 7px 10px; min-height: 40px; font-family: var(--font-ui); font-size: 13px; font-weight: 600; line-height: 1.2; cursor: pointer; }
 .lm-chip[data-filter="all"] { padding-left: 14px; }

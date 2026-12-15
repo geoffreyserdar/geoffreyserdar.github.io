@@ -650,11 +650,20 @@
       tabsBox.setAttribute('role', 'tablist');
       tabsBox.setAttribute('aria-label', 'Map layers');
       tabIds.forEach(function (id) {
-        var b = h('button', 'lm-tab', tabsBox, byId[id].tab || id);
+        var b = h('button', 'lm-tab', tabsBox, tabLabel(id));
         b.type = 'button';
         b.setAttribute('role', 'tab');
         b.setAttribute('data-tab', id);
         b.addEventListener('click', function () { setTab(id); });
+      });
+    }
+    function tabLabel(id) {
+      var L = byId[id];
+      return (px() < 520 && L.tabMini) || L.tab || id;
+    }
+    function paintTabs() {
+      tabsBox.querySelectorAll('[data-tab]').forEach(function (b) {
+        b.textContent = tabLabel(b.getAttribute('data-tab'));
       });
     }
     function buildBar(L) {
@@ -721,6 +730,15 @@
         b.tabIndex = on ? 0 : -1;
       });
       root.setAttribute('data-active', id);
+      /* keep the selected tab in the phone row when a fifth layer (Docks) makes the row scroll */
+      requestAnimationFrame(function () {
+        paintTabs();
+        var b = tabsBox.querySelector('[data-tab="' + id + '"]');
+        if (!b || tabsBox.scrollWidth <= tabsBox.clientWidth + 1) return;
+        var br = tabsBox.getBoundingClientRect(), r = b.getBoundingClientRect();
+        if (r.left < br.left + 4) tabsBox.scrollLeft -= (br.left - r.left) + 8;
+        else if (r.right > br.right - 4) tabsBox.scrollLeft += (r.right - br.right) + 8;
+      });
       styleBase(L);
       if (fig) fig.style.aspectRatio = (L.aspect && px() >= 560) ? String(L.aspect) : '';  /* a layer may ask for a taller map on wide screens */
       buildBar(L); buildCtrl(L);
@@ -772,7 +790,7 @@
       zoomBy(Math.exp(ev.deltaY * 0.01), view.x + (ev.clientX - rect.left) * u, view.y + (ev.clientY - rect.top) * u);
     }, { passive: false });
     var rz = null;
-    window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { view = clamp({ x: view.x, y: view.y, w: view.w, h: view.h }); apply(); }, 80); });
+    window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { paintTabs(); view = clamp({ x: view.x, y: view.y, w: view.w, h: view.h }); apply(); }, 80); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { wcache = {}; layout(); });
 
     /* ---------- go ---------- */
