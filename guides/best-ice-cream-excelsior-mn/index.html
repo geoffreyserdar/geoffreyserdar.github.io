@@ -51,11 +51,11 @@ article ul { margin: 0 0 22px; padding-left: 22px; color: #33342C; }
 article li { margin-bottom: 10px; }
 article blockquote { border-left: 3px solid var(--gold); padding: 6px 0 6px 22px; margin: 28px 0; font-family: 'Cormorant Garamond', serif; font-size: 22px; font-style: italic; color: var(--warm); line-height: 1.4; }
 article figure { margin: 28px 0; }
-article img { width: 100%; border-radius: 6px; border: 1px solid rgba(201,168,76,0.18); }
+article img { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(201,168,76,0.18); }
 article img, .hero-fig img { display: block; }
 article figcaption, .hero-fig figcaption { font-size: 13px; color: var(--mid); margin-top: 8px; text-align: center; font-style: italic; }
 .hero-fig { margin: 8px 0 34px; }
-.hero-fig img { width: 100%; border-radius: 8px; border: 1px solid rgba(201,168,76,0.20); }
+.hero-fig img { width: 100%; max-width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center center; border-radius: 8px; border: 1px solid rgba(201,168,76,0.20); }
 article figcaption { font-size: 13px; color: var(--mid); margin-top: 8px; text-align: center; }
 .disclaimer { font-size: 13px; color: var(--mid); border-top: 1px solid rgba(77,72,57,0.15); padding-top: 18px; margin-top: 8px; font-style: italic; }
 /* the CTA card (the hub link — the conversion) */
@@ -149,15 +149,15 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
 <meta property="og:title" content="The Best Ice Cream in Excelsior, Minnesota" />
 <meta property="og:description" content="A local guide to the best ice cream in downtown Excelsior on Lake Minnetonka, from family-run Licks Unlimited to the historic streetcar at Tommy" />
 <meta property="og:url" content="https://geoffreyserdar.com/guides/best-ice-cream-excelsior-mn/" />
-<meta property="og:image" content="https://geoffreyserdar.com/guides/best-ice-cream-excelsior-mn/img/licks-storefront-e.jpg" />
-<meta property="og:image:width" content="1500" />
-<meta property="og:image:height" content="1135" />
+<meta property="og:image" content="https://geoffreyserdar.com/guides/best-ice-cream-excelsior-mn/img/licks-hero-e.jpg" />
+<meta property="og:image:width" content="960" />
+<meta property="og:image:height" content="720" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="Geoffrey Serdar" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="The Best Ice Cream in Excelsior, Minnesota" />
 <meta name="twitter:description" content="A local guide to the best ice cream in downtown Excelsior on Lake Minnetonka, from family-run Licks Unlimited to the historic streetcar at Tommy" />
-<meta name="twitter:image" content="https://geoffreyserdar.com/guides/best-ice-cream-excelsior-mn/img/licks-storefront-e.jpg" />
+<meta name="twitter:image" content="https://geoffreyserdar.com/guides/best-ice-cream-excelsior-mn/img/licks-hero-e.jpg" />
 </head>
 <body>
 <!-- GS:TOPBAR -->
@@ -182,7 +182,7 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
   </header>
 
   <figure class="hero-fig">
-    <img src="img/licks-storefront-e.jpg" width="1500" height="1135" alt="Licks Unlimited at 31 Water Street in Excelsior, the striped awning and the shop window" />
+    <img src="img/licks-hero-e.jpg" width="960" height="720" alt="Licks Unlimited on Water Street in the evening, striped awning, people in the window, and the cow-print bench" />
     <figcaption>Licks Unlimited, 31 Water Street, a short walk from Excelsior Bay.</figcaption>
   </figure>
 
