@@ -341,7 +341,8 @@
       var placed = [], hiddenByZoom = 0;
       var W = P, H = svg.getBoundingClientRect().height || P / BASE_ASPECT;
       var zoomEl = fig && fig.querySelector('.lm-zoom');
-      [cue && !cue.hidden ? cue : null, zoomEl].forEach(function (ob) { if (!ob) return; var cr = ob.getBoundingClientRect(), sr = svg.getBoundingClientRect(); if (cr.width) placed.push({ x: cr.left - sr.left - 4, y: cr.top - sr.top - 4, w: cr.width + 8, h: cr.height + 8, id: '__ui' }); });
+      var brandEl = fig && fig.querySelector('.lm-brand');
+      [cue && !cue.hidden ? cue : null, zoomEl, brandEl].forEach(function (ob) { if (!ob) return; var cr = ob.getBoundingClientRect(), sr = svg.getBoundingClientRect(); if (cr.width) placed.push({ x: cr.left - sr.left - 6, y: cr.top - sr.top - 6, w: cr.width + 12, h: cr.height + 12, id: '__ui' }); });
       function toPx(x, y) { return [(x - view.x) / u, (y - view.y) / u]; }
       var nodes = Object.keys(s.nodes).map(function (id) { return s.nodes[id]; });
       // badges for small shapes, markers for points
@@ -394,7 +395,8 @@
           var a = f.anchor || [f.x, f.y];
           n.leader.setAttribute('x1', a[0]); n.leader.setAttribute('y1', a[1]); n.leader.setAttribute('x2', x); n.leader.setAttribute('y2', y);
         }
-        placed.push({ x: bd.x - bd.r - 2, y: bd.y - bd.r - 2, w: 2 * bd.r + 4, h: 2 * bd.r + 4, id: f.id, badge: true });
+        /* keep a name off a neighboring pin, including the pin's stroke */
+        placed.push({ x: bd.x - bd.r - 8, y: bd.y - bd.r - 8, w: 2 * bd.r + 16, h: 2 * bd.r + 16, id: f.id, badge: true });
       });
       // island shapes a name should not cover when it can sit beside them instead
       var shapes = [];
@@ -520,6 +522,24 @@
           var score = c + badgeHits * 1.5 + shapeHits * 3;
           if (score < bestScore) { bestScore = score; pick = box; }
         }
+        if (!pick && n.badge) {
+          /* step around the pin, then farther out, until the name is clear of every other pin and name */
+          var bx = n.badge.x, by = n.badge.y;
+          [1, 1.8, 2.7].forEach(function (scale) {
+            for (var a = 0; a < 12 && !pick; a++) {
+              var ang = Math.PI / 2 + (a / 12) * Math.PI * 2;
+              var dist = (n.badge.r + ph + 8) * scale;
+              var box2 = { x: bx + Math.cos(ang) * dist - pw / 2, y: by + Math.sin(ang) * dist - ph / 2, w: pw, h: ph };
+              if (box2.x < 4 || box2.y < 4 || box2.x + pw > W - 4 || box2.y + ph > H - 4) continue;
+              var blocked = false;
+              for (var q3 = 0; q3 < placed.length; q3++) {
+                if (placed[q3].id === f.id || !overlap(box2, placed[q3])) continue;
+                blocked = true; break;
+              }
+              if (!blocked) pick = box2;
+            }
+          });
+        }
         if (!pick && forced && cands.length) pick = { x: Math.min(Math.max(cands[0].x, 4), W - pw - 4), y: Math.min(Math.max(cands[0].y, 4), H - ph - 4), w: pw, h: ph };
         if (!pick) { pill.classList.remove('on'); return; }
         placed.push({ x: pick.x - 3, y: pick.y - 2, w: pick.w + 6, h: pick.h + 4, id: f.id });
@@ -563,11 +583,10 @@
     var herePlan = null;
     function drawHere(placed, W, H, u, narrow) {
       while (hereG.firstChild) hereG.removeChild(hereG.firstChild);
-      /* 2026-12-14: keep the You are here tag above the shapes. A selected shape is raised to the
-         end of its group, which hid the tag on /minnetonka/ where the city fill sits under it. */
-      /* names above every fill, the You are here tag above the names */
-      if (svg.lastChild !== topLabels && hereG.previousSibling !== topLabels) svg.appendChild(topLabels);
-      if (svg.lastChild !== hereG) svg.appendChild(hereG);
+      /* A later tab's layer group is appended after the names. Always lift the names, then
+         the You are here tag, so a fill or pin from the tab in view cannot cover a name. */
+      svg.appendChild(topLabels);
+      svg.appendChild(hereG);
       var plan = herePlan || planHere(W, H, narrow, placed);
       if (!plan) return;
       var pick = plan.box, cx = plan.cx, cy = plan.cy, fs = plan.fs, label = plan.label, pw = pick.w, ph = pick.h;
