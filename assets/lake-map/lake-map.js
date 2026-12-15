@@ -395,8 +395,8 @@
           var a = f.anchor || [f.x, f.y];
           n.leader.setAttribute('x1', a[0]); n.leader.setAttribute('y1', a[1]); n.leader.setAttribute('x2', x); n.leader.setAttribute('y2', y);
         }
-        /* keep a name off a neighboring pin, including the pin's stroke */
-        placed.push({ x: bd.x - bd.r - 8, y: bd.y - bd.r - 8, w: 2 * bd.r + 16, h: 2 * bd.r + 16, id: f.id, badge: true });
+        /* every pin, including this name's own, blocks a label. The pad keeps the pill off the stroke. */
+        placed.push({ x: bd.x - bd.r - 6, y: bd.y - bd.r - 6, w: 2 * bd.r + 12, h: 2 * bd.r + 12, id: f.id + '__dot', badge: true });
       });
       // island shapes a name should not cover when it can sit beside them instead
       var shapes = [];
@@ -432,7 +432,7 @@
         var forced = f.id === s.sel || f.id === s.hover;
         var want = on && (forced || k >= need - 0.001);
         if (on && !want) hiddenByZoom++;
-        if (!want) { pill.classList.remove('on'); return; }
+        if (!want) { pill.classList.remove('on'); if (n.leader) n.leader.style.display = 'none'; return; }
         var fs = (tier === 1 ? 13.5 : tier === 2 ? 12.5 : 12) - (narrow ? 1 : 0);
         var weight = tier === 1 ? 700 : 600;
         var label = (narrow && f.mini) || f.short || f.name;
@@ -452,11 +452,11 @@
           if (best) p0 = best;
         }
         var bxy = n.badge ? [n.badge.x, n.badge.y] : p0;
-        if (bxy[0] < 0 || bxy[1] < 0 || bxy[0] > W || bxy[1] > H) { pill.classList.remove('on'); return; }
+        if (bxy[0] < 0 || bxy[1] < 0 || bxy[0] > W || bxy[1] > H) { pill.classList.remove('on'); if (n.leader) n.leader.style.display = 'none'; return; }
         var inside = lay.labels && lay.labels.inside;
         if (n.badge) {
-          var bx = n.badge.x, by = n.badge.y, r = n.badge.r + 5;
-          cands = sides(f.side, function (sd) { return around(bx - r, by - r, 2 * r, 2 * r, sd); });
+          var bx = n.badge.x, by = n.badge.y, pad = n.badge.r + 10;
+          cands = sides(f.side, function (sd) { return around(bx - pad, by - pad, 2 * pad, 2 * pad, sd); });
         } else if (f.bounds) {
           var b0 = toPx(f.bounds[0], f.bounds[1]), b1 = toPx(f.bounds[2], f.bounds[3]);
           var bw = b1[0] - b0[0], bh = b1[1] - b0[1];
@@ -493,6 +493,22 @@
         })();
         /* score each spot: earlier candidates are closer to the name's own shape; a major
            name may sit over a small badge at a small cost rather than drift away from its island */
+        function leaderBlocked(box) {
+          var pin = n.badge;
+          var lx = Math.max(box.x, Math.min(pin.x, box.x + box.w));
+          var ly = Math.max(box.y, Math.min(pin.y, box.y + box.h));
+          var gap = Math.hypot(pin.x - lx, pin.y - ly) - pin.r;
+          if (gap > 22) return true;
+          if (gap <= 14) return false;
+          var x1 = pin.x, y1 = pin.y, x2 = lx, y2 = ly, dx = x2 - x1, dy = y2 - y1, len2 = dx * dx + dy * dy || 1;
+          for (var bi = 0; bi < badges.length; bi++) {
+            var b = badges[bi];
+            if (b.n.f.id === f.id) continue;
+            var t = Math.max(0, Math.min(1, ((b.x - x1) * dx + (b.y - y1) * dy) / len2));
+            if (Math.hypot(b.x - (x1 + t * dx), b.y - (y1 + t * dy)) < b.r + 6) return true;
+          }
+          return false;
+        }
         var pick = null, bestScore = Infinity;
         for (var c = 0; c < cands.length; c++) {
           var box = { x: Math.min(Math.max(cands[c].x, 4), W - pw - 4), y: Math.min(Math.max(cands[c].y, 4), H - ph - 4), w: pw, h: ph };
@@ -504,6 +520,7 @@
           var fcy = Math.min(Math.max(p0[1], f.bounds ? toPx(f.bounds[0], f.bounds[1])[1] : p0[1]), f.bounds ? toPx(f.bounds[2], f.bounds[3])[1] : p0[1]);
           var ndx = Math.max(box.x - fcx, fcx - (box.x + pw), 0), ndy = Math.max(box.y - fcy, fcy - (box.y + ph), 0);
           if (!n.badge && Math.hypot(ndx, ndy) > Math.max(pw, 70)) continue;
+          if (n.badge && leaderBlocked(box)) continue;
           var hit = false, badgeHits = 0;
           for (var q = 0; q < placed.length; q++) {
             if (placed[q].id === f.id || !overlap(box, placed[q])) continue;
@@ -523,25 +540,44 @@
           if (score < bestScore) { bestScore = score; pick = box; }
         }
         if (!pick && n.badge) {
-          /* step around the pin, then farther out, until the name is clear of every other pin and name */
-          var bx = n.badge.x, by = n.badge.y;
-          [1, 1.8, 2.7].forEach(function (scale) {
-            for (var a = 0; a < 12 && !pick; a++) {
-              var ang = Math.PI / 2 + (a / 12) * Math.PI * 2;
-              var dist = (n.badge.r + ph + 8) * scale;
-              var box2 = { x: bx + Math.cos(ang) * dist - pw / 2, y: by + Math.sin(ang) * dist - ph / 2, w: pw, h: ph };
+          /* one short step out, still next to this pin, for a thin leader when the cluster is crowded */
+          var bx2 = n.badge.x, by2 = n.badge.y, best = null, bestGap = Infinity;
+          [18].forEach(function (dist) {
+            for (var a = 0; a < 12; a++) {
+              var ang = (a / 12) * Math.PI * 2;
+              var box2 = { x: bx2 + Math.cos(ang) * dist - pw / 2, y: by2 + Math.sin(ang) * dist - ph / 2, w: pw, h: ph };
               if (box2.x < 4 || box2.y < 4 || box2.x + pw > W - 4 || box2.y + ph > H - 4) continue;
+              if (leaderBlocked(box2)) continue;
+              var nx = Math.max(box2.x, Math.min(bx2, box2.x + pw));
+              var ny = Math.max(box2.y, Math.min(by2, box2.y + ph));
+              var gap2 = Math.hypot(bx2 - nx, by2 - ny) - n.badge.r;
               var blocked = false;
-              for (var q3 = 0; q3 < placed.length; q3++) {
-                if (placed[q3].id === f.id || !overlap(box2, placed[q3])) continue;
+              for (var q4 = 0; q4 < placed.length; q4++) {
+                if (placed[q4].id === f.id || !overlap(box2, placed[q4])) continue;
                 blocked = true; break;
               }
-              if (!blocked) pick = box2;
+              if (!blocked && gap2 < bestGap) { bestGap = gap2; best = box2; }
             }
           });
+          if (best) pick = best;
         }
-        if (!pick && forced && cands.length) pick = { x: Math.min(Math.max(cands[0].x, 4), W - pw - 4), y: Math.min(Math.max(cands[0].y, 4), H - ph - 4), w: pw, h: ph };
-        if (!pick) { pill.classList.remove('on'); return; }
+        if (!pick && forced && !n.badge && cands.length) pick = { x: Math.min(Math.max(cands[0].x, 4), W - pw - 4), y: Math.min(Math.max(cands[0].y, 4), H - ph - 4), w: pw, h: ph };
+        if (!pick) { pill.classList.remove('on'); if (n.leader) n.leader.style.display = 'none'; return; }
+        if (n.badge && n.leader) {
+          var pin = n.badge;
+          var lx = Math.max(pick.x, Math.min(pin.x, pick.x + pw));
+          var ly = Math.max(pick.y, Math.min(pin.y, pick.y + ph));
+          var gap = Math.hypot(pin.x - lx, pin.y - ly) - pin.r;
+          if (gap > 14) {
+            var dx = lx - pin.x, dy = ly - pin.y, len = Math.hypot(dx, dy) || 1;
+            n.leader.style.display = '';
+            n.leader.setAttribute('stroke', '#2C2924');
+            n.leader.setAttribute('x1', view.x + (pin.x + dx / len * (pin.r + 2)) * u);
+            n.leader.setAttribute('y1', view.y + (pin.y + dy / len * (pin.r + 2)) * u);
+            n.leader.setAttribute('x2', view.x + lx * u);
+            n.leader.setAttribute('y2', view.y + ly * u);
+          } else n.leader.style.display = 'none';
+        }
         placed.push({ x: pick.x - 3, y: pick.y - 2, w: pick.w + 6, h: pick.h + 4, id: f.id });
         var rect = pill.querySelector('rect'), text = pill.querySelector('text');
         rect.setAttribute('x', view.x + pick.x * u); rect.setAttribute('y', view.y + pick.y * u);

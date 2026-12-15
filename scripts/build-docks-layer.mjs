@@ -85,7 +85,7 @@ const layer = {
   views: ['excelsior', 'docks-lower', 'docks-west', 'docks-all'],
   start: { wide: 'excelsior', narrow: 'excelsior' },
   hint: 'Tap a pin for fees, hours and parking. Zoom in where the Commons pins sit close together.',
-  labels: { tiers: { '2': 1.45 }, pill: 'light' },
+  labels: { tiers: { '2': 1.75 }, pill: 'light' },
   intro: '<p class="lm-panel-kicker">Public docks and landings</p><h3 class="lm-panel-name">Around Excelsior</h3><p class="lm-panel-story">Tap a pin for fees, hours and parking. The write-up, including city slips and the trailer launches, is the Excelsior lake access guide.</p><p class="lm-panel-links"><a href="/excelsior-lake-access/">Excelsior lake access guide</a></p>',
   features
 };
