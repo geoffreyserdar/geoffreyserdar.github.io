@@ -1,0 +1,276 @@
+{
+  "type": "FeatureCollection",
+  "name": "excelsior-lake-access-guide",
+  "note": "Not rendered on the page. Coordinates from OpenStreetMap unless noted; verify before publishing. Research Dec 15, 2026. House chart projection, same as the lake map: x = 120.4 + (lon + 93.6839047) * 3009.7, y = 156.6 + (44.9748173 - lat) * 4328. Approximate locations are flagged here only.",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [-93.564596, 44.904755] },
+      "properties": {
+        "id": "dock-a",
+        "name": "Port of Excelsior, Dock A pay-to-dock",
+        "short": "Dock A",
+        "mini": "Dock A",
+        "side": "b",
+        "tier": 2,
+        "type": "public_transient_dock",
+        "bay": "Excelsior Bay",
+        "public": true,
+        "approximate": false,
+        "address": "Port of Excelsior, Water Street, Excelsior, MN 55331",
+        "coord_source": "OpenStreetMap way 681717690 'Port of Excelsior Pier' (centroid). Street number not confirmed. Pay page lists Dock A at $3.50 per hour, 4 hour max $14. Ordinance limits public docks to two consecutive hours (city code 8-199). Not shown on the page.",
+        "fees": "$3.50 an hour, up to 4 hours at Dock A, $14",
+        "rules": "No boat launching at Dock A.",
+        "hours": "Sun-Thu 5:00 am-11:00 pm; Fri-Sat 5:00 am-1:00 am",
+        "parking": "Downtown paid/free mix; Water Street 2 hr free with plate registration",
+        "sources": [
+          "https://www.excelsiorparking.com/pay-to-dock",
+          "https://www.excelsiorparking.com/parking-rates",
+          "https://library.municode.com/mn/excelsior/codes/code_of_ordinances?nodeId=PTIICOOR_CH8BUBURE_ARTVWHBOPI"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [-93.56551, 44.905634] },
+      "properties": {
+        "id": "city-slips",
+        "name": "Excelsior city residential moorings (Piers 1-5, Commons and Transient Piers)",
+        "short": "City slips",
+        "mini": "City slips",
+        "side": "l",
+        "tier": 2,
+        "type": "city_seasonal_slip_residents_only",
+        "bay": "Excelsior Bay",
+        "public": false,
+        "approximate": true,
+        "address": "Excelsior Commons / Port of Excelsior shoreline, Excelsior, MN 55331",
+        "coord_source": "OpenStreetMap pier way 681717682 (one of five piers OSM tags access=private); approximate, represents the pier group",
+        "fees": "$2,885 for a 2026 resident dock slip, or $2,500 for a senior resident. Boats up to 24 feet long and 11 feet wide.",
+        "rules": "Residents only. Renewals come first, then the waitlist. The June 10, 2025 waitlist has 120 names, and about five spaces open in a typical year. Apply from January 1 to February 28.",
+        "hours": "Season from one week after ice out to Oct 31",
+        "sources": [
+          "https://excelsiormn.gov/341/Residential-Moorings",
+          "https://www.excelsiormn.org/DocumentCenter/View/2425/Mooring-Policy---Council-Approved-12522",
+          "https://ci.excelsior.mn.us/DocumentCenter/View/3082/Current-Dock-Waitlist_Rev-06102025",
+          "https://www.ci.excelsior.mn.us/DocumentCenter/View/3410/Fee-Schedule-Resolution-2026-36-REVISED-842026"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [-93.5591215, 44.9031318] },
+      "properties": {
+        "id": "hidden-lane",
+        "name": "Hidden Lane Pier (city mooring pier)",
+        "short": "Hidden Lane",
+        "mini": "Hidden Ln",
+        "side": "r",
+        "tier": 2,
+        "type": "city_seasonal_slip_residents_only",
+        "bay": "Excelsior Bay / St. Albans Bay side",
+        "public": false,
+        "approximate": true,
+        "address": "Hidden Lane, Excelsior, MN 55331",
+        "coord_source": "OpenStreetMap way 6016046 Hidden Lane, west end of street; pier itself not mapped, APPROXIMATE. Public carry-in use unconfirmed, so that is not shown.",
+        "fees": "Same resident mooring fees.",
+        "rules": "A city pier for residents.",
+        "sources": [
+          "https://www.excelsiormn.org/DocumentCenter/View/2425/Mooring-Policy---Council-Approved-12522"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [-93.567648, 44.906714] },
+      "properties": {
+        "id": "commons",
+        "name": "Excelsior Commons and swimming beaches",
+        "short": "Commons",
+        "mini": "Commons",
+        "side": "t",
+        "tier": 1,
+        "type": "park_beach_shore_access",
+        "bay": "Excelsior Bay",
+        "public": true,
+        "approximate": false,
+        "address": "Excelsior Commons, Lake Street / Water Street, Excelsior, MN 55331",
+        "coord_source": "OpenStreetMap way 557481340 Excelsior Commons (center); beach areas at 44.908459,-93.570136 and 44.908722,-93.569417",
+        "fees": "No fee for the park or the beach.",
+        "rules": "Shore fishing, not a trailer launch. Swim inside the buoys and ropes. No boats in the beach area. No lifeguards.",
+        "hours": "Beach open Memorial Day to Labor Day, 7 am-8 pm; park grounds closed 11 pm-6 am",
+        "parking": "Downtown parking; West Parking Ramp and East Lot free public parking",
+        "sources": [
+          "https://www.excelsiormn.org/124/The-Commons",
+          "https://www.excelsiormn.org/123/Beaches",
+          "https://files.dnr.state.mn.us/maps/water_access/counties/tcwr_ada.pdf",
+          "https://www.excelsiorparking.com/parking-rates"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [-93.570136, 44.908459] },
+      "properties": {
+        "id": "paddle-rack",
+        "name": "Excelsior Commons canoe/kayak/paddleboard dry rack",
+        "short": "Paddle rack",
+        "mini": "Paddle rack",
+        "side": "l",
+        "tier": 2,
+        "type": "city_paddle_rack_residents_only",
+        "bay": "Excelsior Bay",
+        "public": false,
+        "approximate": true,
+        "address": "Near the kids swimming beach, Excelsior Commons",
+        "coord_source": "OpenStreetMap beach way 565171363 near playground; rack location APPROXIMATE. Fee schedule also prints non-resident $191; eligibility unconfirmed, so that line is not shown.",
+        "fees": "Resident $127 for 2026, or $125 for a senior resident.",
+        "sources": [
+          "https://www.excelsiormn.org/DocumentCenter/View/2425/Mooring-Policy---Council-Approved-12522",
+          "https://www.ci.excelsior.mn.us/DocumentCenter/View/3410/Fee-Schedule-Resolution-2026-36-REVISED-842026"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [-93.529633, 44.923795] },
+      "properties": {
+        "id": "carsons-launch",
+        "name": "Carson's Bay Launch (City of Deephaven)",
+        "short": "Carson's Bay",
+        "mini": "Carson's",
+        "side": "t",
+        "tier": 1,
+        "type": "public_trailer_launch",
+        "bay": "Carson's Bay",
+        "public": true,
+        "approximate": false,
+        "address": "Carson's Bay, Minnetonka Blvd, Deephaven",
+        "coord_source": "OpenStreetMap node 1929984315 Carson's Bay Landing slipway, operator City of Deephaven. OSM lists 19800 Minnetonka Blvd for the adjacent yacht club facility.",
+        "fees": "Launch open to residents and non-residents; trailer lot parking by permit May 1-Oct 1. 2026 non-resident boat launch parking permit $120/season.",
+        "hours": "Open year-round",
+        "parking": "Trailer parking across from launch, permit only May 1-Oct 1",
+        "sources": [
+          "https://deephaven.gov/city-marinas/",
+          "https://deephaven.gov/beach-boat-launch-parking-permits/",
+          "https://lmcd.org/wp-content/uploads/2026/05/Lake-Mtka-Amenities-and-Facilities-10282019.g.pdf"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [-93.668804, 44.897983] },
+      "properties": {
+        "id": "regional-park",
+        "name": "Lake Minnetonka Regional Park boat launch (Three Rivers Park District)",
+        "short": "Regional Park",
+        "mini": "Regional Pk",
+        "side": "r",
+        "tier": 1,
+        "type": "public_trailer_launch",
+        "bay": "West Upper Lake (Halsted Bay side)",
+        "public": true,
+        "approximate": false,
+        "address": "4610 County Road 44, Minnetrista, MN 55331",
+        "coord_source": "OpenStreetMap node 1906218402 slipway",
+        "fees": "Boat trailer parking pass required Apr 1-Nov 30: $10 daily, $58 annual (tax included)",
+        "hours": "Park 6 AM-10 PM",
+        "parking": "55 vehicle-with-trailer spaces at top of hill above launch; pier for boat access, accessible fishing pier, toilets",
+        "sources": [
+          "https://www.threeriversparks.org/location/lake-minnetonka-regional-park",
+          "https://www.threeriversparks.org/activity/boating"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [-93.556484, 44.90612] },
+      "properties": {
+        "id": "beans",
+        "name": "Bean's Greenwood Marina",
+        "short": "Bean's Marina",
+        "mini": "Bean's",
+        "side": "r",
+        "tier": 2,
+        "type": "private_marina_short_term_docking",
+        "bay": "St. Albans Bay",
+        "public": "customers/visitors, terms unconfirmed",
+        "approximate": false,
+        "address": "21945 Minnetonka Blvd, Excelsior, MN 55331",
+        "coord_source": "OpenStreetMap / Nominatim",
+        "fees": "Short-term docking, fuel, and public toilets.",
+        "sources": [
+          "https://www.greenwoodmarina.com/location/",
+          "https://lmcd.org/wp-content/uploads/2026/05/Lake-Mtka-Amenities-and-Facilities-10282019.g.pdf"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [-93.559855, 44.90704] },
+      "properties": {
+        "id": "bay-harbor",
+        "name": "Excelsior Bay Harbor (Bayside Marine)",
+        "short": "Bay Harbor",
+        "mini": "Bay Harbor",
+        "side": "t",
+        "tier": 2,
+        "type": "private_marina_launch_by_appointment",
+        "bay": "Excelsior Bay",
+        "public": "launch by appointment",
+        "approximate": false,
+        "address": "21900 Minnetonka Blvd, Excelsior, MN 55331",
+        "coord_source": "OpenStreetMap way 1487518425 'Excelsior Bay Marina' (center); name match to Bayside Marine is probable, not confirmed",
+        "fees": "Launch ramp open to the public by appointment; slips full, slip waitlist",
+        "sources": [
+          "https://www.bayside-marine.com/excelsior-bay-harbor"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [-93.578726, 44.90332] },
+      "properties": {
+        "id": "gideon-marina",
+        "name": "Minnetonka Marina, Gideon Bay (Shorewood docks)",
+        "short": "Gideon docks",
+        "mini": "Gideon",
+        "side": "l",
+        "tier": 1,
+        "type": "private_marina_launch_by_appointment",
+        "bay": "Gideon Bay",
+        "public": "launch by appointment",
+        "approximate": false,
+        "address": "23500 Smithtown Road, Shorewood, MN 55331",
+        "coord_source": "OpenStreetMap way 1487514880",
+        "fees": "Launch ramp open to the public by appointment.",
+        "sources": [
+          "https://www.minnetonkamarina.com/shorewood"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [-93.60187, 44.90959] },
+      "properties": {
+        "id": "crescent-beach",
+        "name": "Crescent Beach (Tonka Bay / Shorewood)",
+        "short": "Crescent Beach",
+        "mini": "Crescent",
+        "side": "r",
+        "tier": 1,
+        "type": "public_beach_carry_in",
+        "bay": "Lower Lake, west of Gideon Bay",
+        "public": true,
+        "approximate": false,
+        "address": "240 Birch Bluff Road, Excelsior, MN 55331",
+        "coord_source": "OpenStreetMap way 1312517840 Crescent Beach",
+        "fees": "No fee.",
+        "rules": "Public swimming, kayak and canoe launching",
+        "sources": [
+          "https://www.ci.shorewood.mn.us/Facilities/Facility/Details/Crescent-Beach-3"
+        ]
+      }
+    }
+  ]
+}
