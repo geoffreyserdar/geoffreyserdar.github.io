@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
-<!-- begin Pixel Code (Compass Lead Flow — real estate only) -->
+<!-- begin Pixel Code (Compass Lead Flow, real estate only) -->
 <script src="https://www.compass.com/cxlp/a.min.js" id="cxlp-ajs" data-client-id="dh30gl6zq3rg" async></script>
 <!-- end Pixel Code -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17849235035"></script>
@@ -168,8 +168,43 @@ input.input-error{border-color:var(--warn)!important;box-shadow:0 0 0 3px rgba(1
 <meta name="twitter:title" content="Recursos para compradores de vivienda en español | Twin Cities | Serdar+Partners" />
 <meta name="twitter:description" content="Checklist bilingüe (español + inglés) para la primera reunión de compradores. Serdar+Partners at Compass. Twin Cities / Minnesota." />
 <meta name="twitter:image" content="https://geoffreyserdar.com/compradores/img/compradores-og.jpg" />
+<style id="sv-css">
+h1.hero-title{margin-top:0;line-height:inherit}
+.sv-offer{max-width:640px;margin:40px auto;padding:28px 24px;border:1px solid var(--gold,#b08d57);border-radius:14px;background:rgba(176,141,87,.06);font-family:'Inter',sans-serif;scroll-margin-top:24px}
+.sv-offer h2{font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1.15;margin:0 0 10px;color:inherit}
+.sv-offer p{font-size:15px;line-height:1.6;margin:0 0 16px;opacity:.9}
+.sv-offer label{display:block;font-size:13px;margin:0 0 4px}
+.sv-offer input{display:block;width:100%;box-sizing:border-box;font-size:16px;padding:12px;margin:0 0 12px;border:1px solid #ccc;border-radius:8px}
+.sv-offer button{width:100%;min-height:48px;font-size:16px;font-weight:600;border:0;border-radius:8px;background:var(--gold,#b08d57);color:#fff;cursor:pointer}
+.sv-offer .sv-small{font-size:12px;opacity:.75;margin:10px 0 0}
+.sv-offer .sv-err{color:#b3261e;font-size:13px;display:none}
+.sv-bar{display:none}
+@media (max-width:760px){.sv-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9999;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(20,20,20,.94)}
+.sv-bar a{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:8px;font:600 15px 'Inter',sans-serif;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.sv-bar a.sv-main{background:var(--gold,#b08d57);border-color:transparent}
+body{padding-bottom:72px}}
+</style>
+
+<style id="gs-topbar-css">
+/* GS:TOPBAR shared include (house-chrome/_partials/gs-bars). Mobile styles here, under 768px. Desktop (768px and up) styles are added by gs-bars.js as style#gs-desk-css. */
+.gs-top{display:none}
+@media (max-width:767.98px){
+.gs-top{display:flex;align-items:center;gap:10px;position:fixed;top:0;left:0;right:0;z-index:9998;box-sizing:content-box;height:52px;padding:env(safe-area-inset-top) 12px 0;background:rgba(29,30,26,.96);color:#fff;font:600 13px/1.2 'Inter',system-ui,sans-serif;transform:translateY(0);transition:transform .25s ease;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.gs-top.gs-hide{transform:translateY(-100%)}
+.gs-top a{color:#fff;text-decoration:none}
+.gs-top .gs-mark{flex:0 0 auto;overflow:hidden;display:flex;align-items:center;justify-content:center;width:40px;height:40px;box-sizing:border-box;border:1.5px solid #C9A877;border-radius:50%;font:700 12px/1 'Playfair Display',Georgia,serif;letter-spacing:.5px;color:#C9A877}
+.gs-top .gs-line{flex:1 1 auto;min-width:0;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gs-top .gs-line b{color:#C9A877;font-weight:700}
+body{padding-top:calc(52px + env(safe-area-inset-top))}
+#signup,#sv-offer{scroll-margin-top:calc(66px + env(safe-area-inset-top))}
+}
+</style>
 </head>
 <body>
+<!-- GS:TOPBAR -->
+<div class="gs-top" id="gsTop" role="navigation" aria-label="Site top bar"><a class="gs-mark" href="/" aria-label="Serdar+Partners home"><img src="https://geoffreyserdar.com/img/geoffrey-face-120c.jpg" alt="Geoffrey Serdar" width="40" height="40" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block"></a><a class="gs-line" id="gsTopLine" href="/lake-minnetonka-weekly/#signup">Lake Minnetonka sales each week · <b>See the list</b></a></div>
+<!-- /GS:TOPBAR -->
+
 
 <div class="progress" role="status" aria-live="polite">
   <div class="track"><div class="fill" id="pf"></div></div>
@@ -224,8 +259,8 @@ input.input-error{border-color:var(--warn)!important;box-shadow:0 0 0 3px rgba(1
     </p>
 
     <div class="note-box">
-      <span lang="es">Basado en Excelsior, al este de Minnewashta Park (no en el lago). 360+ familias atendidas. Licencia MN 40273120.</span>
-      <span class="en" lang="en">Based in Excelsior, east side of Minnewashta Park (not on the lake). 360+ families served. MN license 40273120.</span>
+      <span lang="es">Basado en Excelsior, al este de Minnewashta Park (no en el lago). 370+ familias atendidas. Licencia MN 40273120.</span>
+      <span class="en" lang="en">Based in Excelsior, east side of Minnewashta Park (not on the lake). 370+ families served. MN license 40273120.</span>
     </div>
   </section>
 
@@ -602,7 +637,7 @@ input.input-error{border-color:var(--warn)!important;box-shadow:0 0 0 3px rgba(1
     <h3>Serdar+Partners at Compass</h3>
     <p>Geoffrey Serdar · Excelsior, Twin Cities / Lake Minnetonka</p>
     <p><a href="tel:+19522583100">952-258-3100</a> · Geoffrey responde su propio teléfono / answers his own phone</p>
-    <p>360+ familias atendidas / 360+ families served</p>
+    <p>370+ familias atendidas / 370+ families served</p>
     <p style="font-size:.92rem;margin-top:14px" lang="es">Geoffrey no es fluido en español. Usa herramientas de traducción de IA (texto + ChatGPT / translate). Nunca promete un intérprete. Esta página es checklist compartida, no el contrato.
       <span class="en" lang="en">Geoffrey is not fluent in Spanish. He uses AI translation tools (text + ChatGPT / translate). He never promises an interpreter. This page is a shared checklist, not the contract.</span>
     </p>
@@ -908,5 +943,6 @@ input.input-error{border-color:var(--warn)!important;box-shadow:0 0 0 3px rgba(1
 </script>
 <script src="/assets/door-clicks.js" defer></script>
 <script src="/assets/phone-gate.js" defer></script>
+<nav class="sv-bar" aria-label="Quick contact"><a class="sv-main" href="#compradoresForm">Empezar mi búsqueda</a><a href="sms:+19522583100">Mensaje a Geoffrey</a></nav>
 </body>
 </html>
