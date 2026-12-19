@@ -2,7 +2,7 @@
 
 > Geoffrey Serdar is a licensed Minnesota real estate agent with Serdar+Partners at Compass. He works with buyers and sellers around Lake Minnetonka, in the west metro (including Chanhassen, Victoria and Carver County) and in Minneapolis. He works by service area and does not list a street address. Phone: 952-258-3100. Website: https://geoffreyserdar.com
 
-This site has one page per Lake Minnetonka town, local guides, short explainer topics, a weekly closed-sales page and seller tools. Estate and probate home sales are covered on a separate site, Lake Minnetonka Probate.
+This site has one page per Lake Minnetonka town, one guide per named bay, nearby-lake guides for Christmas Lake and Lake Virginia, island guides, local guides, short explainer topics, a weekly closed-sales page and seller tools. The shared interactive map on those pages links cities, bays, islands, nearby lakes and notable sales. Estate and probate home sales are covered on a separate site, Lake Minnetonka Probate.
 
 ## Main pages
 
@@ -16,6 +16,32 @@ This site has one page per Lake Minnetonka town, local guides, short explainer t
 - [Reviews](https://geoffreyserdar.com/reviews/)
 - [Local Log](https://geoffreyserdar.com/local-log/): dated local notes and updates
 
+## Lake Minnetonka bays
+
+- [Lake Minnetonka bays](https://geoffreyserdar.com/lake-minnetonka-bays/): hub for every named bay guide, with the interactive lake map
+- [Upper Lake](https://geoffreyserdar.com/lake-minnetonka/upper-lake/): west end of the lake, Enchanted Island, Mound and Minnetrista; November 2026 sales on Enchanted Lane and Birch Bluff Road
+- [Wayzata Bay](https://geoffreyserdar.com/lake-minnetonka/wayzata-bay/): Wayzata and Woodland; Woolsey Lane colonial sold November 2, 2026
+- [Browns Bay](https://geoffreyserdar.com/lake-minnetonka/browns-bay/): tucked-in estate shore in Orono and Wayzata
+- [Crystal Bay](https://geoffreyserdar.com/lake-minnetonka/crystal-bay/): deepest bay on the lake, Orono and Minnetonka Beach
+- [Carson's Bay](https://geoffreyserdar.com/lake-minnetonka/carsons-bay/): Deephaven and Excelsior, Cottagewood; 1920 Cottagewood house sold November 10, 2026
+- [St. Louis Bay](https://geoffreyserdar.com/lake-minnetonka/st-louis-bay/): Deephaven beach bay; Azure Road house sold November 23, 2026
+- [Robinson's Bay](https://geoffreyserdar.com/lake-minnetonka/robinsons-bay/): Deephaven north shore, old Northome ground; house sold November 3, 2026
+- [Carman Bay](https://geoffreyserdar.com/lake-minnetonka/carman-bay/): Casco Point and the east end of the Upper Lake, Orono; Casco Circle house sold November 5, 2026
+- [Lafayette Bay](https://geoffreyserdar.com/lake-minnetonka/lafayette-bay/): Minnetonka Beach and Orono, site of the Hotel Lafayette; Lafayette Ridge Road house sold November 30, 2026
+- [North Arm](https://geoffreyserdar.com/lake-minnetonka/north-arm/): long quiet bay into north Orono; Bayside Road house sold November 23, 2026
+- [St. Albans and Excelsior Bay](https://geoffreyserdar.com/lake-minnetonka/st-albans-excelsior-bay/): Excelsior, Greenwood and Shorewood; public docks by Water Street
+- [Smithtown Bay](https://geoffreyserdar.com/lake-minnetonka/smithtown-bay/): Victoria and Shorewood; Lake Virginia drains here through a culvert under Smithtown Road
+
+## Nearby lakes
+
+- [Christmas Lake](https://geoffreyserdar.com/christmas-lake/): Shorewood and Chanhassen, 267 acres, 87 feet deep; 6060 Ridge Road pending December 11, 2026 at $3,495,000
+- [Lake Virginia](https://geoffreyserdar.com/lake-virginia/): Victoria, about 108 acres, joined to Smithtown Bay by a culvert, regional trail on the east side
+
+## Islands
+
+- [Lake Minnetonka islands](https://geoffreyserdar.com/lake-minnetonka-islands/): all 18 named islands, colored by how you get there
+- [Enchanted Island](https://geoffreyserdar.com/lake-minnetonka-enchanted-island/): drive-in island on the Upper Lake at Mound
+
 ## Towns
 
 - [Wayzata](https://geoffreyserdar.com/wayzata/)
@@ -26,8 +52,6 @@ This site has one page per Lake Minnetonka town, local guides, short explainer t
 - [Excelsior](https://geoffreyserdar.com/excelsior/)
 - [City of Minnetonka](https://geoffreyserdar.com/minnetonka/)
 - [Victoria](https://geoffreyserdar.com/victoria/)
-- [Lake Virginia, Victoria](https://geoffreyserdar.com/lake-virginia/)
-- [Christmas Lake, Shorewood and Chanhassen](https://geoffreyserdar.com/christmas-lake/)
 - [Greenwood](https://geoffreyserdar.com/greenwood/)
 - [Minnetrista](https://geoffreyserdar.com/minnetrista/)
 - [Shorewood](https://geoffreyserdar.com/shorewood/)
@@ -40,6 +64,7 @@ This site has one page per Lake Minnetonka town, local guides, short explainer t
 ## Guides
 
 - [Lake Minnetonka guides](https://geoffreyserdar.com/guides/)
+- [Excelsior lake access](https://geoffreyserdar.com/excelsior-lake-access/): public docks, launches, beaches and city slips
 - [The best ice cream in Excelsior](https://geoffreyserdar.com/guides/best-ice-cream-excelsior-mn/)
 - [What downtown Victoria is becoming](https://geoffreyserdar.com/guides/downtown-victoria-mn/)
 - [Lake Waconia and Coney Island](https://geoffreyserdar.com/guides/lake-waconia-coney-island/)

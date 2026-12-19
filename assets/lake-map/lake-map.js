@@ -7,7 +7,7 @@
    data-here="bays:st-albans" (the tag only, no zoom), data-pins='[...]'
    (sale pins: [{"x":..,"y":..,"addr":"Street name","town":"..","sold":"..","price":".."}]),
    and <script type="application/json" class="lm-extra"> with extra "layers" or "views".
-   data-default-tab takes any layer id: cities, bays, islands, nearby-lakes.
+   data-default-tab takes any layer id: cities, bays, islands, nearby-lakes, sales, docks.
    A layer may set "extent" ([x, y, w, h]) to frame more than the lake, "aspect" for a taller map, and "base" to restyle the lake behind it.
    Layers are data. A new tab (for example public boat launches) is one more entry in the
    JSON "layers" list with type "points" or "areas"; nothing in this file changes.
@@ -197,7 +197,7 @@
           var color = f.color || (cat && cat.color) || layer.color || '#6E5228';
           var stroke = (cat && cat.stroke) || layer.stroke || '#FFFFFF';
           var node = { f: f, color: color };
-          var interactive = !!f.panel;
+          var interactive = !!f.panel && !f.ref;
           if (layer.type === 'areas' && f.d) {
             node.path = el('path', { d: f.d, fill: color, stroke: stroke, 'fill-rule': 'evenodd', 'class': 'lm-area', 'data-id': f.id }, shapes);
             if (interactive) { node.path.setAttribute('tabindex', '0'); node.path.setAttribute('role', 'button'); node.path.setAttribute('aria-label', f.name); }
@@ -232,7 +232,10 @@
       g.addEventListener('click', function (ev) {
         if (moved) return;
         var t = ev.target.closest('[data-id]');
-        if (t) { var n = st.nodes[t.getAttribute('data-id')]; if (n && n.f.panel) select(n.f.id, false); return; }
+        if (t) {
+          var n = st.nodes[t.getAttribute('data-id')];
+          if (n && n.f.panel && !n.f.ref) { select(n.f.id, false); return; }
+        }
         var tg = ev.target.closest('[data-toggle]');
         if (tg) showToggle(tg.getAttribute('data-toggle'));
       });
@@ -317,7 +320,7 @@
       var hp = hereTarget();
       if (!hp) return null;
       /* name the button for the tab in view; the page's place when that tab has no feature there */
-      return { cities: 'This town', bays: 'This bay', islands: 'This island', 'nearby-lakes': 'This lake' }[hp.layer] || 'This place';
+      return { cities: 'This town', bays: 'This bay', islands: 'This island', 'nearby-lakes': 'This lake', sales: 'This sale' }[hp.layer] || 'This place';
     }
     function zoomBy(f, cx, cy) {
       if (cx === undefined) { cx = view.x + view.w / 2; cy = view.y + view.h / 2; }
@@ -655,6 +658,58 @@
     /* ---------- panel, selection, filters ---------- */
     function introFor(L) { return (pageIntro && L.id === introTab) ? pageIntro : L.intro; }
     function showPanel(html) { if (panel) { panel.innerHTML = html; panel.hidden = false; } }
+    function lakePanelHtml() {
+      var ref = byId['nearby-lakes'] && (byId['nearby-lakes'].features || []).filter(function (f) { return f.id === 'minnetonka-ref'; })[0];
+      return (ref && ref.panel) || '<p class="lm-panel-kicker">Lake Minnetonka</p><h3 class="lm-panel-name">Lake Minnetonka</h3><p class="lm-panel-story">Tap a named bay for that bay\'s guide, or open the bays hub.</p><p class="lm-panel-cta"><a class="lm-go" href="/lake-minnetonka-bays/">Open the Lake Minnetonka bays hub</a></p><p class="lm-panel-cta"><button type="button" class="lm-go" data-lm-tab="bays">View the Bays tab</button></p>';
+    }
+    function svgPoint(ev) {
+      var ctm = svg.getScreenCTM();
+      if (!ctm) return null;
+      var pt = svg.createSVGPoint();
+      pt.x = ev.clientX; pt.y = ev.clientY;
+      return pt.matrixTransform(ctm.inverse());
+    }
+    function inFill(path, pt) {
+      if (!path || !pt || typeof path.isPointInFill !== 'function') return false;
+      try { return path.isPointInFill(pt); } catch (e) { return false; }
+    }
+    function bayAt(pt) {
+      var bays = byId.bays;
+      if (!bays || !pt) return null;
+      ensure(bays);
+      var hit = null, hitArea = Infinity;
+      (bays.features || []).forEach(function (f) {
+        var n = state.bays && state.bays.nodes[f.id];
+        if (!n || !n.path || !inFill(n.path, pt)) return;
+        var b = f.bounds, area = b ? Math.max(1, (b[2] - b[0]) * (b[3] - b[1])) : Infinity;
+        if (area < hitArea) { hit = f; hitArea = area; }
+      });
+      return hit;
+    }
+    function handleLakeWaterTap(ev) {
+      var pt = svgPoint(ev);
+      if (!pt) return false;
+      if (!inFill(waterEl, pt) && !inFill(otherEl, pt)) return false;
+      var bay = bayAt(pt);
+      if (bay) {
+        if (active !== 'bays') setTab('bays', true);
+        select(bay.id, false);
+        return true;
+      }
+      if (active === 'bays') {
+        var s = st();
+        if (s) { s.sel = null; mark(); }
+      }
+      showPanel(lakePanelHtml());
+      return true;
+    }
+    function featureHit(ev) {
+      var t = ev.target.closest && ev.target.closest('[data-id]');
+      if (!t) return false;
+      var s0 = st();
+      var n = s0 && s0.nodes[t.getAttribute('data-id')];
+      return !!(n && n.f.panel && !n.f.ref);
+    }
     function select(id, zoom) {
       var L = layer(), s = st(), n = s.nodes[id];
       if (!n || !n.f.panel) return;
@@ -803,6 +858,16 @@
       root.dispatchEvent(new CustomEvent('lakemap:tab', { bubbles: true, detail: { layer: id } }));
     }
     if (cue) cue.addEventListener('click', function () { zoomBy(0.6); });
+    if (panel) panel.addEventListener('click', function (ev) {
+      var b = ev.target.closest && ev.target.closest('[data-lm-tab]');
+      if (!b) return;
+      setTab(b.getAttribute('data-lm-tab'));
+    });
+    svg.addEventListener('click', function (ev) {
+      if (moved) return;
+      if (featureHit(ev)) return;
+      handleLakeWaterTap(ev);
+    });
 
     /* ---------- pan and pinch (whole-lake view: one finger scrolls the page) ---------- */
     var moved = false, pts = {}, start = null;
@@ -850,6 +915,7 @@
 
     /* ---------- go ---------- */
     introTab = active;
+    if (byId.bays) ensure(byId.bays);
     buildTabs();
     setTab(active, true);
     var focusPlace = focusSpec ? placeOf(focusSpec) : null;
