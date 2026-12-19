@@ -87,6 +87,10 @@
   .lm-viewbtn { flex: none; }
 }
 
+/* Notable Sales: rust pins already used for a page sale, with the same selected ring */
+.lm-l-sales .lm-mark-pin .lm-pin-outer { stroke-width: 2.4; }
+.lm-l-sales.lm-has-sel .lm-mark:not(.sel) { opacity: .55; }
+
 /* Nearby Lakes: a soft gray Lake Minnetonka as the reference, colored lakes around it */
 .lm-l-nearby-lakes .lm-area { stroke-width: 1.2; }
 .lm-l-nearby-lakes.lm-has-sel .lm-area:not(.sel) { opacity: .6; }

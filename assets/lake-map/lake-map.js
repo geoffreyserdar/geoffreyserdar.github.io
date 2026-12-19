@@ -7,7 +7,7 @@
    data-here="bays:st-albans" (the tag only, no zoom), data-pins='[...]'
    (sale pins: [{"x":..,"y":..,"addr":"Street name","town":"..","sold":"..","price":".."}]),
    and <script type="application/json" class="lm-extra"> with extra "layers" or "views".
-   data-default-tab takes any layer id: cities, bays, islands, nearby-lakes.
+   data-default-tab takes any layer id: cities, bays, islands, nearby-lakes, sales, docks.
    A layer may set "extent" ([x, y, w, h]) to frame more than the lake, "aspect" for a taller map, and "base" to restyle the lake behind it.
    Layers are data. A new tab (for example public boat launches) is one more entry in the
    JSON "layers" list with type "points" or "areas"; nothing in this file changes.
@@ -317,7 +317,7 @@
       var hp = hereTarget();
       if (!hp) return null;
       /* name the button for the tab in view; the page's place when that tab has no feature there */
-      return { cities: 'This town', bays: 'This bay', islands: 'This island', 'nearby-lakes': 'This lake' }[hp.layer] || 'This place';
+      return { cities: 'This town', bays: 'This bay', islands: 'This island', 'nearby-lakes': 'This lake', sales: 'This sale' }[hp.layer] || 'This place';
     }
     function zoomBy(f, cx, cy) {
       if (cx === undefined) { cx = view.x + view.w / 2; cy = view.y + view.h / 2; }
