@@ -47,7 +47,7 @@ html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--sand); color: var(--ink); overflow-x: hidden; }
 a { color: var(--brass-text); }
 img { max-width: 100%; height: auto; display: block; }
-.vc-wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+.vc-wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; min-width: 0; }
 .vc-eyebrow { font-family: var(--font-ui); font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--brass-text); margin: 0 0 14px; }
 .vc-h1 { font-family: var(--font-head); font-weight: 600; font-size: clamp(38px, 7vw, 66px); line-height: 1.04; color: var(--ink-head); margin: 0 0 18px; }
 .vc-h2 { font-family: var(--font-head); font-weight: 600; font-size: clamp(32px, 5vw, 46px); line-height: 1.1; color: var(--ink-head); margin: 0 0 14px; }
@@ -70,8 +70,23 @@ img { max-width: 100%; height: auto; display: block; }
 
 .vc-photo { margin: 22px 0 8px; }
 .vc-photo img { width: 100%; height: auto; aspect-ratio: 1280 / 959; object-fit: cover; border-radius: 6px; background: var(--sand-deep); }
-.vc-chart { margin: 22px auto 8px; max-width: 540px; }
+.vc-chart { margin: 22px auto 8px; max-width: min(540px, 100%); width: 100%; }
 .vc-chart img { width: 100%; height: auto; aspect-ratio: 1080 / 1350; object-fit: contain; border-radius: 6px; background: var(--sand-deep); }
+.vc-maps { display: grid; grid-template-columns: 1fr; gap: 22px; margin: 22px 0 8px; align-items: start; min-width: 0; }
+.vc-maps > div, .vc-maps .lm { min-width: 0; max-width: 100%; }
+@media (min-width: 900px) { .vc-maps { grid-template-columns: 1.15fr 0.85fr; } .vc-maps .vc-chart { margin: 0; max-width: none; } }
+.ridge-gallery { margin: 22px 0 8px; min-width: 0; overflow: hidden; }
+.ridge-stage { position: relative; overflow: hidden; border-radius: 6px; background: var(--sand-deep); touch-action: pan-y; }
+.ridge-track { display: flex; transition: transform .28s ease; }
+.ridge-slide { flex: 0 0 100%; margin: 0; min-width: 100%; }
+.ridge-slide img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--sand-deep); }
+.ridge-caption { font-size: 15px; line-height: 1.45; color: var(--ink-soft); margin: 10px 2px 0; }
+.ridge-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; min-width: 44px; min-height: 44px; padding: 0 12px; }
+.ridge-prev { left: 10px; }
+.ridge-next { right: 10px; }
+.ridge-dots { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.ridge-dots .chip { min-width: 44px; min-height: 44px; padding: 0; }
+.ridge-dots .chip[aria-current="true"] { background: var(--brass-fill); color: var(--parchment); border-color: var(--brass-fill); }
 .vc-cap { font-family: var(--font-ui); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--brass-text); margin: 8px 0 0; }
 .vc-note { font-size: 14px; color: var(--muted); max-width: 680px; margin: 8px 0; }
 
@@ -249,23 +264,15 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Is Christmas Lake part of Lake Minnetonka?",
+          "name": "How many homes are on Christmas Lake?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Christmas Lake is its own spring-fed lake in Shorewood and Chanhassen, just south of Excelsior Bay. Many homes here use an Excelsior mailing address, which is why people mix the two up."
+            "text": "The Christmas Lake Homeowners Association counts 126 lakefront homes, plus 15 more with deeded lake access. That is 141 homes tied to this water."
           }
         },
         {
           "@type": "Question",
-          "name": "How big and how deep is Christmas Lake?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The Christmas Lake Homeowners Association lists the lake at 267 acres, 3.8 miles of shoreline, and 87 feet at its deepest. It is spring-fed, with a sandy bottom."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How did Christmas Lake get its name?",
+          "name": "Why is it called Christmas Lake?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "It was named for Charles W. Christmas, elected Hennepin County's first county surveyor in 1852, who also platted the original townsite of Minneapolis. It was not named for the holiday."
@@ -273,18 +280,18 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
         },
         {
           "@type": "Question",
-          "name": "What is happening with 6060 Ridge Road?",
+          "name": "What is the public access rule on Christmas Lake?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The Landschute house at 6060 Ridge Road went pending on December 11, 2026 at $3,495,000. It was first offered in May 2025 at $3,995,000, listed again in November 2025 at $3,799,000, and relisted in June 2026 at $3,495,000."
+            "text": "The one public landing is at 5655 Merry Lane in Shorewood. There are 7 parking spaces for vehicles with trailers. No boat may launch when all 7 spots are full."
           }
         },
         {
           "@type": "Question",
-          "name": "What is my own home worth near Christmas Lake?",
+          "name": "What makes a Landschute house recognizable?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Send me the address and the best number to reach you in the form on this page. I look at the recent sales near you myself, then call you and walk you through what your home would likely sell for today. It isn't an automated estimate."
+            "text": "Landschute designs a lake house with two fronts, so the street side and the water side both feel like the front. The look is a vintage lake cottage: Cape Cod, gambrel, or Craftsman, with cedar shingles or clapboard, stone masonry, and the mature trees left standing."
           }
         }
       ]
@@ -313,7 +320,7 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
     <figure class="vc-photo">
       <picture>
         <source type="image/webp" srcset="/christmas-lake/img/6060-ridge-hero-800.webp 800w, /christmas-lake/img/6060-ridge-hero-1200.webp 1200w" sizes="(min-width:820px) 820px, 100vw" />
-        <img src="/christmas-lake/img/6060-ridge-hero.jpg" width="1280" height="959" alt="Clear green water at the dock and waterside boathouse of 6060 Ridge Road, with the house up on the wooded ridge of Christmas Lake" fetchpriority="high" decoding="async" />
+        <img src="/christmas-lake/img/6060-ridge-hero.jpg" width="1280" height="959" alt="Crystal-clear shoreline, dock, and waterside boathouse at 6060 Ridge Road, with the house perched on the Ridge above Christmas Lake" fetchpriority="high" decoding="async" />
       </picture>
     </figure>
   </div>
@@ -340,12 +347,51 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
       </table>
     </div>
     <p class="vc-note">These are asking prices and a pending status, not a closed sale. Nothing here predicts what the house will sell for.</p>
-    <figure class="vc-photo">
-      <picture>
-        <source type="image/webp" srcset="/christmas-lake/img/6060-ridge-aerial-800.webp 800w, /christmas-lake/img/6060-ridge-aerial-1200.webp 1200w" sizes="(min-width:820px) 820px, 100vw" />
-        <img src="/christmas-lake/img/6060-ridge-aerial.jpg" width="1280" height="959" loading="lazy" alt="Aerial view of the Landschute house at 6060 Ridge Road in the trees above Christmas Lake, with the shoreline and open water beyond" />
-      </picture>
-    </figure>
+    <div class="ridge-gallery" id="ridge-gallery" aria-roledescription="carousel" aria-label="Photos of 6060 Ridge Road">
+      <div class="ridge-stage">
+        <button type="button" class="chip gl-nav ridge-nav ridge-prev" aria-controls="ridge-track" aria-label="Previous photo">Prev</button>
+        <div class="ridge-track" id="ridge-track">
+          <figure class="ridge-slide">
+            <picture>
+              <source type="image/webp" srcset="/christmas-lake/img/6060-ridge-33-800.webp 800w, /christmas-lake/img/6060-ridge-33-1200.webp 1200w" sizes="(min-width:820px) 820px, 100vw" />
+              <img src="/christmas-lake/img/6060-ridge-33.jpg" width="1280" height="853" alt="Lake-side elevation of 6060 Ridge Road with a wraparound deck, arched windows, and a cedar-shake roof" />
+            </picture>          </figure>
+          <figure class="ridge-slide">
+            <picture>
+              <source type="image/webp" srcset="/christmas-lake/img/6060-ridge-01-800.webp 800w, /christmas-lake/img/6060-ridge-01-1200.webp 1200w" sizes="(min-width:820px) 820px, 100vw" />
+              <img src="/christmas-lake/img/6060-ridge-01.jpg" width="1280" height="854" loading="lazy" alt="Road-side elevation of 6060 Ridge Road with stone masonry, clapboard siding, and a sweeping drive" />
+            </picture>
+          </figure>
+          <figure class="ridge-slide">
+            <picture>
+              <source type="image/webp" srcset="/christmas-lake/img/6060-ridge-11-800.webp 800w, /christmas-lake/img/6060-ridge-11-1200.webp 1200w" sizes="(min-width:820px) 820px, 100vw" />
+              <img src="/christmas-lake/img/6060-ridge-11.jpg" width="1280" height="853" loading="lazy" alt="Lake-view deck at 6060 Ridge Road overlooking Christmas Lake" />
+            </picture>
+          </figure>
+          <figure class="ridge-slide">
+            <picture>
+              <source type="image/webp" srcset="/christmas-lake/img/6060-ridge-12-800.webp 800w, /christmas-lake/img/6060-ridge-12-1200.webp 1200w" sizes="(min-width:820px) 820px, 100vw" />
+              <img src="/christmas-lake/img/6060-ridge-12.jpg" width="1280" height="853" loading="lazy" alt="West-facing sunset from the deck at 6060 Ridge Road over Christmas Lake" />
+            </picture>
+          </figure>
+          <figure class="ridge-slide">
+            <picture>
+              <source type="image/webp" srcset="/christmas-lake/img/6060-ridge-35-800.webp 800w, /christmas-lake/img/6060-ridge-35-1200.webp 1200w" sizes="(min-width:820px) 820px, 100vw" />
+              <img src="/christmas-lake/img/6060-ridge-35.jpg" width="1280" height="853" loading="lazy" alt="Waterside boathouse and shoreline at 6060 Ridge Road on Christmas Lake" />
+            </picture>
+          </figure>
+          <figure class="ridge-slide">
+            <picture>
+              <source type="image/webp" srcset="/christmas-lake/img/6060-ridge-36-800.webp 800w, /christmas-lake/img/6060-ridge-36-1200.webp 1200w" sizes="(min-width:820px) 820px, 100vw" />
+              <img src="/christmas-lake/img/6060-ridge-36.jpg" width="1280" height="959" loading="lazy" alt="View from Christmas Lake looking up to the dock, boathouse, and house on the Ridge" />
+            </picture>
+          </figure>
+        </div>
+        <button type="button" class="chip gl-nav ridge-nav ridge-next" aria-controls="ridge-track" aria-label="Next photo">Next</button>
+      </div>
+      <p class="ridge-caption" id="ridge-caption" aria-live="polite">Lake-side elevation: wraparound deck, arched windows, and cedar-shake roofline.</p>
+      <div class="ridge-dots" role="tablist" aria-label="Photo slides"></div>
+    </div>
     <h3 class="vc-h3">Landschute, on Water Street in Excelsior.</h3>
     <p class="vc-p">Landschute, The Landschute Group, works from 202 Water Street in Excelsior. Jon Monson, AIA, founded it in 1980, so the firm is 46 years old this year. The name comes from Landshut, in Bavaria, where he studied in 1975 as a University of Minnesota architecture student. There he learned the European master-builder model, where the architect and the builder are the same people, and the drawings do not get handed off to a separate contractor.</p>
     <p class="vc-p">Mary Gray Monson co-leads the firm and handles the interiors. She is a fifth-generation Lake Minnetonka resident. Her great-great-grandparents settled Gray's Bay in 1853. Landschute has built more than 100 custom lake homes. Jon's rule is that a lake house has two fronts: the street side and the water side both have to feel like the front of the house. The look they keep coming back to is a vintage lake cottage, Cape Cod, gambrel, or Craftsman, with cedar shingles or clapboard, stone masonry, and the mature trees left standing on the lot.</p>
@@ -355,13 +401,20 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
 <!-- ANTIQUE CHART -->
 <section class="vc-sec" id="chart">
   <div class="vc-wrap">
-    <p class="vc-eyebrow">The chart</p>
+    <p class="vc-eyebrow">The maps</p>
     <h2 class="vc-h2">Christmas Lake, with 6060 Ridge Road pinned.</h2>
-    <p class="vc-p">This is the lake as I drew it for a phone: Christmas Lake in the middle, Lake Minnetonka and Excelsior Bay to the north, Galpin Lake to the west, Silver Lake to the east. The pin is 6060 Ridge Road, on the Shorewood shore.</p>
-    <figure class="vc-chart">
-      <img src="/christmas-lake/img/christmas-lake-map-1080x1350.png" width="1080" height="1350" alt="Antique style chart of Christmas Lake in Hennepin and Carver Counties, Minnesota, with Lake Minnetonka, Excelsior Bay, Galpin Lake and Silver Lake, and a pin at 6060 Ridge Road, Shorewood (Excelsior), pending Dec 11, $3,495,000. Map by Geoffrey Serdar, geoffreyserdar.com. Map data © OpenStreetMap contributors." />
-    </figure>
-    <p class="vc-note">The pin sits on the east shore of Christmas Lake, in Shorewood. Excelsior Bay of Lake Minnetonka is just to the north.</p>
+    <p class="vc-p">The interactive map opens on Christmas Lake. Tap a pin for 6060 Ridge Road, the public landing on Merry Lane, or Water Street in Excelsior. Beside it is the antique chart I drew for a phone: Christmas Lake in the middle, Lake Minnetonka and Excelsior Bay to the north, and the same house pinned on the Shorewood shore.</p>
+    <div class="vc-maps">
+      <div>
+        <link rel="stylesheet" href="/assets/lake-map/lake-map.css">
+        <div class="lm" data-lake-map data-src="/assets/lake-map/lake-minnetonka.json" data-tabs="cities,bays,islands,nearby-lakes,docks" data-default-tab="nearby-lakes" data-focus="nearby-lakes:christmas"><script type="application/json" class="lm-extra">{"layers":[{"id":"christmas-pins","attach":"*","type":"points","marker":"pin","r":6,"color":"#8C3A2A","labels":{"pill":"light"},"features":[{"id":"ridge-road-pin","name":"6060 Ridge Road","x":555.6,"y":508.5,"anchor":[555.6,508.5],"tier":1,"panel":"<p class=\"lm-panel-kicker\">On Christmas Lake</p><h3 class=\"lm-panel-name\">6060 Ridge Road</h3><ul class=\"lm-meta\"><li><b>Town</b>Shorewood</li><li><b>Built</b>1993, Landschute</li><li><b>Status</b>Pending Dec 11, 2026</li><li><b>Price</b>$3,495,000</li></ul><p class=\"lm-panel-story\">A 1993 Landschute custom build on the east shore. Pending December 11, 2026 at $3,495,000.</p>"},{"id":"christmas-access-pin","name":"Public access","x":524.3,"y":473.9,"anchor":[524.3,473.9],"tier":1,"panel":"<p class=\"lm-panel-kicker\">Public landing</p><h3 class=\"lm-panel-name\">Christmas Lake Public Access</h3><ul class=\"lm-meta\"><li><b>Address</b>5655 Merry Lane, Shorewood</li><li><b>Parking</b>7 trailer spots</li></ul><p class=\"lm-panel-story\">Seven trailer spots. No boat may launch when all 7 are full.</p>"},{"id":"water-street-pin","name":"Water Street","x":474.3,"y":466.1,"anchor":[474.3,466.1],"tier":1,"panel":"<p class=\"lm-panel-kicker\">Minutes away</p><h3 class=\"lm-panel-name\">Downtown Excelsior / Water St.</h3><ul class=\"lm-meta\"><li><b>Town</b>Excelsior</li><li><b>Landschute</b>202 Water St.</li></ul><p class=\"lm-panel-story\">Downtown Excelsior and Water Street are minutes away. Landschute works from 202 Water Street.</p>"}]}]}</script><div class="lm-tabs"></div><div class="lm-bar"></div><figure class="lm-figure" aria-label="Interactive map of Lake Minnetonka and Christmas Lake"><div class="lm-svg"><img src="/lake-minnetonka-islands/img/lake-minnetonka-islands-map.webp" width="1200" height="870" loading="lazy" decoding="async" alt="Map of Lake Minnetonka with its cities, bays, islands and nearby lakes, including Christmas Lake"></div><button type="button" class="chip lm-cue" hidden>Zoom in to see more</button></figure><div class="lm-ctrl"></div><p class="lm-hint"></p><div class="lm-panel" aria-live="polite"></div></div>
+        <script src="/assets/lake-map/lake-map.js" defer></script>
+      </div>
+      <figure class="vc-chart">
+        <img src="/christmas-lake/img/christmas-lake-map-1080x1350.png" width="1080" height="1350" alt="Antique style chart of Christmas Lake in Hennepin and Carver Counties, Minnesota, with Lake Minnetonka, Excelsior Bay, Galpin Lake and Silver Lake, and a pin at 6060 Ridge Road, Shorewood (Excelsior), pending Dec 11, $3,495,000. Map by Geoffrey Serdar, geoffreyserdar.com. Map data © OpenStreetMap contributors." />
+      </figure>
+    </div>
+    <p class="vc-note">The house pin sits on the east shore of Christmas Lake, in Shorewood. The public landing is on the northwest corner. Water Street is just north, in Excelsior.</p>
   </div>
 </section>
 
@@ -430,11 +483,10 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
   <div class="vc-wrap">
     <p class="vc-eyebrow">Questions I get</p>
     <h2 class="vc-h2">Quick answers.</h2>
-    <details><summary>Is Christmas Lake part of Lake Minnetonka?</summary><p>No. Christmas Lake is its own spring-fed lake in Shorewood and Chanhassen, just south of Excelsior Bay. Many homes here use an Excelsior mailing address, which is why people mix the two up.</p></details>
-    <details><summary>How big and how deep is Christmas Lake?</summary><p>The Christmas Lake Homeowners Association lists the lake at 267 acres, 3.8 miles of shoreline, and 87 feet at its deepest. It is spring-fed, with a sandy bottom.</p></details>
-    <details><summary>How did Christmas Lake get its name?</summary><p>It was named for Charles W. Christmas, elected Hennepin County's first county surveyor in 1852, who also platted the original townsite of Minneapolis. It was not named for the holiday.</p></details>
-    <details><summary>What is happening with 6060 Ridge Road?</summary><p>The Landschute house at 6060 Ridge Road went pending on December 11, 2026 at $3,495,000. It was first offered in May 2025 at $3,995,000, listed again in November 2025 at $3,799,000, and relisted in June 2026 at $3,495,000.</p></details>
-    <details><summary>What is my own home worth near Christmas Lake?</summary><p>Send me the address and the best number to reach you in the form on this page. I look at the recent sales near you myself, then call you and walk you through what your home would likely sell for today. It isn't an automated estimate.</p></details>
+    <details><summary>How many homes are on Christmas Lake?</summary><p>The Christmas Lake Homeowners Association counts 126 lakefront homes, plus 15 more with deeded lake access. That is 141 homes tied to this water.</p></details>
+    <details><summary>Why is it called Christmas Lake?</summary><p>It was named for Charles W. Christmas, elected Hennepin County's first county surveyor in 1852, who also platted the original townsite of Minneapolis. It was not named for the holiday.</p></details>
+    <details><summary>What is the public access rule on Christmas Lake?</summary><p>The one public landing is at 5655 Merry Lane in Shorewood. There are 7 parking spaces for vehicles with trailers. No boat may launch when all 7 spots are full.</p></details>
+    <details><summary>What makes a Landschute house recognizable?</summary><p>Landschute designs a lake house with two fronts, so the street side and the water side both feel like the front. The look is a vintage lake cottage: Cape Cod, gambrel, or Craftsman, with cedar shingles or clapboard, stone masonry, and the mature trees left standing.</p></details>
   </div>
 </section>
 </main>
@@ -522,6 +574,52 @@ else{b.disabled=false;err.textContent='That didn\u2019t go through. Please try a
   </p>
 </footer>
 <!-- /HOUSE:FOOTER -->
+<script>
+(function(){
+  var root=document.getElementById('ridge-gallery');
+  if(!root) return;
+  var track=document.getElementById('ridge-track');
+  var caption=document.getElementById('ridge-caption');
+  var dots=root.querySelector('.ridge-dots');
+  var slides=[].slice.call(root.querySelectorAll('.ridge-slide'));
+  var captions=[
+    'Lake-side elevation: wraparound deck, arched windows, and cedar-shake roofline.',
+    'Road-side elevation: stone masonry, clapboard siding, and sweeping drive. A lake house has two fronts.',
+    'Lake-view deck overlooking Christmas Lake.',
+    'West-facing sunset from the deck.',
+    'Waterside boathouse and 170 feet of shoreline.',
+    'View from the water looking up to the Ridge.'
+  ];
+  var i=0, startX=0, dx=0;
+  slides.forEach(function(_, n){
+    var b=document.createElement('button');
+    b.type='button';
+    b.className='chip';
+    b.setAttribute('aria-label','Show photo '+(n+1)+' of '+slides.length);
+    b.textContent=String(n+1);
+    b.addEventListener('click', function(){ go(n); });
+    dots.appendChild(b);
+  });
+  function go(n){
+    i=(n+slides.length)%slides.length;
+    track.style.transform='translateX('+(-i*100)+'%)';
+    caption.textContent=captions[i];
+    slides.forEach(function(slide, idx){ slide.setAttribute('aria-hidden', idx===i ? 'false' : 'true'); });
+    [].forEach.call(dots.children, function(btn, idx){ btn.setAttribute('aria-current', idx===i ? 'true' : 'false'); });
+  }
+  root.querySelector('.ridge-prev').addEventListener('click', function(){ go(i-1); });
+  root.querySelector('.ridge-next').addEventListener('click', function(){ go(i+1); });
+  root.addEventListener('keydown', function(e){
+    if(e.key==='ArrowLeft'){ e.preventDefault(); go(i-1); }
+    if(e.key==='ArrowRight'){ e.preventDefault(); go(i+1); }
+  });
+  var stage=root.querySelector('.ridge-stage');
+  stage.addEventListener('touchstart', function(e){ startX=e.changedTouches[0].clientX; dx=0; }, {passive:true});
+  stage.addEventListener('touchmove', function(e){ dx=e.changedTouches[0].clientX-startX; }, {passive:true});
+  stage.addEventListener('touchend', function(){ if(Math.abs(dx)>40) go(dx<0 ? i+1 : i-1); });
+  go(0);
+})();
+</script>
 <script src="/assets/phone-later.js"></script>
 <script src="/assets/door-clicks.js" defer></script>
 <script src="/assets/gs-bars.js?v=20261130" defer data-mode="seller" data-town="Shorewood"></script>
