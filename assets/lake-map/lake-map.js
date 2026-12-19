@@ -251,6 +251,12 @@
         if (id !== st.hover) { st.hover = id; mark(); layout(); }
       });
       g.addEventListener('pointerleave', function () { if (st.hover) { st.hover = null; mark(); layout(); } });
+      if (L.id !== active) {
+        g.style.visibility = 'hidden';
+        g.style.pointerEvents = 'none';
+        st.labels.style.visibility = 'hidden';
+        st.labels.style.pointerEvents = 'none';
+      }
       return st;
     }
     function layer() { return byId[active]; }
@@ -673,35 +679,76 @@
       if (!path || !pt || typeof path.isPointInFill !== 'function') return false;
       try { return path.isPointInFill(pt); } catch (e) { return false; }
     }
-    function bayAt(pt) {
-      var bays = byId.bays;
-      if (!bays || !pt) return null;
-      ensure(bays);
+    function featureAt(layerId, pt) {
+      var L = byId[layerId];
+      if (!L || !pt || L.type !== 'areas') return null;
+      var s = ensure(L);
       var hit = null, hitArea = Infinity;
-      (bays.features || []).forEach(function (f) {
-        var n = state.bays && state.bays.nodes[f.id];
+      (L.features || []).forEach(function (f) {
+        if (!f.panel || f.ref) return;
+        var n = s.nodes[f.id];
         if (!n || !n.path || !inFill(n.path, pt)) return;
         var b = f.bounds, area = b ? Math.max(1, (b[2] - b[0]) * (b[3] - b[1])) : Infinity;
         if (area < hitArea) { hit = f; hitArea = area; }
       });
       return hit;
     }
-    function handleLakeWaterTap(ev) {
+    function bayAt(pt) {
+      return featureAt('bays', pt);
+    }
+    function nearestBay(pt) {
+      var bays = byId.bays;
+      if (!bays || !pt) return null;
+      ensure(bays);
+      var best = null, bestD = Infinity;
+      (bays.features || []).forEach(function (f) {
+        if (!f.panel || !f.anchor) return;
+        var dx = f.anchor[0] - pt.x, dy = f.anchor[1] - pt.y, d = dx * dx + dy * dy;
+        if (d < bestD) { bestD = d; best = f; }
+      });
+      return best;
+    }
+    function openLayerFeature(layerId, feature) {
+      if (!feature || tabIds.indexOf(layerId) < 0) return false;
+      if (active !== layerId) setTab(layerId, true, true);
+      select(feature.id, false);
+      return true;
+    }
+    function handleMapTap(ev) {
       var pt = svgPoint(ev);
       if (!pt) return false;
-      if (!inFill(waterEl, pt) && !inFill(otherEl, pt)) return false;
-      var bay = bayAt(pt);
-      if (bay) {
-        if (active !== 'bays') setTab('bays', true);
-        select(bay.id, false);
+      /* Islands sit inside bays, so an island polygon wins even when the Bays
+         tab is open and a bay fill or name is painted under the thumb. */
+      if (tabIds.indexOf('islands') >= 0) {
+        var island = featureAt('islands', pt);
+        if (island) return openLayerFeature('islands', island);
+      }
+      /* Nearby lakes sit off Lake Minnetonka. On every other tab, a tap inside
+         Christmas Lake or Lake Virginia opens that lake, even if a page pin sits on it. */
+      if (active !== 'nearby-lakes' && tabIds.indexOf('nearby-lakes') >= 0) {
+        var nearby = featureAt('nearby-lakes', pt);
+        if (nearby) return openLayerFeature('nearby-lakes', nearby);
+      }
+      if (featureHit(ev)) return false;
+      /* Bays cover the lake. Cities cover the shore. */
+      var order = ['bays', 'cities'];
+      for (var i = 0; i < order.length; i++) {
+        var lid = order[i];
+        if (lid === active || tabIds.indexOf(lid) < 0) continue;
+        var hit = featureAt(lid, pt);
+        if (hit) return openLayerFeature(lid, hit);
+      }
+      if (inFill(waterEl, pt) || inFill(otherEl, pt)) {
+        var bay = bayAt(pt) || nearestBay(pt);
+        if (bay && tabIds.indexOf('bays') >= 0) return openLayerFeature('bays', bay);
+        if (active === 'bays') {
+          var s = st();
+          if (s) { s.sel = null; mark(); }
+        }
+        showPanel(lakePanelHtml());
         return true;
       }
-      if (active === 'bays') {
-        var s = st();
-        if (s) { s.sel = null; mark(); }
-      }
-      showPanel(lakePanelHtml());
-      return true;
+      return false;
     }
     function featureHit(ev) {
       var t = ev.target.closest && ev.target.closest('[data-id]');
@@ -829,11 +876,22 @@
       });
       if (hint) hint.textContent = L.hint || '';
     }
-    function setTab(id, instant) {
+    function setTab(id, instant, keepView) {
       if (!byId[id]) return;
       active = id;
       var L = layer(), s = ensure(L);
-      Object.keys(state).forEach(function (k) { state[k].g.style.display = k === id ? '' : 'none'; if (state[k].labels) state[k].labels.style.display = k === id ? '' : 'none'; });
+      Object.keys(state).forEach(function (k) {
+        var on = k === id;
+        /* keep inactive shapes in the SVG tree so a tap can still hit-test them */
+        state[k].g.style.display = '';
+        state[k].g.style.visibility = on ? '' : 'hidden';
+        state[k].g.style.pointerEvents = on ? '' : 'none';
+        if (state[k].labels) {
+          state[k].labels.style.display = '';
+          state[k].labels.style.visibility = on ? '' : 'hidden';
+          state[k].labels.style.pointerEvents = on ? '' : 'none';
+        }
+      });
       tabsBox.querySelectorAll('[data-tab]').forEach(function (b) {
         var on = b.getAttribute('data-tab') === id;
         b.setAttribute('aria-selected', on ? 'true' : 'false');
@@ -854,7 +912,10 @@
       buildBar(L); buildCtrl(L);
       showPanel(s.sel ? s.nodes[s.sel].f.panel : introFor(L));
       mark();
-      startView(L, instant);
+      if (keepView) {
+        view = clamp({ x: view.x, y: view.y, w: view.w, h: view.h });
+        apply();
+      } else startView(L, instant);
       root.dispatchEvent(new CustomEvent('lakemap:tab', { bubbles: true, detail: { layer: id } }));
     }
     if (cue) cue.addEventListener('click', function () { zoomBy(0.6); });
@@ -865,8 +926,7 @@
     });
     svg.addEventListener('click', function (ev) {
       if (moved) return;
-      if (featureHit(ev)) return;
-      handleLakeWaterTap(ev);
+      handleMapTap(ev);
     });
 
     /* ---------- pan and pinch (whole-lake view: one finger scrolls the page) ---------- */
@@ -916,6 +976,9 @@
     /* ---------- go ---------- */
     introTab = active;
     if (byId.bays) ensure(byId.bays);
+    if (byId.islands) ensure(byId.islands);
+    if (byId['nearby-lakes']) ensure(byId['nearby-lakes']);
+    if (byId.cities) ensure(byId.cities);
     buildTabs();
     setTab(active, true);
     var focusPlace = focusSpec ? placeOf(focusSpec) : null;
