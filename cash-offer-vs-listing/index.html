@@ -193,7 +193,7 @@
           "name": "Do you cover Carver County as well as Lake Minnetonka?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Geoffrey works across Lake Minnetonka, Hennepin County, and Carver County—including Chaska, Chanhassen, Victoria, Waconia, Excelsior, Wayzata, Mound, Minnetonka, Shorewood, and Orono."
+            "text": "Yes. Geoffrey works across Lake Minnetonka, Hennepin County, and Carver County: including Chaska, Chanhassen, Victoria, Waconia, Excelsior, Wayzata, Mound, Minnetonka, Shorewood, and Orono."
           }
         }
       ]
@@ -204,13 +204,13 @@
 
 <style>
 :root {
-  --page: #FAF7EF;
-  --card: #ECE4D4;
-  --mid-card: #E3DAC6;
-  --tuxedo: #1F201C;
-  --mid: #4D4839;
-  --brass: #6E5228;
-  --brass-soft: #C9A877;
+  --page: var(--parchment);
+  --card: var(--sand);
+  --mid-card: var(--sand-deep);
+  --tuxedo: var(--ink-head);
+  --mid: var(--ink-soft);
+  --brass: var(--brass);
+  --brass-soft: var(--brass-soft);
   --mute: rgba(77, 72, 57, 0.40);
   --line: rgba(31, 32, 28, 0.20);
   --hair: rgba(77, 72, 57, 0.14);
@@ -430,8 +430,8 @@ table.compare-table td:first-child { font-weight: 600; color: var(--tuxedo); }
 }
 .cta-primary {
   display: inline-block;
-  background: #6E5228;
-  color: #FAF7EF;
+  background: var(--brass);
+  color: var(--parchment);
   font-family: Inter, system-ui, sans-serif;
   font-size: 13px;
   font-weight: 700;
@@ -444,7 +444,7 @@ table.compare-table td:first-child { font-weight: 600; color: var(--tuxedo); }
   transition: filter 0.15s;
   cursor: pointer;
 }
-.cta-primary:hover { filter: brightness(1.08); color: #FAF7EF; }
+.cta-primary:hover { filter: brightness(1.08); color: var(--parchment); }
 .cta-ghost {
   display: inline-block;
   background: transparent;
@@ -494,8 +494,8 @@ table.compare-table td:first-child { font-weight: 600; color: var(--tuxedo); }
   line-height: 1.5;
 }
 .soft-form .hint { font-size: 13px; color: var(--mid); margin: 8px 0 0; }
-.soft-form .ok { color: #2f5d3a; font-size: 14.5px; margin-top: 12px; display: none; }
-.soft-form .err { color: #8b2e2e; font-size: 14px; margin-top: 10px; display: none; }
+.soft-form .ok { color: rgb(47, 93, 58); font-size: 14.5px; margin-top: 12px; display: none; }
+.soft-form .err { color: var(--error); font-size: 14px; margin-top: 10px; display: none; }
 .faq { margin: 36px 0 0; }
 .faq details {
   background: var(--card);
@@ -543,12 +543,12 @@ table.compare-table td:first-child { font-weight: 600; color: var(--tuxedo); }
   line-height: 1.55;
 }
 .reach-band {
-  background: #1D1E1A;
-  color: #ECE4D4;
+  background: var(--closer);
+  color: var(--sand);
   padding: 72px 32px 64px;
   margin-top: 64px;
   text-align: center;
-  box-shadow: 0 0 0 100vmax #1D1E1A;
+  box-shadow: 0 0 0 100vmax var(--closer);
   clip-path: inset(0 -100vmax);
 }
 .reach-label {
@@ -558,7 +558,7 @@ table.compare-table td:first-child { font-weight: 600; color: var(--tuxedo); }
   font-weight: 500;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #A9A192;
+  color: var(--reach-muted);
   margin: 0 0 8px;
 }
 .reach-phone {
@@ -566,12 +566,12 @@ table.compare-table td:first-child { font-weight: 600; color: var(--tuxedo); }
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: clamp(28px, 7vw, 40px);
   font-weight: 700;
-  color: #C9A877;
+  color: var(--brass-soft);
   text-decoration: none;
   letter-spacing: 0.5px;
   line-height: 1.2;
 }
-.reach-phone:hover { color: #E0C79B; }
+.reach-phone:hover { color: var(--brass-hover); }
 .reach-actions {
   display: flex;
   gap: 12px;
@@ -585,7 +585,7 @@ table.compare-table td:first-child { font-weight: 600; color: var(--tuxedo); }
   text-align: center;
   border: 1px solid rgba(201,168,119,.55);
   border-radius: 3px;
-  color: #C9A877;
+  color: var(--brass-soft);
   font-family: Inter, system-ui, sans-serif;
   font-size: 13px;
   font-weight: 700;
@@ -595,14 +595,14 @@ table.compare-table td:first-child { font-weight: 600; color: var(--tuxedo); }
   padding: 14px 20px;
   transition: background 0.2s, color 0.2s;
 }
-.reach-action:hover { background: #C9A877; color: #1D1E1A; }
+.reach-action:hover { background: var(--brass-soft); color: var(--closer); }
 footer.site-foot {
-  background: #2C2D27;
-  color: #A49C89;
+  background: var(--footer);
+  color: var(--footer-muted);
   border-top: 1px solid rgba(201,168,119,.28);
   padding: 40px 32px 36px;
   text-align: center;
-  box-shadow: 0 0 0 100vmax #2C2D27;
+  box-shadow: 0 0 0 100vmax var(--footer);
   clip-path: inset(0 -100vmax);
   margin: 0;
 }
@@ -610,7 +610,7 @@ footer.site-foot .footer-name {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 22px;
   font-weight: 700;
-  color: #ECE4D4;
+  color: var(--sand);
   margin: 0 0 6px;
 }
 footer.site-foot .footer-brokerage {
@@ -619,7 +619,7 @@ footer.site-foot .footer-brokerage {
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #A49C89;
+  color: var(--footer-muted);
   margin: 0 0 22px;
 }
 footer.site-foot .footer-contact {
@@ -631,11 +631,11 @@ footer.site-foot .footer-contact {
 }
 footer.site-foot .footer-contact a {
   font-size: 13px;
-  color: #C9A877;
+  color: var(--brass-soft);
   text-decoration: none;
   letter-spacing: 0.3px;
 }
-footer.site-foot .footer-contact a:hover { color: #E0C79B; }
+footer.site-foot .footer-contact a:hover { color: var(--brass-hover); }
 footer.site-foot .footer-nav {
   display: flex;
   flex-wrap: wrap;
@@ -645,45 +645,45 @@ footer.site-foot .footer-nav {
 }
 footer.site-foot .footer-nav a {
   font-size: 13px;
-  color: #C9A877;
+  color: var(--brass-soft);
   text-decoration: none;
 }
-footer.site-foot .footer-nav a:hover { color: #E0C79B; }
+footer.site-foot .footer-nav a:hover { color: var(--brass-hover); }
 footer.site-foot .footer-reviews {
   display: inline-block;
   margin: 0 0 18px;
   font-size: 14px;
-  color: #ECE4D4;
+  color: var(--sand);
   text-decoration: none;
 }
-footer.site-foot .footer-reviews .star { color: #C9A877; margin-right: 6px; }
+footer.site-foot .footer-reviews .star { color: var(--brass-soft); margin-right: 6px; }
 footer.site-foot .footer-legal {
   font-size: 11px;
-  color: #8A8375;
+  color: var(--footer-legal);
   line-height: 1.7;
   margin: 0;
 }
-footer.site-foot .footer-legal a { color: #8A8375; text-decoration: none; }
-footer.site-foot .footer-legal a:hover { color: #C9A877; }
+footer.site-foot .footer-legal a { color: var(--footer-legal); text-decoration: none; }
+footer.site-foot .footer-legal a:hover { color: var(--brass-soft); }
 </style>
 <link rel="stylesheet" href="/assets/type.css">
-<style id="sv-css">
+<style>
 .sv-bar{display:none}
 @media (max-width:760px){.sv-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9999;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(20,20,20,.94)}
-.sv-bar a{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:8px;font:600 15px 'Inter',sans-serif;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.4)}
-.sv-bar a.sv-main{background:var(--gold,#b08d57);border-color:transparent}
+.sv-bar a{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:8px;font:600 15px 'Inter',sans-serif;text-decoration:none;color:var(--paper);border:1px solid rgba(255,255,255,.4)}
+.sv-bar a.sv-main{background:var(--brass-soft);border-color:transparent}
 body{padding-bottom:72px}}
 </style>
-<style id="gs-topbar-css">
+<style>
 /* GS:TOPBAR shared include (house-chrome/_partials/gs-bars). Mobile only, under 768px. */
 .gs-top{display:none}
 @media (max-width:767.98px){
-.gs-top{display:flex;align-items:center;gap:10px;position:fixed;top:0;left:0;right:0;z-index:9998;box-sizing:content-box;height:52px;padding:env(safe-area-inset-top) 12px 0;background:rgba(29,30,26,.96);color:#fff;font:600 13px/1.2 'Inter',system-ui,sans-serif;transform:translateY(0);transition:transform .25s ease;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.gs-top{display:flex;align-items:center;gap:10px;position:fixed;top:0;left:0;right:0;z-index:9998;box-sizing:content-box;height:52px;padding:env(safe-area-inset-top) 12px 0;background:rgba(29,30,26,.96);color:var(--paper);font:600 13px/1.2 'Inter',system-ui,sans-serif;transform:translateY(0);transition:transform .25s ease;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .gs-top.gs-hide{transform:translateY(-100%)}
-.gs-top a{color:#fff;text-decoration:none}
-.gs-top .gs-mark{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:40px;height:40px;box-sizing:border-box;overflow:hidden;border:1.5px solid #C9A877;border-radius:50%;font:700 12px/1 'Playfair Display',Georgia,serif;letter-spacing:.5px;color:#C9A877}
+.gs-top a{color:var(--paper);text-decoration:none}
+.gs-top .gs-mark{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:40px;height:40px;box-sizing:border-box;overflow:hidden;border:1.5px solid var(--brass-soft);border-radius:50%;font:700 12px/1 'Playfair Display',Georgia,serif;letter-spacing:.5px;color:var(--brass-soft)}
 .gs-top .gs-line{flex:1 1 auto;min-width:0;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gs-top .gs-line b{color:#C9A877;font-weight:700}
+.gs-top .gs-line b{color:var(--brass-soft);font-weight:700}
 body{padding-top:calc(52px + env(safe-area-inset-top))}
 #leadForm{scroll-margin-top:calc(66px + env(safe-area-inset-top))}
 }
@@ -693,7 +693,7 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
 <meta property="og:title" content="Cash Offer vs. Open Market: See Both Numbers Side by Side" />
 <meta property="og:description" content="Compare a real local cash offer next to an open-market net sheet in Lake Minnetonka, Hennepin &amp; Carver County. One appointment, two written numbers." />
 <meta property="og:url" content="https://geoffreyserdar.com/cash-offer-vs-listing/" />
-<meta property="og:image" content="https://geoffreyserdar.com/sell-options/img/sell-options-og.jpg" />
+<meta property="og:image" content="https://geoffreyserdar.com/cash-offer-vs-listing/img/cash-offer-vs-listing-og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Cash Offer vs. Open Market: See Both Numbers Side by Side" />
@@ -702,7 +702,7 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Cash Offer vs. Open Market: See Both Numbers Side by Side" />
 <meta name="twitter:description" content="Compare a real local cash offer next to an open-market net sheet in Lake Minnetonka, Hennepin &amp; Carver County. One appointment, two written numbers." />
-<meta name="twitter:image" content="https://geoffreyserdar.com/sell-options/img/sell-options-og.jpg" />
+<meta name="twitter:image" content="https://geoffreyserdar.com/cash-offer-vs-listing/img/cash-offer-vs-listing-og.jpg" />
 </head>
 <body>
 <!-- GS:TOPBAR -->
@@ -715,7 +715,7 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
   <p class="eyebrow">Geoffrey Serdar · Lake Minnetonka, Hennepin &amp; Carver County</p>
   <h1>Cash offer vs. open market: see both numbers side by side</h1>
   <hr class="masthead-rule" aria-hidden="true">
-  <p class="lede">If you are weighing a cash offer against listing your home on the MLS, you do not have to guess—and you do not have to sit through a bait-and-switch pitch. In one quiet appointment, we put a real cash option and an open-market listing net sheet on the same page. <strong>You pick the column that fits your life.</strong></p>
+  <p class="lede">If you are weighing a cash offer against listing your home on the MLS, you do not have to guess, and you do not have to sit through a bait-and-switch pitch. In one quiet appointment, we put a real cash option and an open-market listing net sheet on the same page. <strong>You pick the column that fits your life.</strong></p>
 
   <div class="cta-row">
     <a class="cta-primary" href="sms:+19522583100">Text Geoffrey</a>
@@ -725,7 +725,7 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
 
   <h2>Why most cash-offer ads feel off</h2>
   <p class="body-copy">Most cash-buyer postcards and online ads only show one side of the math. Either a wholesaler leads with a quick-cash promise and then discounts the price after an inspection, or a lead-generation portal captures your address under a cash-offer banner and hands your phone number to several agents who only want a traditional listing.</p>
-  <p class="body-copy">Here, <strong>cash is a column, not the star.</strong> Geoffrey is a licensed Minnesota Realtor who can genuinely bring a vetted local cash offer—or structure a direct purchase—while also showing you what your home would likely net on the open market with Compass. Same conversation, written numbers, zero pressure to pick either path.</p>
+  <p class="body-copy">Here, <strong>cash is a column, not the star.</strong> Geoffrey is a licensed Minnesota Realtor who can genuinely bring a vetted local cash offer, or structure a direct purchase, while also showing you what your home would likely net on the open market with Compass. Same conversation, written numbers, zero pressure to pick either path.</p>
 
   <h2>What you see in one appointment</h2>
   <p class="option-lede">We walk the home together (or review it by phone if you are out of town) and put two clear net sheets side by side so you can compare the real bottom line.</p>
@@ -747,7 +747,7 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
         </tr>
         <tr>
           <td>Repairs &amp; prep</td>
-          <td>Sell as-is—no painting, staging, clean-out, or pre-list projects required.</td>
+          <td>Sell as-is: no painting, staging, clean-out, or pre-list projects required.</td>
           <td>You decide what to fix or leave as-is; we price and present the home honestly either way.</td>
         </tr>
         <tr>
@@ -757,8 +757,8 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
         </tr>
         <tr>
           <td>Closing timeline</td>
-          <td>Flexible—can close quickly once title is clear, or wait until your next place is ready.</td>
-          <td>Depends on price, condition, and season—typically weeks to a few months from list to close.</td>
+          <td>Flexible, can close quickly once title is clear, or wait until your next place is ready.</td>
+          <td>Depends on price, condition, and season, typically weeks to a few months from list to close.</td>
         </tr>
         <tr>
           <td>Written terms</td>
@@ -779,24 +779,28 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
     </article>
     <article class="option-card">
       <h3>When the open market fits</h3>
-      <p>The home is livable—even if it is dated—and you have a few weeks to let buyers compete. Even an as-is MLS listing often nets more than a direct investor offer because retail buyers and local rehabbers both see it.</p>
+      <p>The home is livable, even if it is dated, and you have a few weeks to let buyers compete. Even an as-is MLS listing often nets more than a direct investor offer because retail buyers and local rehabbers both see it.</p>
       <p class="next">Already listed and sitting? <a href="/why-isnt-my-house-selling/">Read the stale-listing guide</a>.</p>
     </article>
   </div>
 
   <aside class="callout-box" aria-labelledby="compliance-heading">
     <h2 id="compliance-heading">How we keep this honest in Minnesota</h2>
-    <p>Minnesota real estate rules (Minn. R. 2810.3100 and Minn. Stat. ch. 82) prohibit bait-and-switch offers and misleading advertising—and that matches how we work anyway. We do not advertise a guaranteed price we have not seen the house to support, and we do not use fake expiration timers. You get written assumptions for both columns, and you decide on your own schedule.</p>
+    <p>Minnesota real estate rules (Minn. R. 2810.3100 and Minn. Stat. ch. 82) prohibit bait-and-switch offers and misleading advertising, and that matches how we work anyway. We do not advertise a guaranteed price we have not seen the house to support, and we do not use fake expiration timers. You get written assumptions for both columns, and you decide on your own schedule.</p>
   </aside>
 
   <div class="geo-strip">
-    <strong>Where Geoffrey works:</strong> Lake Minnetonka (<a href="/excelsior/">Excelsior</a>, <a href="/wayzata/">Wayzata</a>, <a href="/minnetonka/">Minnetonka</a>, <a href="/shorewood/">Shorewood</a>, <a href="/orono/">Orono</a>, <a href="/mound/">Mound</a>, <a href="/deephaven/">Deephaven</a>, <a href="/tonka-bay/">Tonka Bay</a>), Hennepin County, and Carver County (<a href="/chanhassen/">Chanhassen</a>, <a href="/victoria/">Victoria</a>, Chaska, Waconia, and <a href="/watertown/">Watertown</a>).
+    <strong>Where Geoffrey works:</strong> Lake Minnetonka (<a href="/excelsior/">Excelsior</a>, <a href="/wayzata/">Wayzata</a>, <a href="/minnetonka/">Minnetonka</a>, <a href="/shorewood/">Shorewood</a>, <a href="/orono/">Orono</a>, <a href="/mound/">Mound</a>, <a href="/deephaven/">Deephaven</a>, <a href="/tonka-bay/">Tonka Bay</a>), Hennepin County, and Carver County (<a href="/chanhassen/">Chanhassen</a>
+    <a href="/chaska/">Chaska</a>
+    <a href="/waconia/">Waconia</a>
+    <a href="/chaska/">Chaska</a>
+    <a href="/waconia/">Waconia</a>, <a href="/victoria/">Victoria</a>, <a href="/chaska/">Chaska</a>, <a href="/waconia/">Waconia</a>, and <a href="/watertown/">Watertown</a>).
   </div>
 
   <p class="cred-line">Geoffrey Serdar is a Minnesota Realtor with Serdar+Partners at Compass, based in Excelsior near Minnewashta Park. 15 years in real estate, 370+ families served, and he answers his own phone at 952-258-3100.</p>
 
   <h2 id="note-heading">Request both numbers for your home</h2>
-  <p class="lede">Send your city or street address below, or text <strong>952-258-3100</strong>. Geoffrey will look at recent comparable sales himself and set up a plain-English walkthrough—no obligation and no automated drip.</p>
+  <p class="lede">Send your city or street address below, or text <strong>952-258-3100</strong>. Geoffrey will look at recent comparable sales himself and set up a plain-English walkthrough, no obligation and no automated drip.</p>
   <form class="soft-form" id="leadForm">
     <input type="hidden" name="formType" value="cash-offer-vs-listing">
     <input type="hidden" name="source" value="cash-offer-vs-listing">
@@ -839,7 +843,7 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
     </details>
     <details>
       <summary>Do you cover Carver County as well as Lake Minnetonka?</summary>
-      <p>Yes. Geoffrey works across Lake Minnetonka, Hennepin County, and Carver County—including Chaska, Chanhassen, Victoria, Waconia, Excelsior, Wayzata, Mound, Minnetonka, Shorewood, and Orono.</p>
+      <p>Yes. Geoffrey works across Lake Minnetonka, Hennepin County, and Carver County: including Chaska, Chanhassen, Victoria, Waconia, Excelsior, Wayzata, Mound, Minnetonka, Shorewood, and Orono.</p>
     </details>
   </section>
 
