@@ -14,16 +14,16 @@
 <meta property="og:title" content="Chaska, MN: River Bluff Downtown, Jonathan Trails & Carver County Guide" />
 <meta property="og:description" content="A local guide to buying and selling in Chaska, Minnesota: Jonathan trails, Hazeltine and Chaska Town Course, Clover Ridge, historic downtown on the river bluff, Highway 212 commute, and ISD 112 schools." />
 <meta property="og:url" content="https://geoffreyserdar.com/chaska/" />
-<meta property="og:image" content="https://geoffreyserdar.com/img/geoffrey.jpg" />
-<meta property="og:image:width" content="500" />
-<meta property="og:image:height" content="500" />
-<meta property="og:image:alt" content="Geoffrey Serdar, Minnesota Realtor serving Chaska and Carver County" />
+<meta property="og:image" content="https://geoffreyserdar.com/chaska/img/chaska-og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="City Square Park and the gazebo in downtown Chaska, Minnesota" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Geoffrey Serdar" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Chaska, MN: River Bluff Downtown, Jonathan Trails & Carver County Guide" />
 <meta name="twitter:description" content="A local guide to buying and selling in Chaska, Minnesota: Jonathan trails, Hazeltine and Chaska Town Course, Clover Ridge, historic downtown on the river bluff, Highway 212 commute, and ISD 112 schools." />
-<meta name="twitter:image" content="https://geoffreyserdar.com/img/geoffrey.jpg" />
+<meta name="twitter:image" content="https://geoffreyserdar.com/chaska/img/chaska-og.jpg" />
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
 
@@ -111,6 +111,45 @@ img { max-width: 100%; height: auto; display: block; }
 .vc-nearby { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }
 .vc-nearby a { display: inline-block; padding: 8px 14px; background: var(--parchment); border: 1px solid var(--line); border-radius: 4px; text-decoration: none; font-size: 15px; font-weight: 500; color: var(--ink-head); }
 .vc-nearby a:hover { border-color: var(--brass); color: var(--brass-text); }
+
+/* SV + GS:TOPBAR shared styles (same as /watertown/). Mobile top bar under 768px, mobile bottom bar under 760px. */
+h1.hero-title{margin-top:0;line-height:inherit}
+.sv-offer a,.sv-offer a:visited{color:var(--brass)}
+.sv-offer{max-width:640px;margin:40px auto;padding:28px 24px;border:1px solid var(--brass-soft);border-radius:14px;background:rgba(176,141,87,.06);font-family:var(--font-body);scroll-margin-top:24px}
+.sv-offer h2{font-family:var(--font-head);font-size:30px;line-height:1.15;margin:0 0 10px;color:inherit}
+.sv-offer p{font-size:15px;line-height:1.6;margin:0 0 16px;opacity:.9}
+.sv-offer label{display:block;font-size:13px;margin:0 0 4px}
+.sv-offer input{display:block;width:100%;box-sizing:border-box;font-size:16px;padding:12px;margin:0 0 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink-head)}
+.sv-offer button{width:100%;min-height:48px;font-size:16px;font-weight:600;border:0;border-radius:8px;background:var(--brass);color:var(--paper);cursor:pointer}
+.sv-offer .sv-small{font-size:12px;opacity:.75;margin:10px 0 0}
+.sv-offer .sv-err{color:var(--error);font-size:13px;display:none}
+.sv-thanks{display:none;font-size:17px}
+.sv-bar{display:none}
+@media (max-width:760px){.sv-bar{display:flex;flex-wrap:nowrap;align-items:center;position:fixed;left:0;right:0;bottom:0;z-index:9999;gap:8px;box-sizing:border-box;height:calc(52px + env(safe-area-inset-bottom));padding:6px 12px env(safe-area-inset-bottom);background:var(--parchment);border-top:1px solid var(--brass-soft)}
+.sv-bar a{flex:1 1 0;min-width:0;height:40px;min-height:40px;max-height:40px;display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;padding:0 10px;box-sizing:border-box;border-radius:var(--radius);font-family:var(--font-ui);font-weight:600;font-size:13px;letter-spacing:.06em;line-height:1;text-decoration:none;color:var(--brass);border:1px solid var(--brass);background:var(--parchment)}
+.sv-bar a.sv-main{background:var(--brass);color:var(--parchment);border-color:var(--brass)}
+.sv-bar.bay-hold,.sv-bar.bay-inview{visibility:hidden;pointer-events:none}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}}
+
+/* GS:TOPBAR shared include (house-chrome/_partials/gs-bars). Mobile only, under 768px. */
+.gs-top{display:none}
+@media (max-width:767.98px){
+.gs-top{display:flex;align-items:center;gap:10px;position:fixed;top:0;left:0;right:0;z-index:9998;box-sizing:content-box;height:52px;padding:env(safe-area-inset-top) 12px 0;background:rgba(29,30,26,.96);color:var(--paper);font:600 13px/1.2 var(--font-body);transform:translateY(0);transition:transform .25s ease}
+.gs-top.gs-hide{transform:translateY(-100%)}
+.gs-top a{color:var(--paper);text-decoration:none}
+.gs-top .gs-mark{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:40px;height:40px;box-sizing:border-box;overflow:hidden;border:1.5px solid var(--brass-soft);border-radius:50%;font:700 12px/1 var(--font-head);letter-spacing:.5px;color:var(--brass-soft)}
+.gs-top .gs-line{flex:1 1 auto;min-width:0;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gs-top .gs-line b{color:var(--brass-soft);font-weight:700}
+body{padding-top:calc(52px + env(safe-area-inset-top))}
+#signup,#sv-offer,#tour{scroll-margin-top:calc(80px + env(safe-area-inset-top));scroll-margin-bottom:calc(88px + env(safe-area-inset-bottom))}
+}
+/* Town photos (same treatment as /watertown/) */
+.vc-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 26px 0 6px; }
+.vc-pair figure { margin: 0; }
+.vc-pair img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 6px; display: block; }
+@media (max-width: 600px) { .vc-pair { grid-template-columns: 1fr; gap: 18px; } }
+.vc-credit { font-family: var(--font-ui); font-size: 12px; line-height: 1.5; color: var(--muted); margin: 14px 0 0; }
+.vc-credit a { color: inherit; }
 </style>
 <script type="application/ld+json">
 {
@@ -335,6 +374,15 @@ img { max-width: 100%; height: auto; display: block; }
   </div>
 </header>
 
+<section class="vc-sec" id="downtown" style="padding-top:20px">
+  <div class="vc-wrap">
+    <figure class="wt-photo">
+      <img src="/chaska/img/chaska-public-square-1600.webp" srcset="/chaska/img/chaska-public-square-800.webp 800w, /chaska/img/chaska-public-square-1600.webp 1400w" sizes="(min-width:1080px) 996px, 100vw" width="1400" height="933" alt="City Square Park in downtown Chaska, Minnesota, with its white gazebo on a wide green lawn under spring trees" fetchpriority="high" />
+    </figure>
+    <p class="vc-cap">City Square Park and the gazebo, downtown Chaska</p>
+  </div>
+</section>
+
 <section class="vc-sec" id="pockets">
   <div class="vc-wrap">
     <p class="vc-eyebrow">How Chaska lays out</p>
@@ -366,6 +414,11 @@ img { max-width: 100%; height: auto; display: block; }
         <p>You also have the Carver County Government Center and courthouse right here, which is where <a href="https://lakeminnetonkaprobate.com/carver-county-probate/">Carver County probate</a> matters are filed when a family is handling an inherited home.</p>
       </div>
     </div>
+    <div class="vc-pair">
+      <figure><img src="/chaska/img/chaska-moravian-church-1600.webp" srcset="/chaska/img/chaska-moravian-church-800.webp 800w, /chaska/img/chaska-moravian-church-1600.webp 1600w" sizes="(min-width:700px) 490px, 100vw" width="1600" height="1200" loading="lazy" decoding="async" alt="The Moravian Church with its steeple beside the Chaska Historic District sign in downtown Chaska, Minnesota" /><figcaption class="vc-cap">The Moravian Church, Chaska Historic District</figcaption></figure>
+      <figure><img src="/chaska/img/chaska-walnut-street-home-1600.webp" srcset="/chaska/img/chaska-walnut-street-home-800.webp 800w, /chaska/img/chaska-walnut-street-home-1600.webp 1600w" sizes="(min-width:700px) 490px, 100vw" width="1600" height="1200" loading="lazy" decoding="async" alt="An older home with a wide front porch and mature trees along Walnut Street in Chaska, Minnesota" /><figcaption class="vc-cap">An older home on Walnut Street</figcaption></figure>
+    </div>
+    <p class="vc-credit">Photos via Wikimedia Commons: McGhiever (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow">CC BY-SA 4.0</a>), City Square Park and the Moravian Church; Tony Webster (<a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="nofollow">CC BY-SA 2.0</a>), Walnut Street. Cropped and color-adjusted.</p>
   </div>
 </section>
 
