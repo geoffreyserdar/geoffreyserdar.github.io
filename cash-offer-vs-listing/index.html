@@ -665,6 +665,17 @@ footer.site-foot .footer-legal {
 }
 footer.site-foot .footer-legal a { color: var(--footer-legal); text-decoration: none; }
 footer.site-foot .footer-legal a:hover { color: var(--brass-soft); }
+
+/* Portrait strip, local photos, jump button */
+.gs-person{display:flex;gap:16px;align-items:center;margin:22px 0 6px;padding:14px 16px;background:var(--card);border:1px solid rgba(138,106,63,.16);border-radius:8px;max-width:var(--measure)}
+.gs-person img{width:88px;height:88px;flex:0 0 88px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid var(--brass-soft)}
+.gs-person div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.gs-person strong{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:700;color:var(--tuxedo);line-height:1.15}
+.gs-person span{font-size:14px;color:var(--mid);line-height:1.45}
+.gs-person a{font-weight:600;text-decoration:none;border-bottom:1px solid rgba(138,106,63,.4)}
+.local-photo{margin:28px 0 6px;max-width:var(--measure)}
+.local-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px}
+@media (max-width:420px){.gs-person{align-items:flex-start}.gs-person img{width:72px;height:72px;flex-basis:72px}}
 </style>
 <link rel="stylesheet" href="/assets/type.css">
 <style>
@@ -720,8 +731,19 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
   <div class="cta-row">
     <a class="cta-primary" href="sms:+19522583100">Text Geoffrey</a>
     <a class="cta-ghost" href="tel:+19522583100">Call 952-258-3100</a>
+    <a class="cta-ghost cta-jump" href="#leadForm">Send a short note</a>
   </div>
   <p class="lede" style="margin-top:10px;font-size:14.5px">Prefer a calendar? <a href="/book/">Book a quiet time</a>, or use the short note below.</p>
+
+  <aside class="gs-person" aria-label="About Geoffrey Serdar">
+    <img src="/img/geoffrey-serdar.webp" alt="Geoffrey Serdar, Realtor with Serdar+Partners at Compass" width="96" height="96" loading="lazy" decoding="async">
+    <div>
+      <strong>Geoffrey Serdar</strong>
+      <span>Serdar+Partners at Compass · Excelsior, near Minnewashta Park</span>
+      <span>15 years · 370+ families served</span>
+      <span>Call or text <a href="tel:+19522583100">952-258-3100</a>. Geoffrey answers his own phone.</span>
+    </div>
+  </aside>
 
   <h2>Why most cash-offer ads feel off</h2>
   <p class="body-copy">Most cash-buyer postcards and online ads only show one side of the math. Either a wholesaler leads with a quick-cash promise and then discounts the price after an inspection, or a lead-generation portal captures your address under a cash-offer banner and hands your phone number to several agents who only want a traditional listing.</p>
@@ -770,6 +792,10 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
   </div>
   <p class="option-quiet">Every house is different. Sometimes a cash offer saves a family months of carrying costs and work; other times listing on the open market puts tens of thousands more in their pocket. Seeing both numbers makes the choice calm and obvious.</p>
 
+    <figure class="local-photo">
+    <img src="/img/local-home-chaska.webp" alt="A classic older home on a tree-lined street in Chaska, Minnesota" width="800" height="600" loading="lazy" decoding="async">
+  </figure>
+
   <h2>Should you take a cash offer or list your home?</h2>
   <div class="option-grid">
     <article class="option-card">
@@ -788,6 +814,10 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
     <h2 id="compliance-heading">How we keep this honest in Minnesota</h2>
     <p>Minnesota real estate rules (Minn. R. 2810.3100 and Minn. Stat. ch. 82) prohibit bait-and-switch offers and misleading advertising, and that matches how we work anyway. We do not advertise a guaranteed price we have not seen the house to support, and we do not use fake expiration timers. You get the written numbers behind both options, and you decide on your own schedule.</p>
   </aside>
+
+  <figure class="local-photo">
+    <img src="/img/local-homes-cottagewood.webp" alt="Older homes on a quiet neighborhood street in Cottagewood on Lake Minnetonka" width="1020" height="679" loading="lazy" decoding="async">
+  </figure>
 
   <div class="geo-strip">
     <strong>Where Geoffrey works:</strong> Lake Minnetonka (<a href="/excelsior/">Excelsior</a>, <a href="/wayzata/">Wayzata</a>, <a href="/minnetonka/">Minnetonka</a>, <a href="/shorewood/">Shorewood</a>, <a href="/orono/">Orono</a>, <a href="/mound/">Mound</a>, <a href="/deephaven/">Deephaven</a>, <a href="/tonka-bay/">Tonka Bay</a>), Hennepin County, and Carver County (<a href="/chanhassen/">Chanhassen</a>, <a href="/chaska/">Chaska</a>, <a href="/waconia/">Waconia</a>, <a href="/victoria/">Victoria</a>, and <a href="/watertown/">Watertown</a>).

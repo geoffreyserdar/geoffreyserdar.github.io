@@ -657,6 +657,17 @@ footer.site-foot .footer-legal {
 }
 footer.site-foot .footer-legal a { color: var(--footer-legal); text-decoration: none; }
 footer.site-foot .footer-legal a:hover { color: var(--brass-soft); }
+
+/* Portrait strip, local photos, jump button */
+.gs-person{display:flex;gap:16px;align-items:center;margin:22px 0 6px;padding:14px 16px;background:var(--card);border:1px solid rgba(138,106,63,.16);border-radius:8px;max-width:var(--measure)}
+.gs-person img{width:88px;height:88px;flex:0 0 88px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid var(--brass-soft)}
+.gs-person div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.gs-person strong{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:700;color:var(--tuxedo);line-height:1.15}
+.gs-person span{font-size:14px;color:var(--mid);line-height:1.45}
+.gs-person a{font-weight:600;text-decoration:none;border-bottom:1px solid rgba(138,106,63,.4)}
+.local-photo{margin:28px 0 6px;max-width:var(--measure)}
+.local-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px}
+@media (max-width:420px){.gs-person{align-items:flex-start}.gs-person img{width:72px;height:72px;flex-basis:72px}}
 </style>
 <link rel="stylesheet" href="/assets/type.css">
 <style>
@@ -712,8 +723,19 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
   <div class="cta-row">
     <a class="cta-primary" href="sms:+19522583100">Text Geoffrey</a>
     <a class="cta-ghost" href="tel:+19522583100">Call 952-258-3100</a>
+    <a class="cta-ghost cta-jump" href="#leadForm">Send a short note</a>
   </div>
   <p class="lede" style="margin-top:10px;font-size:14.5px">Prefer a calendar? <a href="/book/">Book a quiet time</a>, or use the short note below.</p>
+
+  <aside class="gs-person" aria-label="About Geoffrey Serdar">
+    <img src="/img/geoffrey-serdar.webp" alt="Geoffrey Serdar, Realtor with Serdar+Partners at Compass" width="96" height="96" loading="lazy" decoding="async">
+    <div>
+      <strong>Geoffrey Serdar</strong>
+      <span>Serdar+Partners at Compass · Excelsior, near Minnewashta Park</span>
+      <span>15 years · 370+ families served</span>
+      <span>Call or text <a href="tel:+19522583100">952-258-3100</a>. Geoffrey answers his own phone.</span>
+    </div>
+  </aside>
 
   <h2>Four reasons a good house doesn&rsquo;t sell</h2>
   <p class="body-copy">When a home does not sell during its first listing term, it is rarely because the house is unlovable. Around Lake Minnetonka, Hennepin County, and Carver County, expired listings almost always trace back to one or more of four things:</p>
@@ -723,6 +745,10 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
     <li><strong>Unanswered buyer objections:</strong> Older roofs, dated kitchens, HOA dues, or busy roads do not stop a sale when they are priced and framed honestly upfront. Surprises during a tour kill offers.</li>
     <li><strong>Weak follow-through on feedback:</strong> Without steady showing feedback and clear adjustments early, weeks slip by while the listing quietly gathers days on market.</li>
   </ul>
+
+    <figure class="local-photo">
+    <img src="/img/local-home-chaska.webp" alt="A classic older home on a tree-lined street in Chaska, Minnesota" width="800" height="600" loading="lazy" decoding="async">
+  </figure>
 
   <h2>Relist now, pause for spring, or sell in winter?</h2>
   <p class="option-lede">Minnesota’s calendar matters, especially in November, December, and January, but winter is not automatically a dead zone.</p>
@@ -740,6 +766,10 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
   <h2>Before you sign anything new</h2>
   <p class="body-copy">Check your expired agreement for one detail first: Minnesota listing agreements may include an override (protection) clause of up to six months, which only applies to buyers on a written protective list delivered within 72 hours of expiration, and generally does not apply if you sign a new exclusive listing agreement with another broker. Read your paperwork, or ask a Minnesota real estate attorney if anything is unclear.</p>
   <p class="body-copy">Then compare your real options side by side: relisting with a different plan, holding or renting (<a href="/keep-or-sell/">run the 5-year math</a>), or looking at a <a href="/cash-offer-vs-listing/">cash offer next to an open-market net sheet</a>.</p>
+
+  <figure class="local-photo">
+    <img src="/img/local-homes-cottagewood.webp" alt="Older homes on a quiet neighborhood street in Cottagewood on Lake Minnetonka" width="1020" height="679" loading="lazy" decoding="async">
+  </figure>
 
   <div class="geo-strip">
     <strong>Where Geoffrey works:</strong> Lake Minnetonka (<a href="/excelsior/">Excelsior</a>, <a href="/wayzata/">Wayzata</a>, <a href="/minnetonka/">Minnetonka</a>, <a href="/shorewood/">Shorewood</a>, <a href="/orono/">Orono</a>, <a href="/mound/">Mound</a>, <a href="/deephaven/">Deephaven</a>, <a href="/tonka-bay/">Tonka Bay</a>), Hennepin County, and Carver County (<a href="/chanhassen/">Chanhassen</a>, <a href="/chaska/">Chaska</a>, <a href="/waconia/">Waconia</a>, <a href="/victoria/">Victoria</a>, and <a href="/watertown/">Watertown</a>).
