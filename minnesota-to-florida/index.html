@@ -363,12 +363,17 @@ form.lead input[type="checkbox"] {
     pointer-events: none;
   }
 }
+.reach-two { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px 48px; margin-top: 8px; }
+.reach-person { flex: 1 1 260px; max-width: 420px; }
+.reach-who { display: block; font-family: var(--font-ui); font-size: 15px; font-weight: 600; letter-spacing: 0.04em; color: var(--sand); margin: 0 0 4px; }
+.reach-person .reach-actions { margin-top: 14px; }
+.reach-person .reach-action { min-width: 150px; }
 </style>
 <script src="/assets/phone-later.js"></script>
 <meta property="og:title" content="The Villages tour: sell in Minnesota, look in Florida">
 <meta property="og:description" content="Geoffrey Serdar sells homes in Minnesota and lives in Excelsior, on Minnewashta Park. After the Villages tour, call or text him about your home up here. Sabrina holds a Florida broker license and can help on the Florida side.">
 <meta property="og:url" content="https://geoffreyserdar.com/minnesota-to-florida/">
-<meta property="og:image" content="https://geoffreyserdar.com/minnesota-to-florida/og.jpg">
+<meta property="og:image" content="https://geoffreyserdar.com/minnesota-to-florida/minnesota-to-florida-og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Minnesota to The Villages: sell here, buy there. Geoffrey Serdar.">
@@ -377,7 +382,7 @@ form.lead input[type="checkbox"] {
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Villages tour: sell in Minnesota, look in Florida">
 <meta name="twitter:description" content="Geoffrey Serdar sells homes in Minnesota and lives in Excelsior, on Minnewashta Park. After the Villages tour, call or text him about your home up here. Sabrina holds a Florida broker license and can help on the Florida side.">
-<meta name="twitter:image" content="https://geoffreyserdar.com/minnesota-to-florida/og.jpg">
+<meta name="twitter:image" content="https://geoffreyserdar.com/minnesota-to-florida/minnesota-to-florida-og.jpg">
 <meta name="twitter:image:alt" content="Minnesota to The Villages: sell here, buy there. Geoffrey Serdar.">
 <meta name="twitter:site" content="@GeoffreySerdar">
 <script type="application/ld+json">
@@ -429,10 +434,12 @@ form.lead input[type="checkbox"] {
 </script>
 </head>
 <body>
+<!-- GS:TOPBAR -->
 <div class="gs-top" id="gsTop" role="navigation" aria-label="Site top bar">
   <a class="gs-mark" href="/" aria-label="Geoffrey Serdar home"><img src="/img/geoffrey-face-120c.jpg" alt="Geoffrey Serdar" width="40" height="40"></a>
   <a class="gs-line" id="gsTopLine" href="tel:+19522583100">Questions? <b>Call or text me</b></a>
 </div>
+<!-- /GS:TOPBAR -->
 
 <main class="wrap">
   <p class="eyebrow">Geoffrey Serdar, Minnesota realtor</p>
@@ -527,7 +534,7 @@ form.lead input[type="checkbox"] {
     </li>
     <li>
       <h3>Sabrina finds your Florida home</h3>
-      <p><a href="/sabrina/">Sabrina</a> is my wife and business partner, and she holds a Florida broker license, so you'll have someone you trust on that side too.</p>
+      <p><a href="/sabrina/">Sabrina</a> is my wife and business partner, and she holds a Florida broker license, so you'll have someone you trust on that side too. You can call or text Geoffrey at <a href="tel:+19522583100">952.258.3100</a> or Sabrina at <a href="tel:+19522703377">952.270.3377</a>.</p>
     </li>
     <li>
       <h3>We close both on dates you know ahead of time</h3>
@@ -570,19 +577,34 @@ form.lead input[type="checkbox"] {
 </main>
 
 <div class="reach-band" role="region" aria-label="Call or text">
-  <span class="reach-label">Questions? Call or text me at</span>
-  <a class="reach-phone" href="tel:+19522583100">952.258.3100</a>
-  <div class="reach-actions">
-    <a class="reach-action" href="sms:+19522583100">Text me</a>
-    <a class="reach-action" href="tel:+19522583100">Call me</a>
+  <span class="reach-label">Questions? Call or text us</span>
+  <div class="reach-two">
+    <div class="reach-person">
+      <span class="reach-who">Geoffrey, your Minnesota home</span>
+      <a class="reach-phone" href="tel:+19522583100">952.258.3100</a>
+      <div class="reach-actions">
+        <a class="reach-action" href="tel:+19522583100">Call Geoffrey</a>
+        <a class="reach-action" href="sms:+19522583100">Text Geoffrey</a>
+      </div>
+    </div>
+    <div class="reach-person">
+      <span class="reach-who">Sabrina, your Florida home</span>
+      <a class="reach-phone" href="tel:+19522703377">952.270.3377</a>
+      <div class="reach-actions">
+        <a class="reach-action" href="tel:+19522703377">Call Sabrina</a>
+        <a class="reach-action" href="sms:+19522703377">Text Sabrina</a>
+      </div>
+    </div>
   </div>
 </div>
 
 <footer class="site-foot">
   <p class="footer-name">Geoffrey Serdar</p>
   <div class="footer-contact">
-    <a href="tel:+19522583100">952.258.3100</a>
+    <a href="tel:+19522583100">Geoffrey 952.258.3100</a>
     <a href="sms:+19522583100">Text</a>
+    <a href="tel:+19522703377">Sabrina 952.270.3377</a>
+    <a href="sms:+19522703377">Text</a>
   </div>
   <nav class="footer-nav" aria-label="Footer">
     <a href="/sabrina/">Sabrina Bownik</a>
