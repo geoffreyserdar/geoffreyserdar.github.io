@@ -151,7 +151,18 @@
         "@id": "https://geoffreyserdar.com/#brokerage"
       },
       "datePublished": "2026-12-22",
-      "dateModified": "2026-12-22"
+      "dateModified": "2026-12-22",
+      "primaryImageOfPage": {
+        "@id": "https://geoffreyserdar.com/listing-expired-minnesota/#photo1"
+      },
+      "image": [
+        {
+          "@id": "https://geoffreyserdar.com/listing-expired-minnesota/#photo1"
+        },
+        {
+          "@id": "https://geoffreyserdar.com/listing-expired-minnesota/#photo2"
+        }
+      ]
     },
     {
       "@type": "FAQPage",
@@ -189,6 +200,54 @@
           }
         }
       ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://geoffreyserdar.com/listing-expired-minnesota/#photo1",
+      "contentUrl": "https://geoffreyserdar.com/img/wayzata-bay-woolsey-point-home.webp",
+      "url": "https://geoffreyserdar.com/img/wayzata-bay-woolsey-point-home.webp",
+      "caption": "A large white home with a green lawn on Woolsey Point on Wayzata Bay, Lake Minnetonka",
+      "description": "A large white home with a green lawn on Woolsey Point on Wayzata Bay, Lake Minnetonka",
+      "width": 1200,
+      "height": 800,
+      "creator": {
+        "@type": "Person",
+        "@id": "https://geoffreyserdar.com/#agent",
+        "name": "Geoffrey Serdar"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Serdar+Partners at Compass",
+        "url": "https://geoffreyserdar.com/"
+      },
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Lake Minnetonka, Hennepin and Carver County, Minnesota"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://geoffreyserdar.com/listing-expired-minnesota/#photo2",
+      "contentUrl": "https://geoffreyserdar.com/img/minnetonka-burwell-house.webp",
+      "url": "https://geoffreyserdar.com/img/minnetonka-burwell-house.webp",
+      "caption": "The historic yellow Burwell House with its porch and tower in Minnetonka, Minnesota",
+      "description": "The historic yellow Burwell House with its porch and tower in Minnetonka, Minnesota",
+      "width": 1100,
+      "height": 733,
+      "creator": {
+        "@type": "Person",
+        "@id": "https://geoffreyserdar.com/#agent",
+        "name": "Geoffrey Serdar"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Serdar+Partners at Compass",
+        "url": "https://geoffreyserdar.com/"
+      },
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Lake Minnetonka, Hennepin and Carver County, Minnesota"
+      }
     }
   ]
 }
@@ -747,7 +806,7 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
   </ul>
 
     <figure class="local-photo">
-    <img src="/img/local-home-chaska.webp" alt="A classic older home on a tree-lined street in Chaska, Minnesota" width="800" height="600" loading="lazy" decoding="async">
+    <img src="/img/wayzata-bay-woolsey-point-home.webp" alt="A large white home with a green lawn on Woolsey Point on Wayzata Bay, Lake Minnetonka" width="1200" height="800" loading="lazy" decoding="async">
   </figure>
 
   <h2>Relist now, pause for spring, or sell in winter?</h2>
@@ -768,7 +827,7 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
   <p class="body-copy">Then compare your real options side by side: relisting with a different plan, holding or renting (<a href="/keep-or-sell/">run the 5-year math</a>), or looking at a <a href="/cash-offer-vs-listing/">cash offer next to an open-market net sheet</a>.</p>
 
   <figure class="local-photo">
-    <img src="/img/local-homes-cottagewood.webp" alt="Older homes on a quiet neighborhood street in Cottagewood on Lake Minnetonka" width="1020" height="679" loading="lazy" decoding="async">
+    <img src="/img/minnetonka-burwell-house.webp" alt="The historic yellow Burwell House with its porch and tower in Minnetonka, Minnesota" width="1100" height="733" loading="lazy" decoding="async">
   </figure>
 
   <div class="geo-strip">
@@ -983,7 +1042,7 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
     fd.forEach(function (v, k) { payload[k] = v; });
     payload.formType = RAZIEL_CONFIG.source;
     payload.source = RAZIEL_CONFIG.source;
-    payload._subject = 'Expired listing lead — geoffreyserdar.com';
+    payload._subject = 'Expired listing lead, geoffreyserdar.com';
     var name = payload.name || '';
     var phone = payload.phone || '';
     var email = payload.email || '';

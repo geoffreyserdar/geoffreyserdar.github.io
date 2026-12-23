@@ -151,7 +151,18 @@
         "@id": "https://geoffreyserdar.com/#brokerage"
       },
       "datePublished": "2026-12-22",
-      "dateModified": "2026-12-22"
+      "dateModified": "2026-12-22",
+      "primaryImageOfPage": {
+        "@id": "https://geoffreyserdar.com/switch-realtors-minnesota/#photo1"
+      },
+      "image": [
+        {
+          "@id": "https://geoffreyserdar.com/switch-realtors-minnesota/#photo1"
+        },
+        {
+          "@id": "https://geoffreyserdar.com/switch-realtors-minnesota/#photo2"
+        }
+      ]
     },
     {
       "@type": "FAQPage",
@@ -189,6 +200,54 @@
           }
         }
       ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://geoffreyserdar.com/switch-realtors-minnesota/#photo1",
+      "contentUrl": "https://geoffreyserdar.com/img/victoria-grimm-farmhouse.webp",
+      "url": "https://geoffreyserdar.com/img/victoria-grimm-farmhouse.webp",
+      "caption": "The historic brick Grimm farmhouse under a blue sky in Victoria, Minnesota",
+      "description": "The historic brick Grimm farmhouse under a blue sky in Victoria, Minnesota",
+      "width": 1200,
+      "height": 800,
+      "creator": {
+        "@type": "Person",
+        "@id": "https://geoffreyserdar.com/#agent",
+        "name": "Geoffrey Serdar"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Serdar+Partners at Compass",
+        "url": "https://geoffreyserdar.com/"
+      },
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Lake Minnetonka, Hennepin and Carver County, Minnesota"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://geoffreyserdar.com/switch-realtors-minnesota/#photo2",
+      "contentUrl": "https://geoffreyserdar.com/img/casco-point-carman-bay-home.webp",
+      "url": "https://geoffreyserdar.com/img/casco-point-carman-bay-home.webp",
+      "caption": "A two-story home shaded by mature trees on Casco Point on Carman Bay, Lake Minnetonka",
+      "description": "A two-story home shaded by mature trees on Casco Point on Carman Bay, Lake Minnetonka",
+      "width": 1100,
+      "height": 733,
+      "creator": {
+        "@type": "Person",
+        "@id": "https://geoffreyserdar.com/#agent",
+        "name": "Geoffrey Serdar"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Serdar+Partners at Compass",
+        "url": "https://geoffreyserdar.com/"
+      },
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Lake Minnetonka, Hennepin and Carver County, Minnesota"
+      }
     }
   ]
 }
@@ -772,7 +831,7 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
   </div>
 
     <figure class="local-photo">
-    <img src="/img/local-home-chaska.webp" alt="A classic older home on a tree-lined street in Chaska, Minnesota" width="800" height="600" loading="lazy" decoding="async">
+    <img src="/img/victoria-grimm-farmhouse.webp" alt="The historic brick Grimm farmhouse under a blue sky in Victoria, Minnesota" width="1200" height="800" loading="lazy" decoding="async">
   </figure>
 
   <h2>Planning ahead for when your contract ends</h2>
@@ -780,7 +839,7 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
   <p class="body-copy">Once your prior agreement has expired or been mutually released in writing, take your time interviewing your next agent. Ask to see their honest read on recent closed sales in your town, what they would change in presentation or pricing, and how they communicate each week. You can also compare <a href="/cash-offer-vs-listing/">a cash offer next to an open-market net sheet</a> or read our <a href="/listing-expired-minnesota/">expired listing guide</a>.</p>
 
   <figure class="local-photo">
-    <img src="/img/local-homes-cottagewood.webp" alt="Older homes on a quiet neighborhood street in Cottagewood on Lake Minnetonka" width="1020" height="679" loading="lazy" decoding="async">
+    <img src="/img/casco-point-carman-bay-home.webp" alt="A two-story home shaded by mature trees on Casco Point on Carman Bay, Lake Minnetonka" width="1100" height="733" loading="lazy" decoding="async">
   </figure>
 
   <div class="geo-strip">
@@ -1002,7 +1061,7 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
     fd.forEach(function (v, k) { payload[k] = v; });
     payload.formType = RAZIEL_CONFIG.source;
     payload.source = RAZIEL_CONFIG.source;
-    payload._subject = 'Confidential next-step note (switch-realtors) — geoffreyserdar.com';
+    payload._subject = 'Confidential next-step note (switch-realtors), geoffreyserdar.com';
     var name = payload.name || '';
     var phone = payload.phone || '';
     var email = payload.email || '';

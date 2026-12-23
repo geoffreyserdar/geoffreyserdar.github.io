@@ -151,7 +151,18 @@
         "@id": "https://geoffreyserdar.com/#brokerage"
       },
       "datePublished": "2026-12-22",
-      "dateModified": "2026-12-22"
+      "dateModified": "2026-12-22",
+      "primaryImageOfPage": {
+        "@id": "https://geoffreyserdar.com/why-isnt-my-house-selling/#photo1"
+      },
+      "image": [
+        {
+          "@id": "https://geoffreyserdar.com/why-isnt-my-house-selling/#photo1"
+        },
+        {
+          "@id": "https://geoffreyserdar.com/why-isnt-my-house-selling/#photo2"
+        }
+      ]
     },
     {
       "@type": "FAQPage",
@@ -189,6 +200,54 @@
           }
         }
       ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://geoffreyserdar.com/why-isnt-my-house-selling/#photo1",
+      "contentUrl": "https://geoffreyserdar.com/img/ferndale-road-browns-bay-home.webp",
+      "url": "https://geoffreyserdar.com/img/ferndale-road-browns-bay-home.webp",
+      "caption": "A stone home with a curved driveway and trees on Ferndale Road near Browns Bay",
+      "description": "A stone home with a curved driveway and trees on Ferndale Road near Browns Bay",
+      "width": 1200,
+      "height": 800,
+      "creator": {
+        "@type": "Person",
+        "@id": "https://geoffreyserdar.com/#agent",
+        "name": "Geoffrey Serdar"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Serdar+Partners at Compass",
+        "url": "https://geoffreyserdar.com/"
+      },
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Lake Minnetonka, Hennepin and Carver County, Minnesota"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://geoffreyserdar.com/why-isnt-my-house-selling/#photo2",
+      "contentUrl": "https://geoffreyserdar.com/img/excelsior-bay-homes-and-docks.webp",
+      "url": "https://geoffreyserdar.com/img/excelsior-bay-homes-and-docks.webp",
+      "caption": "A lakeside home with covered boat docks along Excelsior Bay, Lake Minnetonka",
+      "description": "A lakeside home with covered boat docks along Excelsior Bay, Lake Minnetonka",
+      "width": 1100,
+      "height": 733,
+      "creator": {
+        "@type": "Person",
+        "@id": "https://geoffreyserdar.com/#agent",
+        "name": "Geoffrey Serdar"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Serdar+Partners at Compass",
+        "url": "https://geoffreyserdar.com/"
+      },
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Lake Minnetonka, Hennepin and Carver County, Minnesota"
+      }
     }
   ]
 }
@@ -764,7 +823,7 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
   </div>
 
     <figure class="local-photo">
-    <img src="/img/local-home-chaska.webp" alt="A classic older home on a tree-lined street in Chaska, Minnesota" width="800" height="600" loading="lazy" decoding="async">
+    <img src="/img/ferndale-road-browns-bay-home.webp" alt="A stone home with a curved driveway and trees on Ferndale Road near Browns Bay" width="1200" height="800" loading="lazy" decoding="async">
   </figure>
 
   <h2>Which of these sounds like your situation?</h2>
@@ -803,7 +862,7 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
   </aside>
 
   <figure class="local-photo">
-    <img src="/img/local-homes-cottagewood.webp" alt="Older homes on a quiet neighborhood street in Cottagewood on Lake Minnetonka" width="1020" height="679" loading="lazy" decoding="async">
+    <img src="/img/excelsior-bay-homes-and-docks.webp" alt="A lakeside home with covered boat docks along Excelsior Bay, Lake Minnetonka" width="1100" height="733" loading="lazy" decoding="async">
   </figure>
 
   <div class="geo-strip">
@@ -867,6 +926,7 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
       <a href="/sell-options/">Loan-trouble &amp; hardship options</a>
       <a href="/behind-on-mortgage-minnesota/">Behind on your mortgage in Minnesota?</a>
       <a href="/selling-house-divorce-minnesota/">Selling a house during a divorce</a>
+      <a href="/sell-house-with-tenants-minnesota/">Selling a house with tenants in Minnesota</a>
       <a href="/keep-or-sell/">Keep or sell calculator</a>
       <a href="/lake-minnetonka-weekly/">Weekly Lake Minnetonka closed sales</a>
     </div>
@@ -1021,7 +1081,7 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
     fd.forEach(function (v, k) { payload[k] = v; });
     payload.formType = RAZIEL_CONFIG.source;
     payload.source = RAZIEL_CONFIG.source;
-    payload._subject = 'Why-not-selling hub lead — geoffreyserdar.com';
+    payload._subject = 'Why-not-selling hub lead, geoffreyserdar.com';
     var name = payload.name || '';
     var phone = payload.phone || '';
     var email = payload.email || '';

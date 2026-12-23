@@ -153,8 +153,7 @@
       "datePublished": "2026-12-23",
       "dateModified": "2026-12-23",
       "primaryImageOfPage": {
-        "@type": "ImageObject",
-        "url": "https://geoffreyserdar.com/img/local-home-chaska.webp"
+        "@id": "https://geoffreyserdar.com/downsizing-minnesota/#photo1"
       },
       "about": [
         {
@@ -224,7 +223,15 @@
       ],
       "breadcrumb": {
         "@id": "https://geoffreyserdar.com/downsizing-minnesota/#breadcrumb"
-      }
+      },
+      "image": [
+        {
+          "@id": "https://geoffreyserdar.com/downsizing-minnesota/#photo1"
+        },
+        {
+          "@id": "https://geoffreyserdar.com/downsizing-minnesota/#photo2"
+        }
+      ]
     },
     {
       "@type": "FAQPage",
@@ -294,6 +301,54 @@
           "item": "https://geoffreyserdar.com/downsizing-minnesota/"
         }
       ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://geoffreyserdar.com/downsizing-minnesota/#photo1",
+      "contentUrl": "https://geoffreyserdar.com/img/watertown-rambler-home.webp",
+      "url": "https://geoffreyserdar.com/img/watertown-rambler-home.webp",
+      "caption": "A single-story rambler with a wide lawn and flower beds in Watertown, Minnesota",
+      "description": "A single-story rambler with a wide lawn and flower beds in Watertown, Minnesota",
+      "width": 1080,
+      "height": 720,
+      "creator": {
+        "@type": "Person",
+        "@id": "https://geoffreyserdar.com/#agent",
+        "name": "Geoffrey Serdar"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Serdar+Partners at Compass",
+        "url": "https://geoffreyserdar.com/"
+      },
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Lake Minnetonka, Hennepin and Carver County, Minnesota"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://geoffreyserdar.com/downsizing-minnesota/#photo2",
+      "contentUrl": "https://geoffreyserdar.com/img/waconia-west-main-street-houses.webp",
+      "url": "https://geoffreyserdar.com/img/waconia-west-main-street-houses.webp",
+      "caption": "Older homes with front porches along West Main Street in Waconia, Minnesota",
+      "description": "Older homes with front porches along West Main Street in Waconia, Minnesota",
+      "width": 1000,
+      "height": 667,
+      "creator": {
+        "@type": "Person",
+        "@id": "https://geoffreyserdar.com/#agent",
+        "name": "Geoffrey Serdar"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Serdar+Partners at Compass",
+        "url": "https://geoffreyserdar.com/"
+      },
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Lake Minnetonka, Hennepin and Carver County, Minnesota"
+      }
     }
   ]
 }
@@ -862,7 +917,7 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
   <p class="body-copy">There are ways to soften the in-between time, too. Some buyers will agree to let you stay in the house for a short while after closing, and some next homes have a move-in date that gives you room to breathe. We will look at your calendar together and I will tell you honestly which way I would lean.</p>
 
   <figure class="local-photo">
-    <img src="/img/local-home-chaska.webp" alt="A classic older home on a tree-lined street in Chaska, Minnesota" width="800" height="600" loading="lazy" decoding="async">
+    <img src="/img/watertown-rambler-home.webp" alt="A single-story rambler with a wide lawn and flower beds in Watertown, Minnesota" width="1080" height="720" loading="lazy" decoding="async">
   </figure>
 
   <h2>What do you do with 30 or 40 years of belongings?</h2>
@@ -894,7 +949,7 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
   <p class="body-copy">I will show you the likely numbers for each path side by side, in plain English, so you and your family can choose calmly.</p>
 
   <figure class="local-photo">
-    <img src="/img/local-homes-cottagewood.webp" alt="Older homes on a quiet neighborhood street in Cottagewood on Lake Minnetonka" width="1020" height="679" loading="lazy" decoding="async">
+    <img src="/img/waconia-west-main-street-houses.webp" alt="Older homes with front porches along West Main Street in Waconia, Minnesota" width="1000" height="667" loading="lazy" decoding="async">
   </figure>
 
   <h2>How can you help an aging parent make the move calmly?</h2>
@@ -1126,7 +1181,7 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
     fd.forEach(function (v, k) { payload[k] = v; });
     payload.formType = RAZIEL_CONFIG.source;
     payload.source = RAZIEL_CONFIG.source;
-    payload._subject = 'Downsizing lead — geoffreyserdar.com';
+    payload._subject = 'Downsizing lead, geoffreyserdar.com';
     var name = payload.name || '';
     var phone = payload.phone || '';
     var email = payload.email || '';
