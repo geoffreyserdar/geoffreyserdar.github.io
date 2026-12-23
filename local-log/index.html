@@ -6756,6 +6756,63 @@ footer.site-foot .footer-legal {
 footer.site-foot .footer-legal a { color: #8A8375; text-decoration: none; }
 footer.site-foot .footer-legal a:hover { color: #C9A877; }
 
+
+/* Local Log guide menu (2026-12-23): quiet, collapsible links to seller guides and town pages */
+.ll-guide-nav {
+  margin: -10px 0 26px;
+  border: 1px solid rgba(77, 72, 57, 0.16);
+  border-radius: 8px;
+  background: rgba(250, 247, 239, 0.6);
+}
+.ll-guide-nav > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--mid);
+  min-height: 44px;
+}
+.ll-guide-nav > summary::-webkit-details-marker { display: none; }
+.ll-guide-nav > summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid var(--brass);
+  border-bottom: 1.5px solid var(--brass);
+  transform: rotate(45deg);
+  margin-top: -3px;
+  flex: 0 0 auto;
+  transition: transform .15s;
+}
+.ll-guide-nav[open] > summary::after { transform: rotate(-135deg); margin-top: 3px; }
+.ll-guide-nav > summary:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; border-radius: 8px; }
+.ll-guide-nav .ll-guide-body { padding: 2px 16px 14px; }
+.ll-guide-nav .ll-guide-label {
+  margin: 8px 0 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.ll-guide-nav .ll-guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+.ll-guide-nav .ll-guide-links a {
+  font-size: 13.5px;
+  color: var(--brass);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(138, 106, 63, 0.3);
+  padding: 3px 0;
+}
+.ll-guide-nav .ll-guide-links a:hover { color: var(--warm); }
 </style>
 <link rel="stylesheet" href="/assets/house.css" />
 <style id="sv-css">
@@ -6806,6 +6863,50 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
     </div>
     <p class="gate-phone-once" style="margin-top:12px">Or call <a href="tel:+19522583100">952-258-3100</a>. He answers his own phone.</p>
   </header>
+
+  <!-- LL-GUIDE-NAV (2026-12-23) -->
+  <details class="ll-guide-nav">
+    <summary>Seller guides and towns around the lake</summary>
+    <div class="ll-guide-body">
+      <p class="ll-guide-label">Seller guides</p>
+      <div class="ll-guide-links">
+        <a href="/sell-options/">Your selling options</a>
+        <a href="/cash-offer-vs-listing/">Cash offer or listing</a>
+        <a href="/why-isnt-my-house-selling/">Why isn&#39;t my house selling</a>
+        <a href="/listing-expired-minnesota/">My listing expired</a>
+        <a href="/sell-house-as-is-minnesota/">Selling a house that needs repairs</a>
+        <a href="/downsizing-minnesota/">Downsizing</a>
+        <a href="/selling-house-divorce-minnesota/">Selling during a divorce</a>
+        <a href="/behind-on-mortgage-minnesota/">Behind on mortgage payments</a>
+        <a href="/sell-house-with-tenants-minnesota/">Selling a house with tenants</a>
+        <a href="/probate/">Probate and inherited homes</a>
+      </div>
+      <p class="ll-guide-label">Towns</p>
+      <div class="ll-guide-links">
+        <a href="/excelsior/">Excelsior</a>
+        <a href="/wayzata/">Wayzata</a>
+        <a href="/orono/">Orono</a>
+        <a href="/deephaven/">Deephaven</a>
+        <a href="/shorewood/">Shorewood</a>
+        <a href="/tonka-bay/">Tonka Bay</a>
+        <a href="/mound/">Mound</a>
+        <a href="/minnetrista/">Minnetrista</a>
+        <a href="/victoria/">Victoria</a>
+        <a href="/greenwood/">Greenwood</a>
+        <a href="/woodland/">Woodland</a>
+        <a href="/minnetonka-beach/">Minnetonka Beach</a>
+        <a href="/spring-park/">Spring Park</a>
+        <a href="/chanhassen/">Chanhassen</a>
+        <a href="/minnetonka/">Minnetonka</a>
+        <a href="/chaska/">Chaska</a>
+        <a href="/waconia/">Waconia</a>
+        <a href="/watertown/">Watertown</a>
+        <a href="/minneapolis/">Minneapolis</a>
+        <a href="/saintpaul/">Saint Paul</a>
+      </div>
+    </div>
+  </details>
+  <!-- /LL-GUIDE-NAV -->
 
 <article class="entry" id="2026-12-22__gmb__minnetonka-city-vs-lake-minnetonka">
   <header class="entry-head">
