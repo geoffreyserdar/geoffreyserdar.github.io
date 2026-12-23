@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <!-- deploy nonce: 2026-07-02b, fresh commit to re-trigger Pages after a transient GitHub deploy-job failure -->
@@ -18,7 +21,8 @@
 <meta name="description" content="Should you sell your home: or hold it, rent it out, and buy your next place anyway? Run the 5-year math Geoffrey Serdar uses to cut through it. Free, no email required." />
 <link rel="canonical" href="https://geoffreyserdar.com/keep-or-sell/" />
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Montserrat:wght@500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Montserrat:wght@500;600&display=swap"></noscript>
 
 <!-- Google tag (gtag.js), SAME account + GA4 as the rest of the site. -->
 <!-- Cloned verbatim from the live pages. Do NOT change these IDs.        -->
@@ -452,7 +456,7 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
 #signup,#sv-offer{scroll-margin-top:calc(66px + env(safe-area-inset-top))}
 }
 </style>
-  <script src="/assets/phone-later.js"></script>
+  <script src="/assets/phone-later.js" defer></script>
 
 <meta property="og:title" content="Keep or sell, 5-year numbers | Geoffrey Serdar" />
 <meta property="og:description" content="Hold-vs-sell math for a Lake Minnetonka / west-metro home, then talk it through with Geoffrey." />
@@ -467,6 +471,20 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
 <meta name="twitter:title" content="Keep or sell, 5-year numbers | Geoffrey Serdar" />
 <meta name="twitter:description" content="Hold-vs-sell math for a Lake Minnetonka / west-metro home, then talk it through with Geoffrey." />
 <meta name="twitter:image" content="https://geoffreyserdar.com/keep-or-sell/img/keep-or-sell-og.jpg" />
+<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zxjq0i3bym");</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Keep It or Sell It Calculator | Geoffrey Serdar",
+  "url": "https://geoffreyserdar.com/keep-or-sell/",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Geoffrey Serdar",
+    "url": "https://geoffreyserdar.com/"
+  }
+}
+</script>
 </head>
 
 <body>
@@ -1175,5 +1193,6 @@ document.getElementById('email').addEventListener('input', clearEmailError);
 <nav class="sv-bar" aria-label="Quick contact"><a class="sv-main" href="#leadCard">What’s my home worth?</a><a href="sms:+19522583100">Text Geoffrey</a></nav>
 <script src="/assets/gs-bars.js?v=20261026" defer data-mode="seller"></script>
 <script src="/assets/phone-gate.js" defer></script>
+<script src="/assets/site-track.js" defer></script>
 </body>
 </html>
