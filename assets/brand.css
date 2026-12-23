@@ -29,7 +29,7 @@
   --closer: #1D1E1A;
   --footer: #2C2D27;
   --footer-muted: #A49C89;
-  --footer-legal: #5C5549;
+  --footer-legal: #A9A192; /* MC-177: was #5C5549, contrast 1.9:1 on the dark footer; now 5.4:1 */
   --reach-muted: #A9A192;
   --reach-label: #B9B1A2;
 
@@ -339,4 +339,70 @@ form.lead .note a {
 form.lead .note a:hover {
   color: var(--brass);
   text-decoration-color: var(--brass);
+}
+
+/* MC-177 mobile readability (Geoffrey, 2026-12-23): text links never fall back to browser blue.
+   Zero specificity (:where), so any link a page already styles keeps its own look. */
+:where(p, li, td, dd, dt, summary, blockquote, figcaption, cite, small, label, .note, .sv-small, .fineprint, .hint, .hint-en) > :where(a:link, a:visited):where(:not([class])),
+:where(p, li, td, dd, dt, blockquote, figcaption, small, label) > :where(span, b, strong, em, i) > :where(a:link, a:visited):where(:not([class])) {
+  color: var(--brass-text);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(110, 82, 40, 0.45);
+  -webkit-tap-highlight-color: rgba(110, 82, 40, 0.18);
+}
+:where(p, li, td, dd, dt, summary, blockquote, figcaption, cite, small, label, .note, .sv-small, .fineprint, .hint, .hint-en) > :where(a:link, a:visited):where(:not([class])):hover,
+:where(p, li, td, dd, dt, summary, blockquote, figcaption, cite, small, label, .note, .sv-small, .fineprint, .hint, .hint-en) > :where(a:link, a:visited):where(:not([class])):active,
+:where(p, li, td, dd, dt, blockquote, figcaption, small, label) > :where(span, b, strong, em, i) > :where(a:link, a:visited):where(:not([class])):active {
+  color: var(--ink-head);
+  text-decoration-color: var(--brass-text);
+}
+:where(a):focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; border-radius: 2px; }
+
+/* MC-177: plain FAQ / disclosure triangles become a slim brass chevron that turns when opened.
+   gs-bars.js adds .gs-chev only to summaries that still use the browser's default triangle. */
+summary.gs-chev {
+  list-style: none;
+  position: relative;
+  padding-left: 1.05em;
+}
+summary.gs-chev::-webkit-details-marker { display: none; }
+summary.gs-chev::marker { content: ""; }
+summary.gs-chev::before {
+  content: "";
+  position: absolute;
+  left: 0.05em;
+  top: 0.5em;
+  width: 0.42em;
+  height: 0.42em;
+  border-right: 1.5px solid var(--brass-text);
+  border-bottom: 1.5px solid var(--brass-text);
+  transform: rotate(-45deg);
+  transform-origin: 60% 60%;
+  transition: transform 0.18s ease;
+  pointer-events: none;
+}
+details[open] > summary.gs-chev::before { transform: rotate(45deg); }
+
+/* MC-177: running body copy on the seller guides was 15.5px; floor is 16px on phones. */
+@media (max-width: 600px) {
+  p.body-copy, p.option-lede, li.body-copy { font-size: 16px; }
+}
+
+/* MC-177 follow-up: seller-guide and topic reading text that page styles kept at 14.5-15.5px; 16px floor on phones. */
+@media (max-width: 600px) {
+  main.wrap p.lede,
+  main.wrap p.cred-line,
+  .option-card p,
+  details p,
+  .faq details p,
+  section.faq details p,
+  ul.plain-list > li,
+  ul.checklist > li,
+  .option-card p.next,
+  .callout-box p,
+  .tile p {
+    font-size: 16px;
+  }
 }

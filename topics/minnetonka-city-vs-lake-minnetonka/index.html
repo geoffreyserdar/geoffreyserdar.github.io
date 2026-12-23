@@ -219,6 +219,10 @@ h3 {
 }
 .not-box ul { margin: 10px 0 0 1.15em; color: var(--mid); font-size: 14.5px; }
 .not-box li { margin: 5px 0; }
+@media (max-width: 600px) {
+  /* MC-177: 4-column table was 453px wide and made the phone page scroll sideways. */
+  table.disambig { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
 table.disambig {
   width: 100%;
   border-collapse: collapse;
