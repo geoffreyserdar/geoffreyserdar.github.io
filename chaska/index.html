@@ -352,6 +352,19 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
   ]
 }
 </script>
+<style>
+input, textarea, button { font-family: 'Inter', sans-serif; }
+.town-form-card{background:var(--cream, var(--bg, transparent));border:1px solid var(--rule, currentColor);padding:28px 24px;max-width:680px;}
+.town-form-row{margin-bottom:14px;}
+.town-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:14px;}
+.town-form-label{display:block;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;color:var(--mid, inherit);}
+.town-form-input{width:100%;padding:12px;font-size:16px;border:1px solid var(--rule, currentColor);background:var(--bg, transparent);color:var(--ink, inherit);}
+.town-form-hp{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden;}
+.town-form-err{display:none;font-size:13px;margin-bottom:10px;font-weight:600;}
+.town-form-btn{width:100%;padding:14px;background:var(--ink, currentColor);color:var(--bg, inherit);border:0;font-size:13px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;cursor:pointer;}
+.town-form-consent{font-size:12px;color:var(--mid, inherit);margin-top:10px;line-height:1.5;}
+.town-form-ok{display:none;padding:10px 0;}
+</style>
 </head>
 <body>
 <!-- GS:TOPBAR -->
@@ -511,6 +524,73 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
   </div>
 </section>
 
+<section class="vc-sec" id="ask-geoffrey" style="padding-top: 28px; padding-bottom: 36px;">
+  <div class="vc-wrap">
+    <div class="town-form-card">
+      <p class="vc-eyebrow">Confidential Chaska Home Value &amp; Questions</p>
+      <h2>Ask Geoffrey about your Chaska home.</h2>
+      <p>Drop your address or question below for a plain-English read on what your home would likely sell for today based on real Chaska sales. No automated estimate, and no pressure. Handling an estate or inherited home in Carver County? See my <a href="https://lakeminnetonkaprobate.com/carver-county-probate/">Carver County probate real estate guide</a>.</p>
+      <form id="chaska-lead-form" novalidate>
+        <div class="town-form-row">
+          <label class="town-form-label" for="chaska-name">Your name</label>
+          <input class="town-form-input gs-field" id="chaska-name" name="name" type="text" required autocomplete="name" placeholder="Full name" />
+        </div>
+        <div class="town-form-grid">
+          <div>
+            <label class="town-form-label" for="chaska-phone">Phone (or email)</label>
+            <input class="town-form-input gs-field" id="chaska-phone" name="phone" type="tel" autocomplete="tel" placeholder="(952) 555-0199" />
+          </div>
+          <div>
+            <label class="town-form-label" for="chaska-email">Email (optional)</label>
+            <input class="town-form-input gs-field" id="chaska-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" />
+          </div>
+        </div>
+        <div class="town-form-row">
+          <label class="town-form-label" for="chaska-addr">Chaska address or question (optional)</label>
+          <textarea class="town-form-input gs-field" id="chaska-addr" name="message" rows="3" placeholder="Street address, neighborhood, or what you are thinking through"></textarea>
+          <div class="town-form-hp" aria-hidden="true"><label for="chaska-hp">Leave blank</label><input class="gs-field" id="chaska-hp" type="text" tabindex="-1" autocomplete="off" value="" /></div>
+        </div>
+        <p class="town-form-err" id="chaska-err" role="alert"></p>
+        <button class="town-form-btn gs-btn" id="chaska-btn" type="submit">Send confidential note to Geoffrey</button>
+        <p class="town-form-consent">By submitting, you agree Serdar+Partners at Compass may contact you by phone, text, or email about your inquiry. Consent is not required to buy or sell. Msg &amp; data rates may apply. Reply STOP to opt out. <a href="/privacy">Privacy Policy</a>.</p>
+      </form>
+      <div class="town-form-ok" id="chaska-ok" role="status">
+        <h3>Got it.</h3>
+        <p>Thanks. I will look over the Chaska numbers myself and reply personally. You can also text me anytime at <a href="tel:+19522583100">952-258-3100</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var f=document.getElementById('chaska-lead-form'); if(!f) return;
+  f.addEventListener('submit',async function(e){
+    e.preventDefault();
+    var hp=document.getElementById('chaska-hp');
+    if(hp&&hp.value.trim()){f.style.display='none';document.getElementById('chaska-ok').style.display='block';return;}
+    var n=document.getElementById('chaska-name').value.trim();
+    var ph=document.getElementById('chaska-phone').value.trim();
+    var em=document.getElementById('chaska-email').value.trim();
+    var msg=document.getElementById('chaska-addr').value.trim();
+    var err=document.getElementById('chaska-err');
+    var btn=document.getElementById('chaska-btn');
+    var d=ph.replace(/\D/g,'');
+    var phOk=d.length===10||(d.length===11&&d[0]==='1');
+    var emOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em);
+    err.style.display='none';
+    if(!n){err.textContent='Please enter your name.';err.style.display='block';return;}
+    if(!phOk&&!emOk){err.textContent='Please add a 10-digit phone number or working email so I can reply.';err.style.display='block';return;}
+    btn.disabled=true;btn.textContent='Sending...';
+    try{
+      var r=await fetch('https://formspree.io/f/mpqerwwk',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({name:n,phone:ph,email:em,message:msg,local:'Chaska',intent:'seller_value_chaska',page:location.href})});
+      if(!r.ok) throw new Error('err');
+    }catch(ex){btn.disabled=false;btn.textContent='Send confidential note to Geoffrey';err.textContent='That did not go through. Please try again or text 952-258-3100.';err.style.display='block';return;}
+    try{fetch('https://lead-alert-4343.twil.io/lead-alert',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,phone:ph||em,interest:'Chaska home inquiry'+(msg?': '+msg.slice(0,120):''),site:location.hostname+location.pathname})}).catch(function(){});}catch(ex){}
+    try{if(typeof gtag==='function')gtag('event','generate_lead',{lead_type:'town_form',page_path:'/chaska/'});}catch(ex){}
+    f.style.display='none';document.getElementById('chaska-ok').style.display='block';
+  });
+})();
+</script>
 <section class="vc-sec" id="nearby" style="padding-bottom: 36px;">
   <div class="vc-wrap">
     <p class="vc-eyebrow">Nearby towns I serve</p>
