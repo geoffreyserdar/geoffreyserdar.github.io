@@ -561,6 +561,14 @@ a.stat-link .stat-number{ color:#6E5228; }
 .week-meta { display: block; margin-top: 2px; }
 .week-flag { color: var(--gold); font-weight: 600; letter-spacing: 0.3px; }
 
+
+/* PG-29 2026-12-24: walking-tour click-to-play facades (poster only until tapped) */
+.tour-sec{ padding-top:56px; padding-bottom:56px; }
+.tour-sec .vic-video{ margin-top:22px; }
+.tour-sec .vic-video + .vic-video{ margin-top:30px; }
+.tour-sec .vplay{ align-items:center; justify-content:center; padding:0; }
+.tour-sec .vic-video::after{ display:none; }
+.tour-yt{ display:inline-block; margin-left:4px; color:#6E5228; }
 </style>
 <link rel="canonical" href="https://geoffreyserdar.com/excelsior/">
 
@@ -1052,6 +1060,22 @@ if('IntersectionObserver'in window){var o=new IntersectionObserver(function(e){i
     Around the corner of the south shore, <strong>Gideon&rsquo;s Bay</strong> is shared with Shorewood and Tonka Bay, and Deephaven sits in that same general belt. It&rsquo;s the same lake, but the week-to-week feel changes with the bay. If you&rsquo;re shopping &ldquo;Excelsior,&rdquo; I want to know whether you mean a walk-to-Water-Street lot, a St. Albans shoreline address with a Greenwood mailing quirk, or something that only feels Excelsior because that&rsquo;s where you get dinner. Those are three different houses.
   </p>
 </div>
+<!-- TOUR-SLOT -->
+<div class="divider"></div>
+<section class="section tour-sec" id="excelsior-tour" aria-labelledby="excelsior-tour-h">
+  <p class="section-eyebrow">Video Tour</p>
+  <h2 class="section-headline" id="excelsior-tour-h">Walk Excelsior with Geoffrey</h2>
+  <div class="vic-video">
+    <div class="video-frame">
+      <button class="vfacade" type="button" data-src="https://www.youtube-nocookie.com/embed/5xO5-ZXjCkU?autoplay=1&amp;playsinline=1&amp;rel=0" data-title="Excelsior, Minnesota 🌊✨ Food, Shoreline &amp; Hidden Gems | Lake Minnetonka Spotlight" aria-label="Play: Excelsior, Minnesota 🌊✨ Food, Shoreline &amp; Hidden Gems | Lake Minnetonka Spotlight">
+        <img src="/excelsior/img/excelsior-spotlight-tour-poster-640.webp" srcset="/excelsior/img/excelsior-spotlight-tour-poster-640.webp 640w, /excelsior/img/excelsior-spotlight-tour-poster-1280.webp 1280w" sizes="(min-width:640px) 576px, calc(100vw - 48px)" width="1280" height="720" loading="lazy" decoding="async" alt="Excelsior, Minnesota 🌊✨ Food, Shoreline &amp; Hidden Gems | Lake Minnetonka Spotlight">
+        <span class="vplay" aria-hidden="true"><i></i></span>
+      </button>
+    </div>
+    <p class="vic-vcap">An extended walk through Excelsior: the shoreline and docks, downtown food, and neighborhood streets, about 29 minutes. <a class="tour-yt" href="https://youtu.be/5xO5-ZXjCkU" target="_blank" rel="noopener">Watch on YouTube</a>.</p>
+  </div>
+</section>
+
 <!-- lake map: one map, four tabs (Cities, Bays, Islands, Nearby Lakes), opens on this page -->
 <link rel="stylesheet" href="/assets/lake-map/lake-map.css">
 <div class="lm" data-lake-map data-src="/assets/lake-map/lake-minnetonka.json" data-tabs="cities,bays,islands,nearby-lakes,sales,docks" data-default-tab="cities" data-focus="cities:excelsior"><div class="lm-tabs"></div><div class="lm-bar"></div><figure class="lm-figure" aria-label="Interactive map of Lake Minnetonka"><div class="lm-svg"><img src="/lake-minnetonka-islands/img/lake-minnetonka-islands-map.webp" width="1200" height="870" loading="lazy" decoding="async" alt="Map of Lake Minnetonka with its cities, bays, islands and nearby lakes"></div><button type="button" class="chip lm-cue" hidden>Zoom in to see more</button></figure><div class="lm-ctrl"></div><p class="lm-hint"></p><div class="lm-panel" aria-live="polite"></div></div>
@@ -1779,5 +1803,32 @@ syncConsent();
 <!-- redeploy 1783299512 -->
 
 <script src="/assets/gs-bars.js?v=20261026" defer data-mode="seller" data-town="Excelsior"></script>
+<script>
+document.querySelectorAll('.vfacade').forEach(function (b) {
+  b.addEventListener('click', function () {
+    b.outerHTML = '<iframe src="' + b.dataset.src + '" style="position:absolute;inset:0;width:100%;height:100%;border:0" '
+      + 'title="' + (b.getAttribute('data-title') || 'Video') + '" '
+      + 'allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+  });
+});
+</script>
+<script type="application/ld+json" id="tour-video-5xO5-ZXjCkU">
+{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Excelsior, Minnesota 🌊✨ Food, Shoreline & Hidden Gems | Lake Minnetonka Spotlight",
+ "description": "An extended spotlight on Excelsior, Minnesota, exploring the shoreline, local food, public fireplaces, neighborhoods, and small-town energy of this Lake Minnetonka town.",
+ "thumbnailUrl": "https://i.ytimg.com/vi/5xO5-ZXjCkU/maxresdefault.jpg",
+ "uploadDate": "2025-01-09T09:35:38-08:00",
+ "duration": "PT29M11S",
+ "embedUrl": "https://www.youtube.com/embed/5xO5-ZXjCkU",
+ "contentUrl": "https://youtu.be/5xO5-ZXjCkU",
+ "publisher": {
+  "@type": "Organization",
+  "name": "Serdar+Partners at Compass",
+  "url": "https://geoffreyserdar.com/"
+ }
+}
+</script>
 </body>
 </html>

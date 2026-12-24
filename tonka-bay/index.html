@@ -591,6 +591,14 @@ a.stat-link .stat-number{ color:#6E5228; }
 .week-meta { display: block; margin-top: 2px; }
 .week-flag { color: var(--gold); font-weight: 600; letter-spacing: 0.3px; }
 
+
+/* PG-29 2026-12-24: walking-tour click-to-play facades (poster only until tapped) */
+.tour-sec{ padding-top:56px; padding-bottom:56px; }
+.tour-sec .vic-video{ margin-top:22px; }
+.tour-sec .vic-video + .vic-video{ margin-top:30px; }
+.tour-sec .vplay{ align-items:center; justify-content:center; padding:0; }
+.tour-sec .vic-video::after{ display:none; }
+.tour-yt{ display:inline-block; margin-left:4px; color:#6E5228; }
 </style>
 <meta name="robots" content="index, follow" />
 
@@ -809,26 +817,26 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
   <div class="form-card" id="weekMagnetCard">
     <div class="form-fields" id="formFields">
       <h2 class="form-headline">Tonka Bay this week</h2>
-      <p class="form-sub"><span data-week-sub>No Tonka Bay homes closed the week of Dec 14 to Dec 20, so here is the lake.</span> Get new Tonka Bay listings from me every week. You'll get a short invite from Compass to set it up. Add your mobile only if you'd like Geoffrey to text you.</p>
+      <p class="form-sub"><span>No Tonka Bay homes closed in the last 4 weeks, Nov 23 to Dec 20.</span> Get new Tonka Bay listings from me every week. You'll get a short invite from Compass to set it up. Add your mobile only if you'd like Geoffrey to text you.</p>
 
-      <div class="week-teaser" id="weekTeaser" data-week-town="Tonka Bay">
-        <p class="week-teaser-label">This week at a glance</p>
-        <p class="week-teaser-meta">Week of Dec 14 to Dec 20, 2026</p>
-        <div class="teaser-dash" aria-label="Closed sales for the week of Dec 14 to Dec 20, 2026">
+      <div class="week-teaser" id="weekTeaser" data-glance-town="Tonka Bay" data-glance-source="lake-ring-closed-weekly-towns" data-glance-window="2026-11-23/2026-12-20">
+        <p class="week-teaser-label">Last 4 weeks at a glance</p>
+        <p class="week-teaser-meta">Nov 23 to Dec 20, 2026 · Updated Dec 21, 2026</p>
+        <div class="teaser-dash" aria-label="Tonka Bay closed sales, Nov 23 to Dec 20, 2026">
           <div class="teaser-dash-tile">
-            <div class="teaser-dash-n">25</div>
+            <div class="teaser-dash-n">None</div>
+            <div class="teaser-dash-l">Closed in Tonka Bay</div>
+          </div>
+          <div class="teaser-dash-tile">
+            <div class="teaser-dash-n">73</div>
             <div class="teaser-dash-l">Sold around the lake</div>
           </div>
           <div class="teaser-dash-tile">
-            <div class="teaser-dash-n">$674,990</div>
-            <div class="teaser-dash-l">Typical price (lake)</div>
-          </div>
-          <div class="teaser-dash-tile">
-            <div class="teaser-dash-n">Minnetonka · 10</div>
-            <div class="teaser-dash-l">Most closes this week</div>
+            <div class="teaser-dash-n">4</div>
+            <div class="teaser-dash-l">Weeks counted</div>
           </div>
         </div>
-        <p class="week-teaser-line"><em>Geoffrey:</em> No homes closed in Tonka Bay the week of Dec 14 to Dec 20. Small towns have quiet weeks. Around the lake, 25 sold at a typical $674,990.</p>
+        <p class="week-teaser-line"><em>Geoffrey:</em> No homes closed in Tonka Bay in the last 4 weeks, Nov 23 to Dec 20. Small towns have quiet stretches. Around the lake, 73 homes closed over those same 4 weeks.</p>
       </div>
 
       <form id="captureForm" onsubmit="handleSubmit(event)">
@@ -920,6 +928,22 @@ Upper Lake and Lower Lake meet here. That matters for boat traffic, wake, and ho
 From the Narrows you feel Upper Lake on one side and Lower Lake on the other. Boat traffic, wake, and evening light all change with that hinge. We talk about which side of the peninsula you&rsquo;re actually on.
   </p>
 </div>
+<!-- TOUR-SLOT -->
+<div class="divider"></div>
+<section class="section tour-sec" id="tonka-bay-tour" aria-labelledby="tonka-bay-tour-h">
+  <p class="section-eyebrow">Video Tour</p>
+  <h2 class="section-headline" id="tonka-bay-tour-h">Take a winter tour of Tonka Bay</h2>
+  <div class="vic-video">
+    <div class="video-frame">
+      <button class="vfacade" type="button" data-src="https://www.youtube-nocookie.com/embed/sS57ZpjmJPE?autoplay=1&amp;playsinline=1&amp;rel=0" data-title="Winter Tour of Tonka Bay ❄️🌊 Pizza, Retro Bowling &amp; Lake Minnetonka Living | RealTalkGeo" aria-label="Play: Winter Tour of Tonka Bay ❄️🌊 Pizza, Retro Bowling &amp; Lake Minnetonka Living | RealTalkGeo">
+        <img src="/tonka-bay/img/tonka-bay-winter-tour-poster-640.webp" srcset="/tonka-bay/img/tonka-bay-winter-tour-poster-640.webp 640w, /tonka-bay/img/tonka-bay-winter-tour-poster-1280.webp 1280w" sizes="(min-width:640px) 576px, calc(100vw - 48px)" width="1280" height="720" loading="lazy" decoding="async" alt="Winter Tour of Tonka Bay ❄️🌊 Pizza, Retro Bowling &amp; Lake Minnetonka Living | RealTalkGeo">
+        <span class="vplay" aria-hidden="true"><i></i></span>
+      </button>
+    </div>
+    <p class="vic-vcap">A winter tour of Tonka Bay: the shoreline, pizza at Joey Nova&#8217;s, retro bowling at Country Club Lanes, and a little local history, 4 minutes 33 seconds. <a class="tour-yt" href="https://youtu.be/sS57ZpjmJPE" target="_blank" rel="noopener">Watch on YouTube</a>.</p>
+  </div>
+</section>
+
 <!-- lake map: one map, four tabs (Cities, Bays, Islands, Nearby Lakes), opens on this page -->
 <link rel="stylesheet" href="/assets/lake-map/lake-map.css">
 <div class="lm" data-lake-map data-src="/assets/lake-map/lake-minnetonka.json" data-tabs="cities,bays,islands,nearby-lakes,sales,docks" data-default-tab="cities" data-focus="cities:tonka-bay"><div class="lm-tabs"></div><div class="lm-bar"></div><figure class="lm-figure" aria-label="Interactive map of Lake Minnetonka"><div class="lm-svg"><img src="/lake-minnetonka-islands/img/lake-minnetonka-islands-map.webp" width="1200" height="870" loading="lazy" decoding="async" alt="Map of Lake Minnetonka with its cities, bays, islands and nearby lakes"></div><button type="button" class="chip lm-cue" hidden>Zoom in to see more</button></figure><div class="lm-ctrl"></div><p class="lm-hint"></p><div class="lm-panel" aria-live="polite"></div></div>
@@ -974,13 +998,14 @@ Quiet peninsula towns can go quiet on the board, too. When a house here matters 
 
 <!-- this-week start -->
 <div class="divider"></div>
-<div class="section" id="this-week" data-week-section="Tonka Bay" data-week-start="2026-12-14">
-  <p class="section-eyebrow" data-ws-eyebrow>Closed Dec 14 to Dec 20, 2026</p>
-  <h2 class="section-headline">Tonka Bay this week</h2>
-  <p class="section-body" data-ws-line>Nothing closed in Tonka Bay between Dec 14 and Dec 20, 2026. Small towns have quiet weeks. Around the lake, 25 homes sold at a typical price of $674,990.</p>
+<div class="section" id="this-week" data-sales-town="Tonka Bay" data-sales-source="lake-ring-closed-weekly-towns">
+  <p class="section-eyebrow">Closed Nov 23 to Dec 20, 2026</p>
+  <h2 class="section-headline">Tonka Bay sales, last 4 weeks</h2>
+  <p class="section-body">No Tonka Bay homes closed in the last 4 weeks, Nov 23 to Dec 20, 2026. Small towns have quiet stretches. Around the lake, 73 homes closed over those same 4 weeks.</p>
   <div data-ws-closed>
   </div>
   <p class="week-note" data-updated>Updated December 21, 2026</p>
+  <p class="week-note">From the weekly closed sales count for the lake towns, the same 4 weeks as the card above.</p>
 </div>
 <!-- this-week end -->
 <div class="divider"></div>
@@ -1586,5 +1611,32 @@ syncConsent();
 </html>
 
 <script src="/assets/gs-bars.js?v=20261026" defer data-mode="seller" data-town="Tonka Bay"></script>
+<script>
+document.querySelectorAll('.vfacade').forEach(function (b) {
+  b.addEventListener('click', function () {
+    b.outerHTML = '<iframe src="' + b.dataset.src + '" style="position:absolute;inset:0;width:100%;height:100%;border:0" '
+      + 'title="' + (b.getAttribute('data-title') || 'Video') + '" '
+      + 'allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+  });
+});
+</script>
+<script type="application/ld+json" id="tour-video-sS57ZpjmJPE">
+{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Winter Tour of Tonka Bay ❄️🌊 Pizza, Retro Bowling & Lake Minnetonka Living | RealTalkGeo",
+ "description": "A winter tour of Tonka Bay, Minnesota, featuring the Lake Minnetonka shoreline, New York-style pizza at Joey Nova's, the retro Country Club Lanes bowling alley, and local history.",
+ "thumbnailUrl": "https://i.ytimg.com/vi/sS57ZpjmJPE/maxresdefault.jpg",
+ "uploadDate": "2025-03-02T13:39:15-08:00",
+ "duration": "PT4M33S",
+ "embedUrl": "https://www.youtube.com/embed/sS57ZpjmJPE",
+ "contentUrl": "https://youtu.be/sS57ZpjmJPE",
+ "publisher": {
+  "@type": "Organization",
+  "name": "Serdar+Partners at Compass",
+  "url": "https://geoffreyserdar.com/"
+ }
+}
+</script>
 </body>
 </html>

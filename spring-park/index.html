@@ -599,6 +599,14 @@ a.stat-link .stat-number{ color:#6E5228; }
 .week-meta { display: block; margin-top: 2px; }
 .week-flag { color: var(--gold); font-weight: 600; letter-spacing: 0.3px; }
 
+
+/* PG-29 2026-12-24: walking-tour click-to-play facades (poster only until tapped) */
+.tour-sec{ padding-top:56px; padding-bottom:56px; }
+.tour-sec .vic-video{ margin-top:22px; }
+.tour-sec .vic-video + .vic-video{ margin-top:30px; }
+.tour-sec .vplay{ align-items:center; justify-content:center; padding:0; }
+.tour-sec .vic-video::after{ display:none; }
+.tour-yt{ display:inline-block; margin-left:4px; color:#6E5228; }
 </style>
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://geoffreyserdar.com/spring-park/" />
@@ -921,6 +929,31 @@ else{b.disabled=false;err.textContent='That didn\u2019t go through. Please try a
   <p class="week-note">From my weekly MLS updates through December 20, 2026.</p>
 </div>
 <!-- listings-week end -->
+<!-- TOUR-SLOT -->
+<div class="divider"></div>
+<section class="section tour-sec" id="spring-park-tour" aria-labelledby="spring-park-tour-h">
+  <p class="section-eyebrow">Video Tour</p>
+  <h2 class="section-headline" id="spring-park-tour-h">Tour a Spring Park home</h2>
+  <div class="vic-video">
+    <div class="video-frame">
+      <button class="vfacade" type="button" data-src="https://www.youtube-nocookie.com/embed/_KmVW7CgXkg?autoplay=1&amp;playsinline=1&amp;rel=0" data-title="Lake Minnetonka Lakefront Home Tour | West Arm Bay, MN" aria-label="Play: Lake Minnetonka Lakefront Home Tour | West Arm Bay, MN">
+        <img src="/spring-park/img/west-arm-road-tour-poster-640.webp" srcset="/spring-park/img/west-arm-road-tour-poster-640.webp 640w, /spring-park/img/west-arm-road-tour-poster-1280.webp 1280w" sizes="(min-width:640px) 576px, calc(100vw - 48px)" width="1280" height="720" loading="lazy" decoding="async" alt="Lake Minnetonka Lakefront Home Tour | West Arm Bay, MN">
+        <span class="vplay" aria-hidden="true"><i></i></span>
+      </button>
+    </div>
+    <p class="vic-vcap">A walk through 4600 West Arm Road on West Arm Bay in Spring Park, 1 minute 35 seconds. <a class="tour-yt" href="https://youtu.be/_KmVW7CgXkg" target="_blank" rel="noopener">Watch on YouTube</a>.</p>
+  </div>
+  <div class="vic-video">
+    <div class="video-frame">
+      <button class="vfacade" type="button" data-src="https://www.youtube-nocookie.com/embed/BLcQi9_Yd6g?autoplay=1&amp;playsinline=1&amp;rel=0" data-title="Discover 4600 West Arm Road on Lake Minnetonka 🌊✨ | Lakefront Drone Tour (Spring Park, MN)" aria-label="Play: Discover 4600 West Arm Road on Lake Minnetonka 🌊✨ | Lakefront Drone Tour (Spring Park, MN)">
+        <img src="/spring-park/img/west-arm-road-drone-poster-640.webp" srcset="/spring-park/img/west-arm-road-drone-poster-640.webp 640w, /spring-park/img/west-arm-road-drone-poster-1280.webp 1280w" sizes="(min-width:640px) 576px, calc(100vw - 48px)" width="1280" height="720" loading="lazy" decoding="async" alt="Discover 4600 West Arm Road on Lake Minnetonka 🌊✨ | Lakefront Drone Tour (Spring Park, MN)">
+        <span class="vplay" aria-hidden="true"><i></i></span>
+      </button>
+    </div>
+    <p class="vic-vcap">Drone views of 4600 West Arm Road and the West Arm Bay shoreline in Spring Park, 43 seconds. <a class="tour-yt" href="https://youtu.be/BLcQi9_Yd6g" target="_blank" rel="noopener">Watch on YouTube</a>.</p>
+  </div>
+</section>
+
 <!-- lake map: one map, four tabs (Cities, Bays, Islands, Nearby Lakes), opens on this page -->
 <link rel="stylesheet" href="/assets/lake-map/lake-map.css">
 <div class="lm" data-lake-map data-src="/assets/lake-map/lake-minnetonka.json" data-tabs="cities,bays,islands,nearby-lakes,sales,docks" data-default-tab="cities" data-focus="cities:spring-park"><div class="lm-tabs"></div><div class="lm-bar"></div><figure class="lm-figure" aria-label="Interactive map of Lake Minnetonka"><div class="lm-svg"><img src="/lake-minnetonka-islands/img/lake-minnetonka-islands-map.webp" width="1200" height="870" loading="lazy" decoding="async" alt="Map of Lake Minnetonka with its cities, bays, islands and nearby lakes"></div><button type="button" class="chip lm-cue" hidden>Zoom in to see more</button></figure><div class="lm-ctrl"></div><p class="lm-hint"></p><div class="lm-panel" aria-live="polite"></div></div>
@@ -1467,5 +1500,41 @@ document.querySelectorAll('.vfacade').forEach(function (b) {
 <script src="/assets/gs-bars.js?v=20261026" defer data-mode="seller" data-town="Spring Park"></script>
 <script src="/assets/phone-gate.js" defer></script>
 <script src="/assets/site-track.js" defer></script>
+<script type="application/ld+json" id="tour-video-_KmVW7CgXkg">
+{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Lake Minnetonka Lakefront Home Tour | West Arm Bay, MN",
+ "description": "A walk through 4600 West Arm Road on Lake Minnetonka's West Arm Bay in Spring Park, with 55 feet of private shoreline, a balcony over the water, and an owner's suite.",
+ "thumbnailUrl": "https://i.ytimg.com/vi/_KmVW7CgXkg/maxresdefault.jpg",
+ "uploadDate": "2024-08-08T09:48:17-07:00",
+ "duration": "PT1M35S",
+ "embedUrl": "https://www.youtube.com/embed/_KmVW7CgXkg",
+ "contentUrl": "https://youtu.be/_KmVW7CgXkg",
+ "publisher": {
+  "@type": "Organization",
+  "name": "Serdar+Partners at Compass",
+  "url": "https://geoffreyserdar.com/"
+ }
+}
+</script>
+<script type="application/ld+json" id="tour-video-BLcQi9_Yd6g">
+{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Discover 4600 West Arm Road on Lake Minnetonka 🌊✨ | Lakefront Drone Tour (Spring Park, MN)",
+ "description": "An aerial drone tour of 4600 West Arm Road on West Arm Bay on Lake Minnetonka in Spring Park, showing the shoreline and natural scenery.",
+ "thumbnailUrl": "https://i.ytimg.com/vi/BLcQi9_Yd6g/maxresdefault.jpg",
+ "uploadDate": "2024-08-08T11:15:59-07:00",
+ "duration": "PT43S",
+ "embedUrl": "https://www.youtube.com/embed/BLcQi9_Yd6g",
+ "contentUrl": "https://youtu.be/BLcQi9_Yd6g",
+ "publisher": {
+  "@type": "Organization",
+  "name": "Serdar+Partners at Compass",
+  "url": "https://geoffreyserdar.com/"
+ }
+}
+</script>
 </body>
 </html>
