@@ -541,6 +541,12 @@ a.stat-link .stat-number{ color:#6E5228; }
   margin-right: auto;
 }
 
+/* Working with Geoffrey in Excelsior (2026-12-24): sits above the weekly card, same width and tokens */
+.exc-working { max-width: 480px; width: 100%; margin: 0 auto 28px; position: relative; z-index: 1; text-align: left; }
+.exc-working .exc-working-title { font-family: var(--font-head, "Cormorant Garamond", serif); font-size: 26px; font-weight: 600; line-height: 1.2; color: var(--warm); margin-bottom: 10px; }
+.exc-working p { font-size: 16px; line-height: 1.65; color: var(--mid); margin: 0 0 8px; }
+.exc-working p a { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(138,106,63,.35); }
+
 /* This week — listing dashboard */
 .week-counts { display: flex; flex-wrap: wrap; gap: 28px; margin: 28px 0 4px; }
 .week-count { display: flex; flex-direction: column; gap: 4px; }
@@ -662,7 +668,7 @@ a.stat-link .stat-number{ color:#6E5228; }
       "sameAs": [
         "https://maps.google.com/maps?cid=10860202133812577051",
         "https://lakeminnetonkaprobate.com/",
-        "https://x.com/RealTalkGeo",
+        "https://x.com/GeoffreySerdar",
         "https://www.compass.com/agents/geoffrey-serdar/"
       ],
       "knowsAbout": [
@@ -772,6 +778,14 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
     <div class="stat"><span class="stat-number">370+</span><span class="stat-label">Families Served</span></div>
     <div class="stat"><span class="stat-number">Lake Area</span><span class="stat-label">Local</span></div>
     <a class="stat stat-link" href="/reviews/"><span class="stat-number">4.8&#9733;</span><span class="stat-label">62 Google Reviews</span></a>
+  </div>
+
+  <!-- WORKING WITH GEOFFREY IN EXCELSIOR (Lab visibility edit, 2026-12-24) -->
+  <div class="exc-working" id="working-with-geoffrey-excelsior">
+    <h2 class="exc-working-title">Working with Geoffrey in Excelsior</h2>
+    <p>Geoffrey lives in Excelsior and helps buyers and sellers across Lake Minnetonka&rsquo;s south shore, from Water Street and The Commons to Excelsior Bay, St. Albans Bay, and the Minnetonka Schools neighborhoods.</p>
+    <p>With 15+ years in Minnesota real estate and 370+ families served, he handles pricing, tours, and negotiations himself, so you always talk with him directly.</p>
+    <p>Call or text him at <a href="tel:+19522583100">952-258-3100</a> whenever you have a question about an Excelsior home.</p>
   </div>
 
   <!-- WEEK-MAGNET: copied from lake-minnetonka-homes (town-adapted numbers/copy only) -->

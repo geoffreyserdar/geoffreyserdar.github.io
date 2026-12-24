@@ -61,15 +61,49 @@
       "email": "geoffrey@serdarpartnersrealty.com",
       "description": "Minnesota Realtor with Serdar+Partners at Compass, based in Excelsior. 15 years in real estate and 370+ families served across the Twin Cities, Lake Minnetonka, Hennepin County, and Carver County.",
       "areaServed": [
+        { "@type": "Place", "name": "Lake Minnetonka, Minnesota" },
+        { "@type": "City", "name": "Excelsior, Minnesota" },
         { "@type": "AdministrativeArea", "name": "Hennepin County, Minnesota" },
         { "@type": "AdministrativeArea", "name": "Carver County, Minnesota" },
         { "@type": "City", "name": "Minneapolis, Minnesota" },
-        { "@type": "City", "name": "Saint Paul, Minnesota" },
-        { "@type": "Place", "name": "Lake Minnetonka, Minnesota" }
+        { "@type": "City", "name": "Saint Paul, Minnesota" }
       ],
       "sameAs": [
         "https://lakeminnetonkaprobate.com/",
         "https://www.compass.com/agents/geoffrey-serdar/"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://geoffreyserdar.com/probate/#faq",
+      "isPartOf": {
+        "@id": "https://geoffreyserdar.com/probate/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "When can a probate home be listed in Minnesota?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many families prepare the house and get ready to list once the court issues Letters naming the personal representative. Your attorney can tell you whether marketing can start earlier, and closing needs verified authority to sign for the estate, confirmed by your attorney and the title company."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should the family sell the house as-is or prepare it first?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Either can be right. Some families sell as-is after keepsakes are taken, while others do a light cleanout or simple prep before listing. Geoffrey can lay the options side by side so the family can choose at its own pace."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Geoffrey work with our estate attorney?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Geoffrey works alongside your probate attorney on listing timing, disclosures, and closing, never in place of legal counsel. He is a Minnesota Realtor, not an attorney."
+          }
+        }
       ]
     },
     {
@@ -279,6 +313,15 @@ a { color: var(--accent); }
   font-weight: 600;
   color: var(--accent);
 }
+/* Estate-sale section + executor questions (2026-12-24): page tokens only */
+.estate-how { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 14px; }
+.estate-how li { background: var(--white); border: 1px solid var(--rule); border-left: 3px solid var(--gold); padding: 16px 20px; font-size: 16px; color: var(--ink2); }
+.estate-how li strong { color: var(--ink); }
+.estate-faq-h { font-family: 'Cormorant Garamond', serif; font-size: clamp(22px, 2.8vw, 28px); font-weight: 600; color: var(--ink); margin: 36px 0 14px; }
+.estate-qa { border-top: 1px solid var(--rule); padding: 16px 0; max-width: 760px; }
+.estate-qa h3 { font-family: 'Inter', sans-serif; font-size: 17px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.estate-qa p { font-size: 16px; color: var(--ink2); }
+.estate-qa p.estate-qa-more { margin-top: 6px; }
 .note-box {
   background: var(--white);
   border-left: 3px solid var(--gold);
@@ -503,6 +546,34 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
       <p class="cred-line">
         Geoffrey Serdar, Serdar+Partners at Compass, based in Excelsior. 15 years in Minnesota real estate and 370+ families served across Minneapolis, Saint Paul, Lake Minnetonka, Hennepin County, and Carver County.
       </p>
+    </div>
+  </section>
+
+  <section class="sec sec-alt" id="how-geoffrey-handles-estate-sale">
+    <div class="wrap">
+      <span class="eyebrow">Working With Geoffrey</span>
+      <h2>How Geoffrey handles a Lake Minnetonka probate or estate sale</h2>
+      <ul class="estate-how">
+        <li><strong>Works alongside your probate attorney:</strong> Geoffrey coordinates listing timing, disclosures, and closing milestones with your estate attorney in Hennepin and Carver Counties, never in place of legal counsel.</li>
+        <li><strong>Plain-English valuation for the estate:</strong> Clear market pricing for Lake Minnetonka shoreline homes, west-metro family homes, and inherited properties that need work, so personal representatives and heirs have grounded numbers.</li>
+        <li><strong>As-is sales and cleanout coordination:</strong> Whether the family prefers to sell completely as-is or prepare the home for the open market, Geoffrey helps coordinate cleanout, estate-sale, and prep logistics at the family&rsquo;s pace.</li>
+        <li><strong>One direct point of contact:</strong> Personal representatives, trustees, and out-of-state adult children deal directly with Geoffrey (<a href="tel:+19522583100">952-258-3100</a>) from the first walkthrough through closing.</li>
+      </ul>
+      <h3 class="estate-faq-h" id="estate-questions">Common questions from executors and families</h3>
+      <div class="estate-qa">
+        <h3>When can a probate home be listed in Minnesota?</h3>
+        <p>Many families prepare the house and get ready to list once the court issues Letters naming the personal representative. Your attorney can tell you whether marketing can start earlier, and closing needs verified authority to sign for the estate, confirmed by your attorney and the title company.</p>
+        <p class="estate-qa-more"><a href="https://lakeminnetonkaprobate.com/probate-timeline-minnesota/">Read the Minnesota probate timeline guide &rarr;</a></p>
+      </div>
+      <div class="estate-qa">
+        <h3>Should the family sell the house as-is or prepare it first?</h3>
+        <p>Either can be right. Some families sell as-is after keepsakes are taken, while others do a light cleanout or simple prep before listing. Geoffrey can lay the options side by side so the family can choose at its own pace.</p>
+        <p class="estate-qa-more"><a href="https://lakeminnetonkaprobate.com/sell-inherited-house-as-is/">Read the selling an inherited house as-is guide &rarr;</a></p>
+      </div>
+      <div class="estate-qa">
+        <h3>How does Geoffrey work with our estate attorney?</h3>
+        <p>Geoffrey works alongside your probate attorney on listing timing, disclosures, and closing, never in place of legal counsel. He is a Minnesota Realtor, not an attorney.</p>
+      </div>
     </div>
   </section>
 
