@@ -318,6 +318,7 @@ def validate(platform: dict, page: str) -> None:
     need("location.replace" not in page, "js redirect")
     need("New:" not in page, "New: tag")
     need("G-250YS9FRRM" in page, "ga4")
+    need("zxjq0i3bym" in page, "clarity")
     need(page.count('name="twitter:site" content="@GeoffreySerdar"') == 1, "twitter:site")
     need(page.count('name="twitter:creator" content="@GeoffreySerdar"') == 1, "twitter:creator")
     need('twitter:site" content="@RealTalkGeo"' not in page, "old twitter:site")
