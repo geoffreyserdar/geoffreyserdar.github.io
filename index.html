@@ -271,7 +271,14 @@ footer { border-top: 1px solid rgba(77, 72, 57, 0.1); padding: 40px 32px; text-a
 @media (max-width: 480px) {
   .hero { padding: 48px 24px 40px; }
   .form-card { padding: 28px 24px; }
-  .hero-stats { gap: 28px; }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.15fr) minmax(0, 1.15fr);
+    gap: 12px 8px;
+    width: 100%;
+  }
+  .stat { min-width: 0; }
+  .stat-label { letter-spacing: 1px; }
   .spec-grid { grid-template-columns: 1fr; }
   .section, .specialties { padding-left: 24px; padding-right: 24px; }
   .divider { margin-left: 24px; }
@@ -617,7 +624,6 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
   <div class="hero-stats">
     <div class="stat"><span class="stat-number">15+</span><span class="stat-label">Years</span></div>
     <div class="stat"><span class="stat-number">370+</span><span class="stat-label">Families Served</span></div>
-    <div class="stat"><span class="stat-number">Lake Minnetonka</span><span class="stat-label">Area Served</span></div>
     <a class="stat stat-link" href="/reviews/"><span class="stat-number">4.8&#9733;</span><span class="stat-label">62 Google Reviews</span></a>
   </div>
 
@@ -705,8 +711,7 @@ else{b.disabled=false;err.textContent='That didn\u2019t go through. Please try a
   <p class="section-body">
     Geoffrey Serdar has been fighting for sellers and finding homes for buyers across the Twin Cities for 15+ years.
     <strong>He answers his own phone.</strong> He shows up to his own appointments. He negotiates his own deals.<br /><br />
-    Based in Excelsior, on the east side of Minnewashta Park, Geoffrey knows the Lake Minnetonka market from the water up.
-    He works with buyers and sellers around Lake Minnetonka and Excelsior, across the west metro and Carver County, and in Minneapolis and Saint Paul.<br /><br />
+    Based in Excelsior, on the east side of Minnewashta Park, Geoffrey knows the Lake Minnetonka market from the water up.<br /><br />
     Sorting the <strong>City of Minnetonka</strong> from the lake towns? They are not the same map, <a href="/minnetonka/">start here</a>.
   </p>
 </div>
