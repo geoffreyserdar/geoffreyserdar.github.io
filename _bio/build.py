@@ -225,28 +225,46 @@ def cards_html(platform: dict) -> str:
 
 
 def agent_same_as() -> list[str]:
-    """Homepage sameAs: Maps, probate, and Compass stay; X is GeoffreySerdar.
+    """Full hidden profile list for Geoffrey Serdar.
 
-    YouTube, Instagram, TikTok, Facebook, and LinkedIn are copied from SOCIALS,
-    the same hrefs the /social/ page renders. Do not invent a profile URL here.
+    Visible /social/ icons stay the short SOCIALS set. sameAs is the 33
+    profiles on /find-me/ plus the probate site. Both X accounts stay.
     """
-    by_platform = {item["platform"]: item["href"] for item in SOCIALS}
-    required = ["youtube", "instagram", "tiktok", "facebook", "linkedin", "x"]
-    missing = [name for name in required if name not in by_platform]
-    if missing:
-        raise SystemExit("social profiles missing from SOCIALS: %s" % ", ".join(missing))
-    if by_platform["x"] != "https://x.com/GeoffreySerdar":
-        raise SystemExit("SOCIALS X href is not https://x.com/GeoffreySerdar")
     return [
         "https://maps.google.com/maps?cid=10860202133812577051",
-        "https://lakeminnetonkaprobate.com/",
-        by_platform["x"],
+        "https://www.zillow.com/profile/GeoffreySerdar",
+        "https://www.realtor.com/realestateagents/567322e789a6890100695045",
+        "https://www.homes.com/real-estate-agents/geoffrey-serdar/4e302wj/",
         "https://www.compass.com/agents/geoffrey-serdar/",
-        by_platform["youtube"],
-        by_platform["instagram"],
-        by_platform["tiktok"],
-        by_platform["facebook"],
-        by_platform["linkedin"],
+        "https://www.yelp.com/biz/geoffrey-serdar-serdar-partners-at-compass-mound",
+        "https://nextdoor.com/pages/serdarpartners-excelsior-mn/",
+        "https://www.loopnet.com/commercial-real-estate-agents/profile/geoffrey-serdar/gm7y2rxb",
+        "https://www.homelight.com/agents/geoffrey-serdar-mn-40273120",
+        "https://realestate.usnews.com/agents/profile/geoffrey-serdar-4013822",
+        "https://www.residential.com/real_estate_agent/Geoffrey_Serdar_d527a374ef",
+        "https://www.biggerpockets.com/users/geoffreyserdar",
+        "https://www.realestateagents.com/mn/wayzata/geoffrey-serdar",
+        "https://www.youtube.com/@RealTalkGeo",
+        "https://www.facebook.com/serdarpartners",
+        "https://www.facebook.com/geoffrey.serdar",
+        "https://www.instagram.com/geoffreyserdar/",
+        "https://www.instagram.com/serdar_partners/",
+        "https://x.com/GeoffreySerdar",
+        "https://x.com/RealTalkGeo",
+        "https://www.linkedin.com/in/geoffreyserdar",
+        "https://www.linkedin.com/company/serdar-partners",
+        "https://www.tiktok.com/@geoffrey.serdar",
+        "https://www.manta.com/c/mhpz1sy",
+        "https://www.chamberofcommerce.com/business-directory/minnesota/mound/real-estate-agency/2013578635-geoffrey-serdar-serdar-partners-lake-minnetonka-minneapolis",
+        "https://foursquare.com/v/6b2bf273f47f41277ee5b646",
+        "https://www.hotfrog.com/company/AaKtTG90coaErDeshtiwVQ/geoffrey-serdar-serdarpartners-at-compass/mound/real-estate-agents-brokers",
+        "https://www.brownbook.net/business/56504730/geoffrey-serdar-serdarpartners-at-compass",
+        "https://ezlocal.com/mn/mound/real-estate-agent/0919995779",
+        "https://www.merchantcircle.com/geoffrey-serdar-serdar-and-partners-at-compass-mound-mn",
+        "https://www.find-us-here.com/businesses/Geoffrey-Serdar-Serdar-Partners-at-Compass-Mound-Minnesota-USA/34688039/",
+        "https://mound-mn.opendi.us/14350321.html",
+        "https://www.showmelocal.com/40666878-geoffrey-serdar-serdarpartners-at-compass-mound",
+        "https://lakeminnetonkaprobate.com/",
     ]
 
 
@@ -324,7 +342,8 @@ def validate(platform: dict, page: str) -> None:
     need('twitter:site" content="@RealTalkGeo"' not in page, "old twitter:site")
     if directory == "social":
         need('"@type": "Person"' in page, "person jsonld")
-        need("x.com/RealTalkGeo" not in page, "old x url")
+        need("https://x.com/GeoffreySerdar" in page, "primary x url")
+        need("https://x.com/RealTalkGeo" in page, "backup x url")
         for url in agent_same_as():
             need(url in page, "sameAs " + url)
     else:
