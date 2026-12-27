@@ -82,43 +82,43 @@ PLATFORMS = [
 
 CARDS = [
     {
-        "title": "Battle Creek home tour",
-        "subtitle": "Watch the video on YouTube",
-        "href": "https://youtu.be/oNHnwYHlcfk",
-        "img": "/bio-img/battle-creek-tour.webp",
-        "alt": "Battle Creek home tour on YouTube",
+        "title": "Downtown Excelsior new build tour",
+        "subtitle": "Watch the home tour on YouTube",
+        "href": "https://www.youtube.com/watch?v=uz0PexKfWRc",
+        "img": "/bio-img/excelsior-new-build-tour.webp",
+        "alt": "The stone and siding front of the new build in downtown Excelsior",
         "play": True,
-        "campaign": "battle-creek-tour",
+        "campaign": "excelsior-new-build-tour",
         "lazy": False,
     },
     {
-        "title": "Battle Creek, St. Paul",
-        "subtitle": "Every spot on the tour, on one map",
-        "href": "/battle-creek-saint-paul/",
-        "img": "/bio-img/battle-creek-saint-paul.webp",
-        "alt": "The downtown St. Paul skyline",
+        "title": "Enchanted Island home tour",
+        "subtitle": "Brand-new lakefront home tour",
+        "href": "/lake-minnetonka-enchanted-island/",
+        "img": "/bio-img/enchanted-island-tour.webp",
+        "alt": "A dock reaching into the lake at Enchanted Island",
         "play": False,
-        "campaign": "battle-creek-saint-paul",
+        "campaign": "enchanted-island-tour",
         "lazy": False,
     },
     {
-        "title": "1904 Northeast Minneapolis duplex",
-        "subtitle": "Watch the video on YouTube",
-        "href": "https://www.youtube.com/watch?v=YLLG9tu8wpQ",
-        "img": "/bio-img/duplex-tour.webp",
-        "alt": "1904 Northeast Minneapolis duplex",
+        "title": "Lake Virginia remodel tour",
+        "subtitle": "Before and after, on YouTube",
+        "href": "https://www.youtube.com/watch?v=VKj3CusmohQ",
+        "img": "/bio-img/lake-virginia-tour.webp",
+        "alt": "The remodeled gray two-story home on Lake Virginia",
         "play": True,
-        "campaign": "duplex-tour",
+        "campaign": "lake-virginia-tour",
         "lazy": False,
     },
     {
-        "title": "Walk Whittier, Minneapolis",
-        "subtitle": "Coffee, pho, Mia and MCAD",
-        "href": "/whittier-minneapolis/",
-        "img": "/bio-img/whittier-mia.webp",
-        "alt": "The Minneapolis Institute of Art exterior",
+        "title": "Relocating to the Twin Cities",
+        "subtitle": "Moving here for work? Start here",
+        "href": "/relocating-to-the-twin-cities/",
+        "img": "/bio-img/relocating-twin-cities.webp",
+        "alt": "The Minneapolis skyline and the Stone Arch Bridge over the Mississippi River",
         "play": False,
-        "campaign": "whittier-condo",
+        "campaign": "relocating-twin-cities",
         "lazy": False,
     },
     {
@@ -141,18 +141,30 @@ CARDS = [
         "campaign": "weekly-market",
         "lazy": True,
     },
+    {
+        "title": "Reviews and profiles",
+        "subtitle": "Where to find me online",
+        "href": "/find-me/",
+        "img": "/bio-img/reviews-profiles.webp",
+        "alt": "Geoffrey Serdar smiling in front of a lake",
+        "play": False,
+        "campaign": "find-me",
+        "lazy": True,
+    },
 ]
 
 IMAGES = {
     "bio-img/geoffrey-face.webp": 10_000,
-    "bio-img/battle-creek-tour.webp": 30_000,
-    "bio-img/battle-creek-saint-paul.webp": 30_000,
-    "bio-img/duplex-tour.webp": 30_000,
-    "bio-img/whittier-mia.webp": 30_000,
+    "bio-img/excelsior-new-build-tour.webp": 30_000,
+    "bio-img/enchanted-island-tour.webp": 30_000,
+    "bio-img/lake-virginia-tour.webp": 30_000,
+    "bio-img/relocating-twin-cities.webp": 30_000,
     "bio-img/lake-minnetonka-homes.webp": 30_000,
     "bio-img/weekly-market.webp": 30_000,
+    "bio-img/reviews-profiles.webp": 30_000,
     "bio-img/estate-home.webp": 30_000,
 }
+
 
 # Campaign stubs and other short links this generator must never write.
 UNTOUCHED = {
@@ -350,8 +362,8 @@ def validate(platform: dict, page: str) -> None:
         need("application/ld+json" not in page, "jsonld only on /social/")
     need('src="https://www.googletagmanager.com/gtag/js?id=AW-17849235035"' in page, "gtag.js")
     need("gtag('event','generate_lead'" in page, "generate_lead")
-    need(page.count('width="124" height="70"') == 7, "thumb dimensions")
-    need(page.count('loading="lazy"') == 3, "lazy thumbs")
+    need(page.count('width="124" height="70"') == 8, "thumb dimensions")
+    need(page.count('loading="lazy"') == 4, "lazy thumbs")
     need("Inherited a house?" in page, "probate title")
     need("I help families sell estate homes, working alongside your attorney." in page, "probate line")
     estate = with_utm("/probate/", platform, "probate")
@@ -364,7 +376,7 @@ def validate(platform: dict, page: str) -> None:
         need(estate_q.get("utm_content") == platform["content"], "probate utm_content")
     else:
         need("utm_content" not in estate_q, "probate unexpected utm_content")
-    need(page.find('id="weekly-market"') < page.find('id="probate"') < page.find("<footer"), "probate card placement")
+    need(page.find('id="weekly-market"') < page.find('id="find-me"') < page.find('id="probate"') < page.find("<footer"), "probate card placement")
     need(page.count('loading="eager"') == 5, "eager images")
     need(page.count('class="play"') == 2, "play badges")
     need("What’s my home worth?" in page, "sticky bar")
