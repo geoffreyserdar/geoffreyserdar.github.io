@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relocating to the Twin Cities: Moving Guide | Geoffrey Serdar</title>
+<meta name="description" content="Moving to Minneapolis or Saint Paul for work? A calm guide to Twin Cities areas by commute, daily life and housing, from Geoffrey Serdar in Excelsior.">
+<link rel="canonical" href="https://geoffreyserdar.com/relocating-to-the-twin-cities/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script src="https://www.compass.com/cxlp/a.min.js" id="cxlp-ajs" data-client-id="dh30gl6zq3rg" async></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/house.css">
+<link rel="stylesheet" href="/assets/type.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17849235035"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-17849235035');
+  gtag('config', 'G-250YS9FRRM', {
+    content_group: 'relocation',
+    page_topic: 'relocating-to-the-twin-cities'
+  });
+</script>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--parchment);
+  color: var(--ink);
+}
+.wrap {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5) var(--space-8);
+}
+h1 {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: clamp(34px, 7.2vw, 58px);
+  line-height: 1.08;
+  letter-spacing: 0;
+  color: var(--ink-head);
+  margin: var(--space-3) 0 var(--space-4);
+}
+h2 {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: clamp(30px, 6vw, 40px);
+  line-height: 1.15;
+  letter-spacing: 0;
+  color: var(--ink-head);
+  margin: var(--space-8) 0 var(--space-4);
+}
+h3 {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: clamp(26px, 5vw, 32px);
+  line-height: 1.2;
+  margin: var(--space-6) 0 var(--space-3);
+  color: var(--ink-head);
+  scroll-margin-top: calc(80px + env(safe-area-inset-top));
+}
+.voice { margin: 0 0 var(--space-4); }
+.story p,
+.area p,
+.employer p,
+.share p,
+.more p {
+  margin: 0 0 var(--space-4);
+}
+.story a,
+.area a,
+.employer a,
+.faq a,
+.more a,
+.jumps a,
+.hero-links a {
+  color: var(--brass);
+}
+.hero-links { margin: 0 0 var(--space-5); }
+.shot { margin: var(--space-5) 0; }
+.shot img,
+.reloc-map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius);
+  background: var(--sand-deep);
+}
+.area {
+  border-top: 1px solid var(--line);
+  padding: var(--space-5) 0 var(--space-2);
+}
+.area:last-of-type { border-bottom: 1px solid var(--line); }
+.fact {
+  margin: 0 0 var(--space-3);
+}
+.fact strong {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+.place-links {
+  margin: 0 0 var(--space-4);
+}
+.jumps {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-4) 0 var(--space-5);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+.jumps a { text-decoration: none; }
+.reloc-map {
+  margin: var(--space-4) 0 var(--space-3);
+}
+.reloc-map-svg { border: 1px solid var(--line); }
+.reloc-pin { cursor: pointer; }
+.reloc-pin:hover .reloc-pin-dot,
+.reloc-pin:focus .reloc-pin-dot { fill: var(--ink-head); }
+.legend {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-5);
+  display: grid;
+  gap: var(--space-2);
+}
+.legend a {
+  color: var(--ink-head);
+  text-decoration: none;
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+}
+.legend .n {
+  flex: 0 0 auto;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--brass);
+}
+.employer {
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-2);
+}
+.employer:last-of-type { border-bottom: 1px solid var(--line); padding-bottom: var(--space-4); }
+.employer ul { margin: 0 0 var(--space-4); padding-left: 1.2em; }
+.employer li { margin: 0 0 var(--space-2); }
+form.lead h2 {
+  font-family: var(--font-head);
+  font-weight: 600;
+  line-height: 1.25;
+}
+a.submit-btn,
+a.submit-btn:hover { text-decoration: none; }
+form.lead a.submit-btn.secondary { margin-bottom: var(--space-4); }
+.share .submit-btn { margin-bottom: var(--space-4); }
+form.lead label {
+  display: block;
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+form.lead fieldset.choice {
+  border: 0;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+}
+form.lead fieldset.choice legend {
+  display: block;
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+form.lead label.choice-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.45;
+  color: var(--ink);
+}
+form.lead input[type="radio"] {
+  -webkit-appearance: auto;
+  appearance: auto;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  margin: 3px 0 0;
+  padding: 0;
+  display: inline-block;
+  flex: 0 0 auto;
+  accent-color: var(--brass);
+  background: var(--sand);
+}
+#talk {
+  scroll-margin-top: calc(80px + env(safe-area-inset-top));
+  scroll-margin-bottom: calc(88px + env(safe-area-inset-bottom));
+}
+#talkThanks { margin: var(--space-4) 0; }
+.faq details {
+  border-top: 1px solid var(--line);
+  padding: var(--space-4) 0;
+}
+.faq details:last-of-type { border-bottom: 1px solid var(--line); }
+.faq summary {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: clamp(22px, 4.5vw, 28px);
+  line-height: 1.25;
+  color: var(--ink-head);
+  cursor: pointer;
+}
+.faq details p { margin: var(--space-3) 0 0; }
+.share .note { color: var(--ink-soft); }
+.gs-top { display: none; }
+@media (max-width: 600px) {
+  .wrap { padding-top: var(--space-4); }
+  h1 { margin-top: var(--space-2); margin-bottom: var(--space-3); }
+}
+@media (max-width: 767.98px) {
+  body {
+    padding-top: calc(52px + env(safe-area-inset-top));
+    padding-bottom: calc(52px + env(safe-area-inset-bottom));
+  }
+  .gs-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9998;
+    box-sizing: content-box;
+    height: 52px;
+    padding: env(safe-area-inset-top) 12px 0;
+    background: var(--closer);
+    color: var(--sand);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .gs-top a { color: var(--sand); text-decoration: none; }
+  .gs-top .gs-mark {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    overflow: hidden;
+    border: 1.5px solid var(--brass-soft);
+    border-radius: 50%;
+  }
+  .gs-top .gs-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .gs-top .gs-line {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .gs-top .gs-line b { color: var(--brass-soft); }
+  nav.sv-bar {
+    display: flex;
+    align-items: center;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9999;
+    box-sizing: border-box;
+    height: calc(52px + env(safe-area-inset-bottom));
+    padding: 6px 12px env(safe-area-inset-bottom);
+    background: var(--parchment);
+    border-top: 1px solid var(--brass-soft);
+    gap: 8px;
+  }
+  nav.sv-bar a {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 0 8px;
+    box-sizing: border-box;
+    border-radius: var(--radius);
+    border: 1px solid var(--brass);
+    background: var(--parchment);
+    color: var(--brass);
+    font-family: var(--font-ui);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  nav.sv-bar a.sv-main {
+    background: var(--brass);
+    color: var(--parchment);
+    border-color: var(--brass);
+  }
+  nav.sv-bar.bay-hold,
+  nav.sv-bar.bay-inview {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+</style>
+<script src="/assets/phone-later.js"></script>
+<meta property="og:title" content="Relocating to the Twin Cities: Moving Guide">
+<meta property="og:description" content="Moving to Minneapolis or Saint Paul for work? A calm guide to Twin Cities areas by commute, daily life and housing, from Geoffrey Serdar in Excelsior.">
+<meta property="og:url" content="https://geoffreyserdar.com/relocating-to-the-twin-cities/">
+<meta property="og:image" content="https://geoffreyserdar.com/relocating-to-the-twin-cities/relocating-to-the-twin-cities-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The downtown Minneapolis skyline and a bridge over the Mississippi River on a clear day.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Geoffrey Serdar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Relocating to the Twin Cities: Moving Guide">
+<meta name="twitter:description" content="Moving to Minneapolis or Saint Paul for work? A calm guide to Twin Cities areas by commute, daily life and housing, from Geoffrey Serdar in Excelsior.">
+<meta name="twitter:image" content="https://geoffreyserdar.com/relocating-to-the-twin-cities/relocating-to-the-twin-cities-og.jpg">
+<meta name="twitter:image:alt" content="The downtown Minneapolis skyline and a bridge over the Mississippi River on a clear day.">
+<meta name="twitter:site" content="@GeoffreySerdar">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://geoffreyserdar.com/relocating-to-the-twin-cities/#webpage",
+      "name": "Relocating to the Twin Cities: Moving Guide",
+      "url": "https://geoffreyserdar.com/relocating-to-the-twin-cities/",
+      "description": "Moving to Minneapolis or Saint Paul for work? A calm guide to Twin Cities areas by commute, daily life and housing, from Geoffrey Serdar in Excelsior.",
+      "isPartOf": { "@type": "WebSite", "name": "Geoffrey Serdar", "url": "https://geoffreyserdar.com/" },
+      "about": [
+        { "@type": "City", "name": "Minneapolis" },
+        { "@type": "City", "name": "Saint Paul" },
+        { "@type": "AdministrativeArea", "name": "Twin Cities" }
+      ],
+      "author": { "@id": "https://geoffreyserdar.com/#agent" },
+      "breadcrumb": { "@id": "https://geoffreyserdar.com/relocating-to-the-twin-cities/#breadcrumb" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://geoffreyserdar.com/relocating-to-the-twin-cities/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://geoffreyserdar.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Relocating to the Twin Cities", "item": "https://geoffreyserdar.com/relocating-to-the-twin-cities/" }
+      ]
+    },
+    {
+      "@type": ["Person", "RealEstateAgent"],
+      "@id": "https://geoffreyserdar.com/#agent",
+      "name": "Geoffrey Serdar",
+      "worksFor": { "@type": "Organization", "name": "Serdar+Partners at Compass", "url": "https://geoffreyserdar.com/" },
+      "url": "https://geoffreyserdar.com/",
+      "telephone": "+19522583100",
+      "areaServed": ["Minneapolis", "Saint Paul", "Twin Cities"],
+      "sameAs": [
+        "https://maps.google.com/maps?cid=10860202133812577051",
+        "https://www.compass.com/agents/geoffrey-serdar/",
+        "https://x.com/GeoffreySerdar"
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json" id="faq-ld">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Where should I live if I'm moving to the Twin Cities for a job?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start with the office. Look at where you'll report, how many days a week you'll be there, and what you want close to home. Then compare a few areas by the drive, the daily feel and the kind of housing. I'm glad to talk it through with you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long are commutes in the Twin Cities?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on where you live and where you work. The drive times on this page are approximate, measured from the center of each town in light traffic, and rush hour usually adds time. Driving a route at your real commute hour tells you the most."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are winters like in Minneapolis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cold and snowy. The Twin Cities average about 51 inches of snow a year. The skyways downtown, plowed main roads and a good winter coat make it manageable, and a lot of people get outside for skiing, skating and ice fishing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the City of Minnetonka the same as Lake Minnetonka?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The City of Minnetonka is a large west-metro suburb, and Lake Minnetonka is the lake and the towns around it. Here's how the maps differ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I buy a home before I move here?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Some buyers come for a visit of showings, some start with video walkthroughs, and some rent first. We'll pick the approach that fits your start date."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long do I have to get a Minnesota driver's license?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "New residents have 60 days to get a Minnesota driver's license and 60 days to register a vehicle."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can my company or relocation coordinator contact you for me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. HR teams and relocation coordinators can share this page, use the form on this page and choose \"I'm referring an employee,\" or call or text 952-258-3100."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you help people moving out of Minnesota?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. If you're heading from Minnesota to Florida, start with my Minnesota to Florida page."
+      }
+    }
+  ]
+}
+</script>
+<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zxjq0i3bym");</script>
+</head>
+<body>
+<div class="gs-top" id="gsTop" role="navigation" aria-label="Site top bar">
+  <a class="gs-mark" href="/" aria-label="Geoffrey Serdar home"><img src="/img/geoffrey-face-120c.jpg" alt="Geoffrey Serdar" width="40" height="40"></a>
+  <a class="gs-line" id="gsTopLine" href="tel:+19522583100">Questions? <b>Call or text me</b></a>
+</div>
+
+<main class="wrap">
+  <p class="eyebrow">Geoffrey Serdar, Minnesota realtor</p>
+  <h1>Relocating to the Twin Cities</h1>
+  <div class="story">
+    <p>If you're moving to Minneapolis or Saint Paul for work, the first question is usually where to live. The Twin Cities are two downtowns with a ring of suburbs and small towns around them, and each part has its own pace, its own roads and its own kind of housing.</p>
+    <p>I'm Geoffrey Serdar with Serdar+Partners at Compass. I grew up in Minneapolis, I live in Excelsior now, and I've spent 15+ years helping 370+ families buy and sell across the metro. This page walks through the main areas by commute, daily life and housing, and then looks at where people tend to start when they work at some of the region's big employers.</p>
+    <p class="hero-links"><a href="tel:+19522583100">Call or text me at 952-258-3100</a> · <a href="sms:+19522583100">Text me</a></p>
+  </div>
+  <figure class="shot">
+    <img src="img/hero-minneapolis-skyline-800.webp" srcset="img/hero-minneapolis-skyline-800.webp 800w, img/hero-minneapolis-skyline-1200.webp 1200w, img/hero-minneapolis-skyline-1600.webp 1600w" sizes="(min-width: 860px) 776px, 100vw" width="1600" height="1066" alt="The downtown Minneapolis skyline and a bridge over the Mississippi River on a clear day." fetchpriority="high">
+  </figure>
+
+  <section class="story" id="drive">
+    <h2>Start with the drive to work</h2>
+    <p>Most people I talk with who are new here begin with the office. Once you know where you'll report, and how many days a week you'll be there, the map gets much smaller.</p>
+    <p>A few things help before you pick an area:</p>
+    <ul>
+      <li><strong>Confirm the building.</strong> Some companies have more than one campus, and a mailing address can name a different city than the one the building sits in.</li>
+      <li><strong>Ask about office days.</strong> Two days a week on site feels different from five.</li>
+      <li><strong>Drive it at the hour you'd really drive it.</strong> The times on this page are approximate and assume light traffic, so a weekday rush hour will usually run longer.</li>
+    </ul>
+    <p>The Twin Cities are built around a few main roads. I-394 runs west from downtown Minneapolis toward Wayzata. I-494 loops around the west and south suburbs. Highway 169 runs north and south through the west metro, Highway 212 heads southwest into Carver County, and I-94 ties Minneapolis to Saint Paul and runs east toward 3M.</p>
+    <p>One change to know about: the METRO Green Line Extension, the Southwest light rail, is scheduled to start running on June 12, 2027. It will add 14.5 miles between Eden Prairie and downtown Minneapolis, running through Minnetonka, Hopkins and St. Louis Park.</p>
+  </section>
+
+  <section id="areas">
+    <h2>The areas, compared</h2>
+
+    <article class="area" id="minneapolis-area">
+      <h3>Minneapolis</h3>
+      <figure class="shot">
+        <img src="img/minneapolis-lake-of-the-isles-800.webp" srcset="img/minneapolis-lake-of-the-isles-800.webp 800w, img/minneapolis-lake-of-the-isles-1200.webp 1200w, img/minneapolis-lake-of-the-isles-1600.webp 1600w" sizes="(min-width: 860px) 776px, 100vw" width="1600" height="914" loading="lazy" decoding="async" alt="The Minneapolis skyline and fall trees reflected in Lake of the Isles.">
+      </figure>
+      <p class="fact"><strong>Commute.</strong> Downtown is home to Target's headquarters, and U.S. Bancorp and Ameriprise are downtown too. General Mills in Golden Valley is about 13 minutes away by car in light traffic, and Best Buy in Richfield about 16 (both approximate).</p>
+      <p class="fact"><strong>Daily life.</strong> The Chain of Lakes sits inside the city, and the Grand Rounds scenic byway circles almost all of Minneapolis on 51 miles of parkway and trails. Downtown has the skyway system, more than 10 miles of enclosed walkways linking around 80 blocks, which matters in January. Northeast has its own small-town feel along the river.</p>
+      <p class="fact"><strong>Housing.</strong> Brick fourplexes, condos, lofts in converted warehouses and a lot of older houses. Many homes are close to a century old, so the inspection matters.</p>
+      <p class="place-links"><a href="/minneapolis/">Minneapolis</a> · <a href="/windom-park-northeast-minneapolis/">Northeast Minneapolis: Windom Park</a> · <a href="/st-anthony-west-northeast-minneapolis/">St. Anthony West</a> · <a href="/whittier-minneapolis/">Whittier</a></p>
+    </article>
+
+    <article class="area" id="saint-paul-area">
+      <h3>Saint Paul</h3>
+      <figure class="shot">
+        <img src="img/saint-paul-riverfront-800.webp" srcset="img/saint-paul-riverfront-800.webp 800w, img/saint-paul-riverfront-1200.webp 1200w, img/saint-paul-riverfront-1600.webp 1600w" sizes="(min-width: 860px) 776px, 100vw" width="1600" height="940" loading="lazy" decoding="async" alt="Downtown Saint Paul buildings along the Mississippi River.">
+      </figure>
+      <p class="fact"><strong>Commute.</strong> Downtown Saint Paul is about 17 minutes from Target in light traffic and about 12 minutes from 3M in Maplewood (approximate). Ecolab's headquarters is in Saint Paul.</p>
+      <p class="fact"><strong>Daily life.</strong> Summit Avenue, Cathedral Hill and the river bluffs give the city an older, quieter feel than its twin. Grand Avenue and Selby Avenue carry much of the everyday shopping and eating.</p>
+      <p class="fact"><strong>Housing.</strong> Victorian and early-1900s homes on the hill neighborhoods, bungalows and Tudors in Mac-Groveland and Highland Park, and newer pockets along the east side.</p>
+      <p class="place-links"><a href="/saintpaul/">Saint Paul</a> · <a href="/battle-creek-saint-paul/">Battle Creek walking tour</a></p>
+    </article>
+
+    <article class="area" id="west-metro">
+      <h3>The west metro: Minnetonka, Hopkins, St. Louis Park, Golden Valley, Plymouth</h3>
+      <p class="fact"><strong>Commute.</strong> This is where several big campuses sit close together. Cargill's headquarters is on McGinty Road, General Mills is in Golden Valley, and UnitedHealth Group is on the Optum campus in Eden Prairie just south. From the center of Minnetonka, Cargill is about 8 minutes and UnitedHealth Group about 12, in light traffic (approximate).</p>
+      <p class="fact"><strong>Daily life.</strong> Established suburbs with parks, lakes and shopping centers like Ridgedale. Hopkins has a compact Mainstreet. St. Louis Park and Golden Valley sit right against Minneapolis.</p>
+      <p class="fact"><strong>Housing.</strong> Mid-century ramblers and split-levels, updated colonials, townhomes and condos, with newer building in parts of Plymouth.</p>
+      <p class="place-links"><a href="/minnetonka/">Minnetonka</a> · <a href="/topics/minnetonka-city-vs-lake-minnetonka/">City of Minnetonka vs. Lake Minnetonka</a></p>
+    </article>
+
+    <article class="area" id="eden-prairie-edina">
+      <h3>Eden Prairie and Edina</h3>
+      <p class="fact"><strong>Commute.</strong> UnitedHealth Group's headquarters is in Eden Prairie, and C.H. Robinson is there too. From the center of Eden Prairie the Optum campus is about 9 minutes; from Edina it's about 8 (approximate). Best Buy in Richfield is about 7 minutes from Edina.</p>
+      <p class="fact"><strong>Daily life.</strong> Eden Prairie has lakes, trails and the Minnesota River valley along its south edge. Edina sits just southwest of Minneapolis and its lakes.</p>
+      <p class="fact"><strong>Housing.</strong> Eden Prairie mixes subdivisions, townhome communities and homes near its lakes. Edina has older neighborhoods near Minneapolis and larger homes farther south.</p>
+    </article>
+
+    <article class="area" id="lake-towns">
+      <h3>Lake Minnetonka towns: Wayzata, Excelsior, Orono, Mound and neighbors</h3>
+      <figure class="shot">
+        <img src="img/lake-minnetonka-big-island-800.webp" srcset="img/lake-minnetonka-big-island-800.webp 800w, img/lake-minnetonka-big-island-1200.webp 1200w, img/lake-minnetonka-big-island-1600.webp 1600w" sizes="(min-width: 860px) 776px, 100vw" width="1600" height="426" loading="lazy" decoding="async" alt="Aerial view of Big Island and the wooded shoreline of Lake Minnetonka.">
+      </figure>
+      <p class="fact"><strong>Commute.</strong> Wayzata is about 8 minutes from Cargill and about 18 from downtown Minneapolis in light traffic. Excelsior is about 17 minutes from Cargill and from UnitedHealth Group, and about 27 from downtown Minneapolis (all approximate).</p>
+      <p class="fact"><strong>Daily life.</strong> Small downtowns on the water. Wayzata's Lake Street faces the bay, with the Panoway boardwalk along the shore. Excelsior's Water Street runs down to The Commons, a public park on the lake. I live in Excelsior, so this is the part of the map I know from daily walks.</p>
+      <p class="fact"><strong>Housing.</strong> Older cottages and lake homes near the water, neighborhoods a few blocks inland, and larger lots farther out toward Orono and Mound.</p>
+      <p class="place-links"><a href="/wayzata/">Wayzata</a> · <a href="/excelsior/">Excelsior</a> · <a href="/orono/">Orono</a> · <a href="/mound/">Mound</a> · <a href="/lake-minnetonka-homes/">Lake Minnetonka homes</a></p>
+    </article>
+
+    <article class="area" id="carver-county">
+      <h3>Carver County: Chanhassen, Victoria, Chaska, Waconia, Watertown</h3>
+      <figure class="shot">
+        <img src="img/carver-county-chaska-downtown-800.webp" srcset="img/carver-county-chaska-downtown-800.webp 800w, img/carver-county-chaska-downtown-1200.webp 1200w, img/carver-county-chaska-downtown-1600.webp 1600w" sizes="(min-width: 860px) 776px, 100vw" width="1600" height="716" loading="lazy" decoding="async" alt="Brick and stone buildings along the main street of downtown Chaska.">
+      </figure>
+      <p class="fact"><strong>Commute.</strong> These towns sit south and west of the lake. Chanhassen is about 12 minutes from UnitedHealth Group and about 19 from Cargill in light traffic. Victoria is about 22 and 25, Chaska about 21 and 29, and Waconia about 33 and 36 (all approximate). Highway 212 and Highway 5 carry most of the drive.</p>
+      <p class="fact"><strong>Daily life.</strong> More open land, lakes and trails. The Minnesota Landscape Arboretum sits on Highway 5 between Chanhassen and Victoria. Chaska has a brick downtown on the river bluff and the Jonathan trails. Waconia is built around its lake and Main Street. Watertown is a small town on the Crow River with the Luce Line trail running through it.</p>
+      <p class="fact"><strong>Housing.</strong> Newer subdivisions and townhomes in Chanhassen and Victoria, older homes near Chaska's downtown, and small-town streets and acreage farther west.</p>
+      <p class="place-links"><a href="/chanhassen/">Chanhassen</a> · <a href="/victoria/">Victoria</a> · <a href="/chaska/">Chaska</a> · <a href="/waconia/">Waconia</a> · <a href="/watertown/">Watertown</a></p>
+    </article>
+
+    <article class="area" id="north-east">
+      <h3>North and east: Maple Grove, Fridley, the north metro, Maplewood and Woodbury</h3>
+      <p class="fact"><strong>Commute.</strong> If your office is north or east, living on that side can mean a shorter drive. Medtronic's operational headquarters is in Fridley, about 6 minutes from the center of Fridley and about 11 from Northeast Minneapolis in light traffic. 3M is in Maplewood, about 9 minutes from Woodbury (approximate).</p>
+      <p class="fact"><strong>Daily life.</strong> Maple Grove has newer shopping and neighborhoods around Arbor Lakes. The east metro has Woodbury's newer areas and the older streets of Maplewood and the Saint Paul neighborhoods nearby.</p>
+      <p class="fact"><strong>Housing.</strong> Newer construction is common in Maple Grove and Woodbury, with older homes closer to the two downtowns.</p>
+    </article>
+  </section>
+
+  <section id="employers">
+    <h2>Where to live if you work at…</h2>
+    <div class="reloc-map">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" class="reloc-map-svg" role="img" aria-labelledby="reloc-map-title reloc-map-desc">
+  <title id="reloc-map-title">Locator map of seven Twin Cities employers</title>
+  <desc id="reloc-map-desc">Numbered markers for Cargill, UnitedHealth Group, General Mills, Medtronic, Target, 3M and Best Buy, shown against Minneapolis, Saint Paul and Lake Minnetonka. Tap a marker to jump to that employer.</desc>
+  <rect width="100%" height="100%" fill="#EFE8D8"/>
+  <path class="reloc-city" fill="#E4DCCB" stroke="#C9BFA9" stroke-width="1.2" d="M471.8,382.2 L472.0,405.0 L483.1,405.2 L483.1,427.4 L555.1,427.5 L553.0,416.6 L577.1,417.8 L574.4,420.8 L587.8,417.8 L590.4,421.0 L594.0,419.4 L595.1,423.4 L600.7,423.3 L598.6,419.0 L604.3,418.8 L604.3,404.9 L619.3,405.0 L611.7,396.9 L611.6,344.3 L609.5,336.3 L604.1,331.2 L604.2,249.6 L593.3,249.7 L593.1,238.5 L583.3,238.7 L583.2,204.1 L521.7,204.5 L524.4,191.9 L523.6,180.3 L482.4,180.2 L482.5,194.3 L478.3,194.1 L478.3,197.1 L482.5,197.2 L483.1,202.1 L483.4,294.3 L472.3,294.4 L471.8,382.2 Z"/>
+  <path class="reloc-city" fill="#E4DCCB" stroke="#C9BFA9" stroke-width="1.2" d="M604.1,331.2 L609.5,336.3 L611.6,344.3 L612.0,398.3 L621.9,407.4 L625.6,420.4 L637.8,422.7 L635.9,430.7 L637.8,432.3 L663.4,423.5 L681.5,403.9 L690.7,382.7 L725.9,383.0 L726.0,377.3 L731.5,377.4 L731.5,382.9 L775.0,383.2 L785.6,406.9 L793.5,415.9 L809.7,427.4 L825.9,427.4 L825.1,271.5 L659.9,271.7 L659.9,277.2 L648.6,277.4 L648.5,294.1 L626.5,294.2 L626.5,277.5 L604.3,277.5 L604.1,331.2 Z"/>
+  <path class="reloc-river" fill="none" stroke="#A9C7D2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M154.8,508.8 L220.2,502.6 L285.6,493.4 L340.1,487.2 L394.6,481.0 L449.1,471.8 L503.6,462.5 L558.1,450.2 L601.7,437.9 L628.9,428.6 L638.8,419.4"/>
+  <path class="reloc-river" fill="none" stroke="#A9C7D2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M522.1,35.7 L527.6,174.4 L534.1,225.2 L540.7,265.3 L552.7,285.3 L569.0,299.2 L588.6,311.5 L606.1,333.1 L614.8,363.9 L623.5,391.7 L638.8,419.4 L658.4,400.9 L686.7,376.3 L712.9,354.7 L736.9,343.9 L769.6,348.5 L806.6,360.8 L852.4,376.3"/>
+  <path class="reloc-lake" fill="#A9C7D2" stroke="#6E93A1" stroke-width="1.4" d="M85.1,384.8 L93.1,388.4 L96.2,387.5 L95.1,384.4 L104.1,383.5 L98.2,386.2 L98.8,391.9 L92.7,397.4 L92.6,402.9 L96.7,405.4 L97.7,411.5 L103.7,419.3 L112.4,419.8 L111.2,422.8 L112.7,425.2 L116.1,423.7 L125.7,428.8 L133.8,436.5 L136.8,433.8 L137.1,427.8 L133.1,422.3 L135.3,419.7 L134.0,419.1 L136.3,411.1 L145.3,405.4 L144.6,396.3 L149.0,403.5 L174.1,398.6 L179.1,388.0 L177.8,381.4 L181.4,385.7 L188.5,382.2 L188.7,379.2 L182.6,372.1 L184.0,369.4 L192.4,371.8 L189.8,371.7 L187.9,376.5 L185.8,374.1 L188.7,378.5 L190.3,375.1 L190.4,378.0 L193.7,376.8 L192.0,373.8 L196.4,374.6 L196.7,385.9 L205.6,391.1 L193.9,394.8 L188.9,389.0 L187.0,395.9 L188.8,402.8 L186.9,404.3 L193.1,403.3 L199.5,408.9 L209.2,399.3 L213.2,400.6 L216.5,407.5 L219.8,407.9 L221.3,404.5 L221.3,407.5 L230.7,407.7 L232.8,405.6 L230.7,403.8 L233.1,405.0 L236.0,399.9 L234.9,397.3 L224.7,396.3 L222.8,398.8 L224.6,400.3 L221.2,404.3 L218.7,396.9 L231.2,384.6 L234.4,377.8 L233.2,373.7 L238.7,371.4 L242.0,366.4 L248.5,369.8 L253.7,366.6 L250.7,372.0 L244.2,376.4 L251.7,376.3 L248.6,379.1 L258.2,380.9 L252.4,373.5 L258.3,369.7 L255.2,363.8 L256.3,357.9 L254.5,356.7 L252.5,361.3 L251.4,357.9 L253.1,345.1 L261.6,347.1 L264.2,344.3 L259.1,336.3 L258.8,332.9 L263.1,327.8 L260.4,324.4 L266.4,326.6 L270.0,322.3 L269.1,326.9 L272.4,329.9 L268.8,333.8 L274.3,330.3 L277.9,333.2 L283.0,332.6 L286.0,336.6 L290.3,335.5 L292.4,339.0 L300.8,328.5 L296.5,323.4 L289.5,324.0 L285.6,327.7 L287.1,335.0 L284.0,325.5 L288.7,317.9 L286.4,313.3 L277.3,312.2 L268.8,305.9 L263.3,308.1 L252.0,326.7 L246.6,316.7 L230.3,312.6 L229.1,310.0 L221.7,313.6 L222.0,321.6 L223.3,320.6 L220.4,327.1 L223.3,336.7 L218.7,331.7 L218.2,326.6 L211.9,326.5 L205.4,331.6 L202.3,341.1 L196.7,344.5 L198.9,339.9 L194.4,340.2 L193.5,334.3 L187.8,329.1 L179.2,329.3 L175.6,326.5 L176.5,322.5 L174.2,320.5 L181.2,324.9 L183.8,322.2 L174.6,313.8 L163.3,313.4 L166.6,305.5 L157.9,297.9 L151.8,304.8 L156.4,313.0 L163.1,313.6 L160.6,316.5 L164.4,320.2 L164.4,329.5 L152.6,312.8 L148.1,313.2 L144.1,304.8 L141.2,306.0 L140.9,310.1 L147.1,314.2 L145.7,318.0 L151.8,323.0 L150.1,327.3 L151.4,333.7 L158.9,336.2 L157.0,340.4 L158.8,347.1 L152.6,344.0 L147.0,349.9 L146.2,347.8 L150.1,341.1 L148.8,337.3 L144.7,337.9 L134.9,331.2 L129.2,333.6 L129.7,329.7 L126.7,327.0 L113.6,323.0 L107.5,316.1 L106.4,317.4 L108.4,316.9 L113.8,325.7 L108.5,330.1 L111.8,338.2 L108.9,337.6 L117.4,340.3 L115.3,338.7 L116.7,334.7 L124.5,338.1 L127.5,336.1 L126.1,340.5 L133.9,350.5 L131.7,351.4 L125.3,344.8 L121.4,346.6 L113.6,343.9 L110.1,340.4 L105.9,342.6 L107.6,345.2 L106.1,347.6 L115.2,350.2 L113.5,351.6 L115.7,353.7 L125.9,350.6 L126.6,355.1 L147.6,356.6 L154.7,349.8 L153.5,348.1 L158.8,347.3 L166.2,354.2 L184.1,343.8 L190.0,350.0 L198.1,345.9 L203.2,353.8 L199.5,358.6 L199.8,365.1 L193.9,354.3 L185.7,352.2 L176.2,354.2 L174.7,356.3 L176.4,362.0 L182.2,364.5 L181.8,367.9 L179.7,367.6 L183.6,369.1 L182.2,371.9 L179.1,371.8 L181.2,369.9 L177.1,367.2 L175.9,370.5 L178.5,371.5 L168.5,369.7 L162.8,361.4 L164.3,363.0 L156.8,367.5 L160.7,372.5 L160.0,375.5 L161.7,376.0 L161.3,372.2 L162.9,373.3 L166.8,380.4 L160.4,382.0 L152.2,371.0 L154.9,366.7 L152.4,360.7 L145.0,360.2 L139.2,363.5 L139.7,359.8 L132.1,360.2 L130.7,362.9 L123.8,358.9 L121.4,361.1 L122.5,366.0 L118.4,366.0 L120.1,368.8 L106.9,365.5 L99.2,370.1 L99.3,378.5 L91.1,379.4 L85.1,384.8 Z M108.7,388.7 L112.3,385.5 L111.2,381.7 L119.9,378.1 L120.0,369.3 L126.3,369.4 L122.7,367.9 L124.2,363.8 L135.0,363.4 L130.6,367.1 L132.6,370.8 L141.3,367.2 L143.3,363.4 L139.7,373.8 L132.0,384.5 L124.0,384.2 L118.3,387.8 L117.5,390.3 L121.0,392.4 L119.9,396.1 L116.7,391.0 L108.7,388.7 Z M116.5,412.0 L120.2,407.9 L125.7,412.4 L122.0,413.5 L122.3,416.5 L120.2,415.2 L120.7,412.2 L116.5,412.0 Z M119.5,401.0 L120.1,396.5 L128.1,392.9 L128.8,394.7 L129.0,391.4 L135.2,395.3 L133.2,396.6 L136.9,394.8 L134.6,399.4 L132.7,398.7 L134.3,396.9 L130.8,398.3 L133.2,403.0 L125.1,405.2 L119.5,401.0 Z M155.9,329.8 L161.5,332.3 L164.4,329.8 L170.9,330.7 L175.3,326.8 L178.8,329.4 L174.4,331.6 L173.7,341.5 L169.4,339.1 L168.3,332.6 L159.2,336.2 L159.6,333.3 L155.9,329.8 Z M198.6,373.9 L199.6,368.0 L203.6,367.4 L210.2,375.3 L202.1,377.0 L202.2,374.1 L198.6,373.9 Z M207.3,369.5 L207.7,364.8 L220.3,362.4 L222.8,358.1 L229.2,362.1 L226.2,367.4 L223.6,363.5 L218.6,364.9 L217.3,370.5 L220.0,374.8 L218.0,376.9 L214.7,371.8 L208.9,372.5 L207.3,369.5 Z"/>
+  <text class="reloc-water-lbl" fill="#2C2924" font-family="Cormorant Garamond, Georgia, serif" font-size="28" font-style="italic" font-weight="600" x="203.8" y="462.5" text-anchor="middle">Lake Minnetonka</text>
+  <text class="reloc-city-lbl" fill="#1F201C" font-family="Cormorant Garamond, Georgia, serif" font-size="34" font-weight="600" x="538.5" y="240.7" text-anchor="middle">Minneapolis</text>
+  <text class="reloc-city-lbl" fill="#1F201C" font-family="Cormorant Garamond, Georgia, serif" font-size="34" font-weight="600" x="745.6" y="293.0" text-anchor="middle">Saint Paul</text>
+  <a href="#cargill" class="reloc-pin" aria-label="Cargill, jump to where to live">
+    <circle class="reloc-pin-hit" fill="transparent" cx="311.0" cy="332.8" r="32"/>
+    <circle class="reloc-pin-dot" fill="#6E5228" stroke="#FAF7EF" stroke-width="2.5" cx="311.0" cy="332.8" r="17"/>
+    <text class="reloc-num" fill="#FAF7EF" font-family="Montserrat, Inter, Arial, sans-serif" font-size="18" font-weight="700" x="311.0" y="339.5" text-anchor="middle">1</text>
+  </a>
+  <a href="#unitedhealth-group" class="reloc-pin" aria-label="UnitedHealth Group / Optum, jump to where to live">
+    <circle class="reloc-pin-hit" fill="transparent" cx="377.2" cy="428.5" r="32"/>
+    <circle class="reloc-pin-dot" fill="#6E5228" stroke="#FAF7EF" stroke-width="2.5" cx="377.2" cy="428.5" r="17"/>
+    <text class="reloc-num" fill="#FAF7EF" font-family="Montserrat, Inter, Arial, sans-serif" font-size="18" font-weight="700" x="377.2" y="435.2" text-anchor="middle">2</text>
+  </a>
+  <a href="#general-mills" class="reloc-pin" aria-label="General Mills, jump to where to live">
+    <circle class="reloc-pin-hit" fill="transparent" cx="405.1" cy="287.5" r="32"/>
+    <circle class="reloc-pin-dot" fill="#6E5228" stroke="#FAF7EF" stroke-width="2.5" cx="405.1" cy="287.5" r="17"/>
+    <text class="reloc-num" fill="#FAF7EF" font-family="Montserrat, Inter, Arial, sans-serif" font-size="18" font-weight="700" x="405.1" y="294.2" text-anchor="middle">3</text>
+  </a>
+  <a href="#medtronic" class="reloc-pin" aria-label="Medtronic, jump to where to live">
+    <circle class="reloc-pin-hit" fill="transparent" cx="556.6" cy="152.0" r="32"/>
+    <circle class="reloc-pin-dot" fill="#6E5228" stroke="#FAF7EF" stroke-width="2.5" cx="556.6" cy="152.0" r="17"/>
+    <text class="reloc-num" fill="#FAF7EF" font-family="Montserrat, Inter, Arial, sans-serif" font-size="18" font-weight="700" x="556.6" y="158.7" text-anchor="middle">4</text>
+  </a>
+  <a href="#target" class="reloc-pin" aria-label="Target, jump to where to live">
+    <circle class="reloc-pin-hit" fill="transparent" cx="530.0" cy="299.5" r="32"/>
+    <circle class="reloc-pin-dot" fill="#6E5228" stroke="#FAF7EF" stroke-width="2.5" cx="530.0" cy="299.5" r="17"/>
+    <text class="reloc-num" fill="#FAF7EF" font-family="Montserrat, Inter, Arial, sans-serif" font-size="18" font-weight="700" x="530.0" y="306.2" text-anchor="middle">5</text>
+  </a>
+  <a href="#3m" class="reloc-pin" aria-label="3M, jump to where to live">
+    <circle class="reloc-pin-hit" fill="transparent" cx="831.0" cy="336.0" r="32"/>
+    <circle class="reloc-pin-dot" fill="#6E5228" stroke="#FAF7EF" stroke-width="2.5" cx="831.0" cy="336.0" r="17"/>
+    <text class="reloc-num" fill="#FAF7EF" font-family="Montserrat, Inter, Arial, sans-serif" font-size="18" font-weight="700" x="831.0" y="342.7" text-anchor="middle">6</text>
+  </a>
+  <a href="#best-buy" class="reloc-pin" aria-label="Best Buy, jump to where to live">
+    <circle class="reloc-pin-hit" fill="transparent" cx="496.4" cy="468.7" r="32"/>
+    <circle class="reloc-pin-dot" fill="#6E5228" stroke="#FAF7EF" stroke-width="2.5" cx="496.4" cy="468.7" r="17"/>
+    <text class="reloc-num" fill="#FAF7EF" font-family="Montserrat, Inter, Arial, sans-serif" font-size="18" font-weight="700" x="496.4" y="475.4" text-anchor="middle">7</text>
+  </a>
+</svg>
+    </div>
+    <ol class="legend">
+      <li><a href="#cargill"><span class="n">1</span> Cargill</a></li>
+      <li><a href="#unitedhealth-group"><span class="n">2</span> UnitedHealth Group and Optum</a></li>
+      <li><a href="#general-mills"><span class="n">3</span> General Mills</a></li>
+      <li><a href="#medtronic"><span class="n">4</span> Medtronic</a></li>
+      <li><a href="#target"><span class="n">5</span> Target</a></li>
+      <li><a href="#3m"><span class="n">6</span> 3M</a></li>
+      <li><a href="#best-buy"><span class="n">7</span> Best Buy</a></li>
+    </ol>
+    <p>Every company has its own office schedule, and some have more than one site. Treat these as starting points, and tell me which building you'll be in.</p>
+    <article class="employer">
+      <h3 id="cargill">Cargill</h3>
+      <p>Cargill's global headquarters, called the Office Center, is at 15407 McGinty Road West. It carries a Wayzata mailing address and sits near the Wayzata and Minnetonka line.</p>
+      <p>Nearby starting points, with approximate drive times in light traffic from the center of each town: Wayzata about 8 minutes, Minnetonka about 8, Hopkins about 12, Plymouth about 13, Medina about 16, Excelsior and Eden Prairie about 17, and Orono about 20.</p>
+      <p class="place-links"><a href="/wayzata/">Wayzata</a> · <a href="/minnetonka/">Minnetonka</a> · <a href="/excelsior/">Excelsior</a></p>
+    </article>
+
+    <article class="employer">
+      <h3 id="unitedhealth-group">UnitedHealth Group and Optum</h3>
+      <p>UnitedHealth Group moved its headquarters from Minnetonka to the Optum campus in Eden Prairie in 2024. Its headquarters address is 1 Health Drive, Eden Prairie, and Optum lists 11000 Optum Circle, Eden Prairie. UnitedHealthcare also has offices in the Minnetonka and Hopkins area, so check which building is yours.</p>
+      <p>Approximate drive times in light traffic: Hopkins and Edina about 8 minutes, Eden Prairie about 9, Minnetonka and Chanhassen about 12, St. Louis Park about 13, Excelsior, Wayzata and Plymouth about 17.</p>
+      <p class="place-links"><a href="/minnetonka/">Minnetonka</a> · <a href="/chanhassen/">Chanhassen</a> · <a href="/excelsior/">Excelsior</a></p>
+    </article>
+
+    <article class="employer">
+      <h3 id="general-mills">General Mills</h3>
+      <p>General Mills' worldwide headquarters is at Number One General Mills Boulevard in Golden Valley. The company lists the mailing city as Minneapolis, ZIP 55426.</p>
+      <p>Approximate drive times in light traffic: Golden Valley about 2 minutes, Plymouth, Hopkins and St. Louis Park about 9 to 10, Wayzata about 12, Minneapolis and Edina about 13, Minnetonka about 14.</p>
+      <p class="place-links"><a href="/minneapolis/">Minneapolis</a> · <a href="/wayzata/">Wayzata</a> · <a href="/minnetonka/">Minnetonka</a></p>
+    </article>
+
+    <article class="employer">
+      <h3 id="medtronic">Medtronic</h3>
+      <p>Medtronic's operational headquarters is at 710 Medtronic Parkway, in Fridley, north of Minneapolis. Medtronic's own site lists the mailing city as Minneapolis, ZIP 55432.</p>
+      <p>Approximate drive times in light traffic: Fridley about 6 minutes, Northeast Minneapolis and Arden Hills about 11, Shoreview about 14, Maple Grove about 17, downtown Minneapolis about 18.</p>
+      <p class="place-links"><a href="/windom-park-northeast-minneapolis/">Northeast Minneapolis: Windom Park</a></p>
+    </article>
+
+    <article class="employer">
+      <h3 id="target">Target</h3>
+      <p>Target's headquarters is at 1000 Nicollet Mall in downtown Minneapolis.</p>
+      <p>Approximate drive times in light traffic: downtown Minneapolis about 3 minutes, Uptown about 8, Northeast Minneapolis, St. Louis Park and Golden Valley about 11, Edina about 14, Richfield about 15, downtown Saint Paul about 17, Wayzata about 18.</p>
+      <p class="place-links"><a href="/minneapolis/">Minneapolis</a> · <a href="/saintpaul/">Saint Paul</a></p>
+    </article>
+
+    <article class="employer">
+      <h3 id="3m">3M</h3>
+      <p>3M's headquarters is 3M Center in Maplewood, just east of Saint Paul. Its mailing address uses Saint Paul.</p>
+      <p>Approximate drive times in light traffic: Woodbury about 9 minutes, downtown Saint Paul about 12, Maplewood about 16 (from the center of Maplewood, which is north of the campus), Shoreview about 24, Eagan about 25.</p>
+      <p class="place-links"><a href="/saintpaul/">Saint Paul</a></p>
+    </article>
+
+    <article class="employer">
+      <h3 id="best-buy">Best Buy</h3>
+      <p>Best Buy's headquarters is at 7601 Penn Avenue South in Richfield, between Minneapolis and the airport.</p>
+      <p>Approximate drive times in light traffic: Richfield about 6 minutes, Edina about 7, Bloomington about 8, Eden Prairie about 13, St. Louis Park about 15, Minneapolis and Uptown about 16, Chanhassen about 16.</p>
+      <p class="place-links"><a href="/minneapolis/">Minneapolis</a> · <a href="/chanhassen/">Chanhassen</a></p>
+    </article>
+
+    <article class="employer">
+      <h3>Other large employers</h3>
+      <p>A few more large employers have offices here too.</p>
+      <ul>
+        <li><strong>U.S. Bancorp</strong>, 200 South Sixth Street, downtown Minneapolis.</li>
+        <li><strong>Ameriprise Financial</strong>, downtown Minneapolis.</li>
+        <li><strong>Ecolab</strong>, 1 Ecolab Place, Saint Paul.</li>
+        <li><strong>C.H. Robinson</strong>, 14701 Charlson Road, Eden Prairie.</li>
+        <li><strong>Polaris</strong>, 2100 Highway 55, Medina.</li>
+        <li><strong>Boston Scientific</strong>, Maple Grove campus.</li>
+      </ul>
+      <p>If your company isn't here, send me the office address and I'll help you think through the drive.</p>
+    </article>
+  </section>
+
+  <section class="story" id="winter">
+    <h2>Winter, honestly</h2>
+    <figure class="shot">
+      <img src="img/winter-lake-of-the-isles-ski-800.webp" srcset="img/winter-lake-of-the-isles-ski-800.webp 800w, img/winter-lake-of-the-isles-ski-1200.webp 1200w, img/winter-lake-of-the-isles-ski-1600.webp 1600w" sizes="(min-width: 860px) 776px, 100vw" width="1600" height="1068" loading="lazy" decoding="async" alt="A cross-country skier on a groomed trail across frozen Lake of the Isles in Minneapolis at sunset.">
+    </figure>
+    <p>Winters here are real. The Twin Cities average about 51 inches of snow a year, and the coldest weeks settle in after the holidays. People here ski, skate, fish through the ice and walk the lakes once they freeze, and the cities keep the main roads plowed. A good coat, boots and a snow brush in the car go a long way. If you're buying an older home, ask the inspector about the furnace, the windows and the insulation.</p>
+  </section>
+
+  <section class="story" id="paperwork">
+    <h2>The first paperwork</h2>
+    <p>Once you're a Minnesota resident, you have 60 days to get a Minnesota driver's license and 60 days to register your vehicle. Driver and Vehicle Services handles both.</p>
+  </section>
+
+  <section class="story" id="distance">
+    <h2>Buying from a distance</h2>
+    <p>Some people fly in for a long weekend of showings. Others start with video walkthroughs and come once the list is short. Some rent for a few months first and learn the areas before they buy. There's no single right order, and it depends on your start date and whether you're selling a home somewhere else.</p>
+    <p>When you're ready to look at houses, here's <a href="/buyers/">how I work with buyers</a>.</p>
+    <p>If your move goes the other way, from Minnesota toward Florida, that's <a href="/minnesota-to-florida/">my Minnesota to Florida page</a>.</p>
+  </section>
+
+  <section class="story" id="arriving">
+    <h2>Arriving somewhere new</h2>
+    <p>Packing up a life and starting over somewhere new takes courage, whether you're crossing an ocean or a state line. Minnesota is lucky to have so many talented people making that choice.</p>
+    <p>I've moved too. My family came from Illinois when I was 3. Later I lived in Germany, spent a semester in England, and passed many summers in Poland. Family in England and Florida keeps me on the road. So I know what it is to pack up and go, and also to want roots: a place where kids grow up, friendships last, and a family builds its own culture.</p>
+    <p>My aim is to do more than find you a home. I want to introduce you to the people who will help your life in Minnesota start sooner and mean more. If you're looking for a social club or a country club, I can often connect you with someone who knows it well. The same goes for the neighbors, coaches, and local spots that make a new place feel like yours.</p>
+  </section>
+
+  <section class="story" id="talk-intro">
+    <h2>Talk with me</h2>
+    <p>If you're moving to the Twin Cities, call or text me at <a href="tel:+19522583100">952-258-3100</a>. Tell me where you'll be working and roughly when you arrive, and we'll start from there. I answer my own phone.</p>
+  </section>
+
+  <form class="lead gs-card" id="talk" action="https://formspree.io/f/mpqerwwk" method="POST">
+    <div id="talkFields">
+      <h2>Tell me about the move</h2>
+      <label for="talkName">Name</label>
+      <input id="talkName" name="name" class="gs-field" autocomplete="name" required>
+      <label for="talkContact">Email or phone</label>
+      <input id="talkContact" name="contact" class="gs-field" autocomplete="email" required>
+      <fieldset class="choice">
+        <legend>I'm reaching out because</legend>
+        <label class="choice-opt" for="talkMoving">
+          <input id="talkMoving" name="who" type="radio" value="I'm moving here" required>
+          <span>I'm moving here</span>
+        </label>
+        <label class="choice-opt" for="talkReferring">
+          <input id="talkReferring" name="who" type="radio" value="I'm referring an employee">
+          <span>I'm referring an employee</span>
+        </label>
+      </fieldset>
+      <label for="talkWork">Where will you be working?</label>
+      <input id="talkWork" name="workplace" class="gs-field" autocomplete="organization">
+      <label for="talkArrive">When do you arrive?</label>
+      <input id="talkArrive" name="arrive" class="gs-field" autocomplete="off">
+      <label for="talkElse">Anything else I should know?</label>
+      <textarea id="talkElse" name="notes" class="gs-field"></textarea>
+      <input class="gs-hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="sv-err" id="talkErr" role="alert">Please add your name, an email or phone, and whether you're moving here or referring an employee.</p>
+      <button type="submit" class="submit-btn" id="talkBtn">Send</button>
+      <a class="submit-btn secondary" href="sms:+19522583100">Text Geoffrey</a>
+      <p class="note">By submitting this form, you agree that Serdar+Partners at Compass may contact you by phone call and text message (including by automated means) at the number you provide, regarding your real estate inquiry. Consent is not a condition of any purchase. Message &amp; data rates may apply; message frequency varies. Reply STOP to opt out, HELP for help. See our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms</a>.</p>
+    </div>
+  </form>
+  <p id="talkThanks" hidden>Thank you. I'll read this myself and get back to you soon.</p>
+
+  <section class="story" id="hr">
+    <h3>For HR teams and relocation coordinators</h3>
+    <p>If you're helping an employee move to the Twin Cities, you're welcome to share this page or pass along my name. You can also use the form on this page and choose "I'm referring an employee," or call or text 952-258-3100, and I'll take good care of them.</p>
+  </section>
+
+  <section class="share" id="share">
+    <button type="button" class="submit-btn" id="shareBtn">Share this page</button>
+    <p class="note" id="shareNote" hidden></p>
+    <p><a href="/reviews/">Reviews</a></p>
+  </section>
+
+  <section id="faq">
+    <h2>Questions people ask</h2>
+    <div class="faq">
+      <details>
+        <summary>Where should I live if I'm moving to the Twin Cities for a job?</summary>
+        <p>Start with the office. Look at where you'll report, how many days a week you'll be there, and what you want close to home. Then compare a few areas by the drive, the daily feel and the kind of housing. I'm glad to talk it through with you.</p>
+      </details>
+      <details>
+        <summary>How long are commutes in the Twin Cities?</summary>
+        <p>It depends on where you live and where you work. The drive times on this page are approximate, measured from the center of each town in light traffic, and rush hour usually adds time. Driving a route at your real commute hour tells you the most.</p>
+      </details>
+      <details>
+        <summary>What are winters like in Minneapolis?</summary>
+        <p>Cold and snowy. The Twin Cities average about 51 inches of snow a year. The skyways downtown, plowed main roads and a good winter coat make it manageable, and a lot of people get outside for skiing, skating and ice fishing.</p>
+      </details>
+      <details>
+        <summary>Is the City of Minnetonka the same as Lake Minnetonka?</summary>
+        <p>No. The City of Minnetonka is a large west-metro suburb, and Lake Minnetonka is the lake and the towns around it. <a href="/topics/minnetonka-city-vs-lake-minnetonka/">Here's how the maps differ</a>.</p>
+      </details>
+      <details>
+        <summary>Can I buy a home before I move here?</summary>
+        <p>Yes. Some buyers come for a visit of showings, some start with video walkthroughs, and some rent first. We'll pick the approach that fits your start date.</p>
+      </details>
+      <details>
+        <summary>How long do I have to get a Minnesota driver's license?</summary>
+        <p>New residents have 60 days to get a Minnesota driver's license and 60 days to register a vehicle.</p>
+      </details>
+      <details>
+        <summary>Can my company or relocation coordinator contact you for me?</summary>
+        <p>Yes. HR teams and relocation coordinators can share this page, use the form on this page and choose "I'm referring an employee," or call or text 952-258-3100.</p>
+      </details>
+      <details>
+        <summary>Do you help people moving out of Minnesota?</summary>
+        <p>Yes. If you're heading from Minnesota to Florida, start with <a href="/minnesota-to-florida/">my Minnesota to Florida page</a>.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<div class="reach-band" role="region" aria-label="Call or text Geoffrey">
+  <span class="reach-label">Tap to call or text</span>
+  <a class="reach-phone" href="tel:+19522583100">952-258-3100</a>
+  <div class="reach-actions">
+    <a class="reach-action" href="sms:+19522583100">Text Geoffrey</a>
+    <a class="reach-action" href="tel:+19522583100">Call Geoffrey</a>
+  </div>
+</div>
+
+<footer class="site-foot">
+  <p class="footer-name">Geoffrey Serdar</p>
+  <p class="footer-brokerage">Serdar+Partners at Compass</p>
+  <div class="footer-contact">
+    <a href="tel:+19522583100">952-258-3100</a>
+    <a href="sms:+19522583100">Text</a>
+  </div>
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="/buyers/">Buyers</a>
+    <a href="/reviews/">Reviews</a>
+    <a href="/minneapolis/">Minneapolis</a>
+    <a href="/saintpaul/">Saint Paul</a>
+    <a href="/excelsior/">Excelsior</a>
+  </nav>
+  <p class="footer-legal">Equal Housing Opportunity. &copy; 2026 Geoffrey Serdar. <a href="/privacy">Privacy</a></p>
+</footer>
+
+<nav class="sv-bar" aria-label="Quick contact">
+  <a class="sv-main" href="tel:+19522583100">Call me</a>
+  <a href="sms:+19522583100">Text me</a>
+</nav>
+
+<script>
+(function () {
+  var form = document.getElementById("talk");
+  var I = "relocation_relocating-to-the-twin-cities";
+  var LT = "relocation";
+  function q(name) {
+    try { return new URLSearchParams(location.search).get(name) || ""; }
+    catch (e) { return ""; }
+  }
+  function field(id) {
+    var el = document.getElementById(id);
+    return el ? el.value.trim() : "";
+  }
+  function looksLikeEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+  function looksLikePhone(value) {
+    if (typeof isValidUSPhone === "function") return isValidUSPhone(value);
+    var d = String(value || "").replace(/\D/g, "");
+    if (d.length === 11 && d.charAt(0) === "1") d = d.slice(1);
+    return d.length === 10;
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var trap = form.querySelector('[name="_gotcha"]');
+    if (trap && trap.value) {
+      document.getElementById("talkFields").hidden = true;
+      document.getElementById("talkThanks").hidden = false;
+      return;
+    }
+    var name = field("talkName");
+    var contact = field("talkContact");
+    var whoEl = form.querySelector('input[name="who"]:checked');
+    var who = whoEl ? whoEl.value : "";
+    var workplace = field("talkWork");
+    var arrive = field("talkArrive");
+    var notes = field("talkElse");
+    var err = document.getElementById("talkErr");
+    var email = looksLikeEmail(contact) ? contact : "";
+    var phone = !email && looksLikePhone(contact) ? contact : "";
+    if (!name || !who || (!email && !phone)) {
+      err.textContent = "Please add your name, an email or phone, and whether you're moving here or referring an employee.";
+      err.style.display = "block";
+      return;
+    }
+    err.style.display = "none";
+    var button = document.getElementById("talkBtn");
+    button.disabled = true;
+    var src = {
+      utm_source: q("utm_source"),
+      utm_medium: q("utm_medium"),
+      utm_campaign: q("utm_campaign"),
+      utm_content: q("utm_content"),
+      gclid: q("gclid"),
+      referrer: document.referrer || ""
+    };
+    var test = /test/i.test(name) ? "TEST " : "";
+    var payload = Object.assign({
+      name: name,
+      email: email,
+      phone: phone,
+      contact: contact,
+      who: who,
+      workplace: workplace,
+      arrive: arrive,
+      notes: notes,
+      interest: I,
+      lead_type: LT,
+      interest_detail: test + "Twin Cities relocation. " + who + (workplace ? ". Work: " + workplace : "") + (arrive ? ". Arrive: " + arrive : "") + (notes ? ". Notes: " + notes : ""),
+      page: location.pathname
+    }, src);
+    try {
+      fetch("https://lead-alert-4343.twil.io/lead-alert", {
+        method: "POST",
+        body: new URLSearchParams({
+          name: name,
+          phone: phone,
+          email: email,
+          interest: test + "Relocation: " + who + (workplace ? " / " + workplace : "") + (arrive ? " / " + arrive : ""),
+          site: location.hostname + location.pathname,
+          local: I
+        })
+      }).catch(function () {});
+    } catch (e) {}
+    fetch("https://formspree.io/f/mpqerwwk", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (r) { return r.ok; }).catch(function () { return false; }).then(function (ok) {
+      if (ok) {
+        document.getElementById("talkFields").hidden = true;
+        document.getElementById("talkThanks").hidden = false;
+        try { if (typeof gtag === "function") gtag("event", "generate_lead", { lead_type: LT, page_path: location.pathname }); } catch (e) {}
+      } else {
+        button.disabled = false;
+        err.innerHTML = 'That did not go through. Please try again, or <a href="sms:+19522583100">text 952.258.3100</a>.';
+        err.style.display = "block";
+      }
+    });
+  });
+})();
+</script>
+<script>
+(function () {
+  var button = document.getElementById("shareBtn");
+  var note = document.getElementById("shareNote");
+  var url = "https://geoffreyserdar.com/relocating-to-the-twin-cities/";
+  button.addEventListener("click", function () {
+    var data = {
+      title: "Relocating to the Twin Cities: Moving Guide",
+      text: "A calm guide to Twin Cities areas by commute, daily life and housing.",
+      url: url
+    };
+    if (navigator.share) {
+      navigator.share(data).catch(function () {});
+      return;
+    }
+    function copied() {
+      button.textContent = "Link copied";
+      note.hidden = false;
+      note.textContent = "Link copied.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(copied).catch(function () {
+        note.hidden = false;
+        note.textContent = "Use your browser’s share menu to send this page.";
+      });
+      return;
+    }
+    note.hidden = false;
+    note.textContent = "Use your browser’s share menu to send this page.";
+  });
+})();
+</script>
+<script src="/assets/gs-bars.js?v=20261026" defer data-mode="care"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var line = document.getElementById("gsTopLine");
+  if (!line) return;
+  line.innerHTML = "Questions? <b>Call or text me</b>";
+  line.setAttribute("href", "tel:+19522583100");
+});
+</script>
+<script src="/assets/phone-gate.js" defer></script>
+</body>
+</html>
