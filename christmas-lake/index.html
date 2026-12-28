@@ -148,8 +148,9 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}}
 .gs-top .gs-line{flex:1 1 auto;min-width:0;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gs-top .gs-line b{color:var(--brass-soft);font-weight:700}
 body{padding-top:calc(52px + env(safe-area-inset-top))}
-#signup,#sv-offer,#tour{scroll-margin-top:calc(80px + env(safe-area-inset-top));scroll-margin-bottom:calc(88px + env(safe-area-inset-bottom))}
+#signup,#sv-offer,#tour,#bay-alert{scroll-margin-top:calc(80px + env(safe-area-inset-top));scroll-margin-bottom:calc(88px + env(safe-area-inset-bottom))}
 }
+#bay-alert{max-width:680px}
 </style>
 <script type="application/ld+json">
 {
@@ -575,6 +576,20 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
     <p class="vc-p">A pair of Common Loons comes back each year to nest on a raft launched by Christmas Lake Road neighbors, and they usually hatch one or two loonlets. The water stays cold and clear enough that the DNR has stocked rainbow trout here since 1986. Little Long Lake in Minnetrista is the other Hennepin County lake on that trout list.</p>
     <p class="vc-p">Christmas Lake was named for Charles W. Christmas, elected the first county surveyor of Hennepin County in 1852. He also platted the original townsite of Minneapolis. A 1941 Minnesota Historical Society marker and the lake association's history both say the same thing: the lake carries his name, not the holiday.</p>
     <p class="vc-p">Most of the lake sits in Shorewood. The south end crosses into Chanhassen. Downtown Excelsior and Water Street are a short drive north, which is why so many of these homes carry the 55331 mailing address even though they are not on Lake Minnetonka. For the town pages, see <a href="/shorewood/">Shorewood</a>, <a href="/chanhassen/">Chanhassen</a>, and <a href="/excelsior/">Excelsior</a>.</p>
+    <form class="lead gs-card" id="bay-alert" action="https://formspree.io/f/mpqerwwk" method="POST">
+      <div id="bayFields">
+        <h3>Want to hear when the next Christmas Lake home sells?</h3>
+        <p class="note">One short email when a home on this lake sells. Unsubscribe anytime.</p>
+        <input type="hidden" name="lead_type" value="christmas-lake">
+        <input type="hidden" name="lake" value="christmas-lake">
+        <input id="bayName" name="name" placeholder="First name" autocomplete="given-name" class="gs-field">
+        <input id="bayEmail" name="email" type="email" placeholder="Email" required autocomplete="email" class="gs-field">
+        <p class="sv-err" id="bayErr" role="alert">Please add your first name and a working email.</p>
+        <button type="button" id="bayBtn" class="submit-btn">Email me when one sells</button>
+        <a class="submit-btn secondary" href="sms:+19522583100">Text Geoffrey</a>
+      </div>
+      <p id="bayThanks" hidden>Thank you. I’ll email you when a home on Christmas Lake sells.</p>
+    </form>
   </div>
 </section>
 
@@ -746,6 +761,22 @@ else{b.disabled=false;err.textContent='That didn\u2019t go through. Please try a
   stage.addEventListener('touchend', function(){ if(Math.abs(dx)>40) go(dx<0 ? i+1 : i-1); });
   go(0);
 })();
+</script>
+<script>
+(function(){var I="lake-christmas-lake",LT="christmas-lake";function q(n){try{return new URLSearchParams(location.search).get(n)||''}catch(e){return''}}
+var form=document.getElementById('bay-alert');if(!form)return;
+form.addEventListener('submit',function(e){e.preventDefault();document.getElementById('bayBtn').click();});
+document.getElementById('bayBtn').addEventListener('click',function(){var g=function(i){var e=document.getElementById(i);return e?e.value.trim():''};
+var n=g('bayName'),em=g('bayEmail'),err=document.getElementById('bayErr');
+if(!n||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent='Please add your first name and a working email.';err.style.display='block';return}
+err.style.display='none';var b=this;b.disabled=true;
+var src={utm_source:q('utm_source'),utm_medium:q('utm_medium'),utm_campaign:q('utm_campaign'),utm_content:q('utm_content'),gclid:q('gclid'),referrer:document.referrer||''};
+var test=/test/i.test(n)?'TEST ':'';
+var p=Object.assign({name:n,email:em,lead_type:LT,lake:'christmas-lake',source:I,interest:I,interest_detail:test+"Christmas Lake sales signup",page:location.pathname},src);
+try{fetch('https://lead-alert-4343.twil.io/lead-alert',{method:'POST',body:new URLSearchParams({name:n,phone:'',email:em,interest:test+"Christmas Lake sales",site:location.hostname+location.pathname,local:I})}).catch(function(){})}catch(e){}
+fetch('https://formspree.io/f/mpqerwwk',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(p)}).then(function(r){return r.ok}).catch(function(){return false}).then(function(ok){
+if(ok){document.getElementById('bayFields').style.display='none';document.getElementById('bayThanks').hidden=false;try{if(typeof gtag==='function')gtag('event','generate_lead',{lead_type:LT,lake:'christmas-lake',page_path:location.pathname})}catch(e){}}
+else{b.disabled=false;err.textContent='That didn\u2019t go through. Please try again, or text Geoffrey at 952 258 3100.';err.style.display='block'}});});})();
 </script>
 <script src="/assets/phone-later.js" defer></script>
 <script src="/assets/door-clicks.js" defer></script>

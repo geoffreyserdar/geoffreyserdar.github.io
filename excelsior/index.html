@@ -318,6 +318,14 @@ a.stat-link .stat-number{ color:#6E5228; }
 .vic-video{ max-width:640px; margin:44px auto 0; padding:0 32px; }
 .video-frame{ position:relative; width:100%; aspect-ratio:16/9; border-radius:6px; overflow:hidden;
   border:1px solid rgba(138,106,63,.25); background:#1D1E1A; }
+.vfacade{ position:absolute; inset:0; width:100%; height:100%; padding:0; border:0; display:block; cursor:pointer; background:#1D1E1A; }
+.vfacade img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s; }
+.vfacade:hover img{ transform:scale(1.02); }
+.vfacade:focus{ outline:3px solid #6E5228; outline-offset:2px; }
+.vplay{ position:absolute; inset:0; display:flex; align-items:flex-end; justify-content:flex-start; padding:20px; pointer-events:none; }
+.vplay i{ width:56px; height:56px; border-radius:50%; background:rgba(236,228,212,.16);
+  border:1.5px solid #C9A877; display:flex; align-items:center; justify-content:center; }
+.vplay i::after{ content:""; border:10px solid transparent; border-left:17px solid #ECE4D4; margin-left:5px; }
 .vic-vcap{ font-size:13px; color:#4D4839; margin-top:12px; text-align:center; font-style:italic; }
 .vic-read{ font-size:15px; color:#4D4839; margin-top:22px; text-align:center; line-height:1.7; }
 .vic-read a{ color:#6E5228; }
@@ -1138,12 +1146,12 @@ if('IntersectionObserver'in window){var o=new IntersectionObserver(function(e){i
   <h2 class="section-headline" id="excelsior-tour-h">Walk Excelsior with Geoffrey</h2>
   <div class="vic-video">
     <div class="video-frame">
-      <button class="vfacade" type="button" data-src="https://www.youtube-nocookie.com/embed/5xO5-ZXjCkU?autoplay=1&amp;playsinline=1&amp;rel=0" data-title="Excelsior, Minnesota 🌊✨ Food, Shoreline &amp; Hidden Gems | Lake Minnetonka Spotlight" aria-label="Play: Excelsior, Minnesota 🌊✨ Food, Shoreline &amp; Hidden Gems | Lake Minnetonka Spotlight">
-        <img src="/excelsior/img/excelsior-spotlight-tour-poster-640.webp" srcset="/excelsior/img/excelsior-spotlight-tour-poster-640.webp 640w, /excelsior/img/excelsior-spotlight-tour-poster-1280.webp 1280w" sizes="(min-width:640px) 576px, calc(100vw - 48px)" width="1280" height="720" loading="lazy" decoding="async" alt="Excelsior, Minnesota 🌊✨ Food, Shoreline &amp; Hidden Gems | Lake Minnetonka Spotlight">
+      <button class="vfacade" type="button" data-src="https://www.youtube-nocookie.com/embed/uz0PexKfWRc?autoplay=1&amp;playsinline=1&amp;rel=0" data-title="What $1.7M Buys in Downtown Excelsior | Lake Minnetonka New Build Home Tour" aria-label="Play: What $1.7M Buys in Downtown Excelsior | Lake Minnetonka New Build Home Tour">
+        <img src="/excelsior/img/excelsior-walk-tour-poster-640.webp" srcset="/excelsior/img/excelsior-walk-tour-poster-640.webp 640w, /excelsior/img/excelsior-walk-tour-poster-1280.webp 1280w" sizes="(min-width:640px) 576px, calc(100vw - 48px)" width="1280" height="720" loading="lazy" decoding="async" alt="Excelsior Commons shoreline and docks on Lake Minnetonka, with boats in the slips and two people on a bench">
         <span class="vplay" aria-hidden="true"><i></i></span>
       </button>
     </div>
-    <p class="vic-vcap">An extended walk through Excelsior: the shoreline and docks, downtown food, and neighborhood streets, about 29 minutes. <a class="tour-yt" href="https://youtu.be/5xO5-ZXjCkU" target="_blank" rel="noopener">Watch on YouTube</a>.</p>
+    <p class="vic-vcap">A walk through a 2026 rambler on 2nd Street in downtown Excelsior, then the Commons, the Port and Water Street, about 14 minutes. <a class="tour-yt" href="https://youtu.be/uz0PexKfWRc" target="_blank" rel="noopener">Watch on YouTube</a>.</p>
   </div>
 </section>
 
@@ -1888,17 +1896,17 @@ document.querySelectorAll('.vfacade').forEach(function (b) {
   });
 });
 </script>
-<script type="application/ld+json" id="tour-video-5xO5-ZXjCkU">
+<script type="application/ld+json" id="tour-video-uz0PexKfWRc">
 {
  "@context": "https://schema.org",
  "@type": "VideoObject",
- "name": "Excelsior, Minnesota 🌊✨ Food, Shoreline & Hidden Gems | Lake Minnetonka Spotlight",
- "description": "An extended spotlight on Excelsior, Minnesota, exploring the shoreline, local food, public fireplaces, neighborhoods, and small-town energy of this Lake Minnetonka town.",
- "thumbnailUrl": "https://i.ytimg.com/vi/5xO5-ZXjCkU/maxresdefault.jpg",
- "uploadDate": "2025-01-09T09:35:38-08:00",
- "duration": "PT29M11S",
- "embedUrl": "https://www.youtube.com/embed/5xO5-ZXjCkU",
- "contentUrl": "https://youtu.be/5xO5-ZXjCkU",
+ "name": "What $1.7M Buys in Downtown Excelsior | Lake Minnetonka New Build Home Tour",
+ "description": "A walking tour of a 2026 rambler on 2nd Street in downtown Excelsior, then the Commons, the Port of Excelsior and Water Street.",
+ "thumbnailUrl": "https://geoffreyserdar.com/excelsior/img/excelsior-walk-tour-poster-1280.webp",
+ "uploadDate": "2026-12-16T20:03:40Z",
+ "duration": "PT13M41S",
+ "embedUrl": "https://www.youtube.com/embed/uz0PexKfWRc",
+ "contentUrl": "https://youtu.be/uz0PexKfWRc",
  "publisher": {
   "@type": "Organization",
   "name": "Serdar+Partners at Compass",
