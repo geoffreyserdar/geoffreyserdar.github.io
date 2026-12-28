@@ -2071,6 +2071,140 @@
         },
         "lake_total": 102
       }
+    },
+    {
+      "week_label": "Dec 21\u201327, 2026",
+      "week_start": "2026-12-21",
+      "week_end": "2026-12-27",
+      "as_of_ct": "2026-12-28T06:52:38-06:00",
+      "lake_ring": {
+        "n_sold": 8,
+        "typical_price_display": "$1,427,500",
+        "typical_price_kind": "median",
+        "hottest_town": "Minnetonka",
+        "hottest_count": 4,
+        "median": 1427500
+      },
+      "hottest": "Minnetonka",
+      "hottest_n": 4,
+      "towns": {
+        "Deephaven": {
+          "n": 0,
+          "sold_prices": []
+        },
+        "Excelsior": {
+          "n": 1,
+          "sold_prices": [
+            3250000
+          ],
+          "range": [
+            3250000,
+            3250000
+          ]
+        },
+        "Greenwood": {
+          "n": 0,
+          "sold_prices": []
+        },
+        "Minnetonka": {
+          "n": 4,
+          "sold_prices": [
+            412000,
+            513000,
+            555000,
+            2300000
+          ],
+          "range": [
+            412000,
+            2300000
+          ],
+          "has_median": true,
+          "median": 534000
+        },
+        "Minnetonka Beach": {
+          "n": 0,
+          "sold_prices": []
+        },
+        "Minnetrista": {
+          "n": 1,
+          "sold_prices": [
+            3900000
+          ],
+          "range": [
+            3900000,
+            3900000
+          ]
+        },
+        "Mound": {
+          "n": 1,
+          "sold_prices": [
+            385000
+          ],
+          "range": [
+            385000,
+            385000
+          ]
+        },
+        "Orono": {
+          "n": 0,
+          "sold_prices": []
+        },
+        "Shorewood": {
+          "n": 0,
+          "sold_prices": []
+        },
+        "Spring Park": {
+          "n": 0,
+          "sold_prices": []
+        },
+        "Tonka Bay": {
+          "n": 0,
+          "sold_prices": []
+        },
+        "Victoria": {
+          "n": 0,
+          "sold_prices": []
+        },
+        "Wayzata": {
+          "n": 1,
+          "sold_prices": [
+            2440000
+          ],
+          "range": [
+            2440000,
+            2440000
+          ]
+        },
+        "Woodland": {
+          "n": 0,
+          "sold_prices": []
+        }
+      },
+      "provenance": "Compass agent-search 14-chip union / Closed / sold date Dec 21\u201327, 2026. Place IDs from /workspace/lab-inbox/compass-lake-ring-city-ids.json. Raw: /workspace/lab-inbox/compass-raw-lake-ring-week-2026-12-21-27.json. Status lock: Closed only (no Sold Contingent). Median/range from all 8 priced closes, including confirmed ClosePrice $3,900,000 for 4975 Minneapolis Ave.",
+      "pending": {
+        "week_start": "2026-12-21",
+        "as_of_ct": "2026-12-28",
+        "status_lock": "Pending only",
+        "source": "agent-search",
+        "provenance": "Compass Agent Search, Pending, residential (Single Family, Condo, Townhouse, Multi Family), City-column exact filter, pulled ~5:52-6:01 AM CT 2026-12-28 by Scout; statuses included: Pending only (Coming Soon, Active, In Contract, Sold, Temporarily Off Market, Withdrawn, Expired unchecked)",
+        "towns": {
+          "Deephaven": 2,
+          "Excelsior": 14,
+          "Greenwood": 0,
+          "Minnetonka": 29,
+          "Minnetonka Beach": 0,
+          "Minnetrista": 13,
+          "Mound": 7,
+          "Orono": 1,
+          "Shorewood": 5,
+          "Spring Park": 2,
+          "Tonka Bay": 0,
+          "Victoria": 10,
+          "Wayzata": 15,
+          "Woodland": 0
+        },
+        "lake_total": 98
+      }
     }
   ]
 }
