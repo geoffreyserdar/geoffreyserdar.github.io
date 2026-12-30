@@ -162,3 +162,10 @@ footer .footer-legal a:hover { color: var(--brass-soft); }
   transition: background 0.2s, filter 0.15s;
 }
 .cta-primary:hover { filter: brightness(1.08); color: var(--parchment); }
+
+/* Photos fill the column and keep their own proportions.
+   A more specific rule can still set height and object-fit for a crop. */
+img {
+  max-width: 100%;
+  height: auto;
+}
