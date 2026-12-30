@@ -1,12 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Tonka Bay, MN Realtor | Geoffrey Serdar, Lake Minnetonka</title>
 <script src="https://www.compass.com/cxlp/a.min.js" id="cxlp-ajs" data-client-id="dh30gl6zq3rg" async></script>
 <meta name="description" content="Geoffrey Serdar helps buyers and sellers in Tonka Bay: Hull's Narrows, Gideon's Bay, municipal docks. Minnetonka Schools. 952-258-3100." />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Montserrat:wght@500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Montserrat:wght@500;600&display=swap"></noscript>
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17849235035"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -587,6 +591,14 @@ a.stat-link .stat-number{ color:#6E5228; }
 .week-meta { display: block; margin-top: 2px; }
 .week-flag { color: var(--gold); font-weight: 600; letter-spacing: 0.3px; }
 
+
+/* PG-29 2026-12-24: walking-tour click-to-play facades (poster only until tapped) */
+.tour-sec{ padding-top:56px; padding-bottom:56px; }
+.tour-sec .vic-video{ margin-top:22px; }
+.tour-sec .vic-video + .vic-video{ margin-top:30px; }
+.tour-sec .vplay{ align-items:center; justify-content:center; padding:0; }
+.tour-sec .vic-video::after{ display:none; }
+.tour-yt{ display:inline-block; margin-left:4px; color:#6E5228; }
 </style>
 <meta name="robots" content="index, follow" />
 
@@ -695,9 +707,39 @@ a.stat-link .stat-number{ color:#6E5228; }
       ],
       "sameAs": [
         "https://maps.google.com/maps?cid=10860202133812577051",
-        "https://lakeminnetonkaprobate.com/",
+        "https://www.zillow.com/profile/GeoffreySerdar",
+        "https://www.realtor.com/realestateagents/567322e789a6890100695045",
+        "https://www.homes.com/real-estate-agents/geoffrey-serdar/4e302wj/",
+        "https://www.compass.com/agents/geoffrey-serdar/",
+        "https://www.yelp.com/biz/geoffrey-serdar-serdar-partners-at-compass-mound",
+        "https://nextdoor.com/pages/serdarpartners-excelsior-mn/",
+        "https://www.loopnet.com/commercial-real-estate-agents/profile/geoffrey-serdar/gm7y2rxb",
+        "https://www.homelight.com/agents/geoffrey-serdar-mn-40273120",
+        "https://realestate.usnews.com/agents/profile/geoffrey-serdar-4013822",
+        "https://www.residential.com/real_estate_agent/Geoffrey_Serdar_d527a374ef",
+        "https://www.biggerpockets.com/users/geoffreyserdar",
+        "https://www.realestateagents.com/mn/wayzata/geoffrey-serdar",
+        "https://www.youtube.com/@RealTalkGeo",
+        "https://www.facebook.com/serdarpartners",
+        "https://www.facebook.com/geoffrey.serdar",
+        "https://www.instagram.com/geoffreyserdar/",
+        "https://www.instagram.com/serdar_partners/",
+        "https://x.com/GeoffreySerdar",
         "https://x.com/RealTalkGeo",
-        "https://www.compass.com/agents/geoffrey-serdar/"
+        "https://www.linkedin.com/in/geoffreyserdar",
+        "https://www.linkedin.com/company/serdar-partners",
+        "https://www.tiktok.com/@geoffrey.serdar",
+        "https://www.manta.com/c/mhpz1sy",
+        "https://www.chamberofcommerce.com/business-directory/minnesota/mound/real-estate-agency/2013578635-geoffrey-serdar-serdar-partners-lake-minnetonka-minneapolis",
+        "https://foursquare.com/v/6b2bf273f47f41277ee5b646",
+        "https://www.hotfrog.com/company/AaKtTG90coaErDeshtiwVQ/geoffrey-serdar-serdarpartners-at-compass/mound/real-estate-agents-brokers",
+        "https://www.brownbook.net/business/56504730/geoffrey-serdar-serdarpartners-at-compass",
+        "https://ezlocal.com/mn/mound/real-estate-agent/0919995779",
+        "https://www.merchantcircle.com/geoffrey-serdar-serdar-and-partners-at-compass-mound-mn",
+        "https://www.find-us-here.com/businesses/Geoffrey-Serdar-Serdar-Partners-at-Compass-Mound-Minnesota-USA/34688039/",
+        "https://mound-mn.opendi.us/14350321.html",
+        "https://www.showmelocal.com/40666878-geoffrey-serdar-serdarpartners-at-compass-mound",
+        "https://lakeminnetonkaprobate.com/"
       ],
       "knowsAbout": [
         "Lake Minnetonka real estate",
@@ -708,7 +750,7 @@ a.stat-link .stat-number{ color:#6E5228; }
         "credentialCategory": "license",
         "name": "Minnesota real estate license 40273120"
       },
-      "description": "Realtor with Serdar+Partners at Compass serving Lake Minnetonka, the west metro and Minneapolis. 360+ families served."
+      "description": "Realtor with Serdar+Partners at Compass serving Lake Minnetonka, the west metro and Minneapolis. 370+ families served."
     },
     {
       "@type": "Organization",
@@ -720,20 +762,60 @@ a.stat-link .stat-number{ color:#6E5228; }
       "@type": "WebPage",
       "@id": "https://geoffreyserdar.com/tonka-bay/#webpage",
       "url": "https://geoffreyserdar.com/tonka-bay/",
-      "dateModified": "2026-12-07T06:58:12-06:00",
+      "dateModified": "2026-12-28T06:52:38-06:00",
       "name": "Tonka Bay, MN Realtor | Geoffrey Serdar, Lake Minnetonka",
       "about": {
         "@type": "City",
         "name": "Tonka Bay, MN",
         "@id": "https://geoffreyserdar.com/tonka-bay/#place",
-        "geo": {"@type": "GeoCoordinates", "latitude": 44.9085741, "longitude": -93.5930133},
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 44.9085741,
+          "longitude": -93.5930133
+        },
         "containedInPlace": {
           "@type": "State",
           "name": "Minnesota"
         }
       },
       "author": {
-        "@id": "https://geoffreyserdar.com/#agent"
+        "@id": "https://geoffreyserdar.com/#agent",
+        "sameAs": [
+          "https://maps.google.com/maps?cid=10860202133812577051",
+          "https://www.zillow.com/profile/GeoffreySerdar",
+          "https://www.realtor.com/realestateagents/567322e789a6890100695045",
+          "https://www.homes.com/real-estate-agents/geoffrey-serdar/4e302wj/",
+          "https://www.compass.com/agents/geoffrey-serdar/",
+          "https://www.yelp.com/biz/geoffrey-serdar-serdar-partners-at-compass-mound",
+          "https://nextdoor.com/pages/serdarpartners-excelsior-mn/",
+          "https://www.loopnet.com/commercial-real-estate-agents/profile/geoffrey-serdar/gm7y2rxb",
+          "https://www.homelight.com/agents/geoffrey-serdar-mn-40273120",
+          "https://realestate.usnews.com/agents/profile/geoffrey-serdar-4013822",
+          "https://www.residential.com/real_estate_agent/Geoffrey_Serdar_d527a374ef",
+          "https://www.biggerpockets.com/users/geoffreyserdar",
+          "https://www.realestateagents.com/mn/wayzata/geoffrey-serdar",
+          "https://www.youtube.com/@RealTalkGeo",
+          "https://www.facebook.com/serdarpartners",
+          "https://www.facebook.com/geoffrey.serdar",
+          "https://www.instagram.com/geoffreyserdar/",
+          "https://www.instagram.com/serdar_partners/",
+          "https://x.com/GeoffreySerdar",
+          "https://x.com/RealTalkGeo",
+          "https://www.linkedin.com/in/geoffreyserdar",
+          "https://www.linkedin.com/company/serdar-partners",
+          "https://www.tiktok.com/@geoffrey.serdar",
+          "https://www.manta.com/c/mhpz1sy",
+          "https://www.chamberofcommerce.com/business-directory/minnesota/mound/real-estate-agency/2013578635-geoffrey-serdar-serdar-partners-lake-minnetonka-minneapolis",
+          "https://foursquare.com/v/6b2bf273f47f41277ee5b646",
+          "https://www.hotfrog.com/company/AaKtTG90coaErDeshtiwVQ/geoffrey-serdar-serdarpartners-at-compass/mound/real-estate-agents-brokers",
+          "https://www.brownbook.net/business/56504730/geoffrey-serdar-serdarpartners-at-compass",
+          "https://ezlocal.com/mn/mound/real-estate-agent/0919995779",
+          "https://www.merchantcircle.com/geoffrey-serdar-serdar-and-partners-at-compass-mound-mn",
+          "https://www.find-us-here.com/businesses/Geoffrey-Serdar-Serdar-Partners-at-Compass-Mound-Minnesota-USA/34688039/",
+          "https://mound-mn.opendi.us/14350321.html",
+          "https://www.showmelocal.com/40666878-geoffrey-serdar-serdarpartners-at-compass-mound",
+          "https://lakeminnetonkaprobate.com/"
+        ]
       }
     }
   ]
@@ -769,7 +851,7 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
 #signup,#sv-offer{scroll-margin-top:calc(66px + env(safe-area-inset-top))}
 }
 </style>
-  <script src="/assets/phone-later.js"></script>
+  <script src="/assets/phone-later.js" defer></script>
 
 <meta property="og:title" content="Tonka Bay, MN Realtor | Geoffrey Serdar, Lake Minnetonka" />
 <meta property="og:description" content="Geoffrey Serdar helps buyers and sellers in Tonka Bay: Hull" />
@@ -784,6 +866,7 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
 <meta name="twitter:title" content="Tonka Bay, MN Realtor | Geoffrey Serdar, Lake Minnetonka" />
 <meta name="twitter:description" content="Geoffrey Serdar helps buyers and sellers in Tonka Bay: Hull" />
 <meta name="twitter:image" content="https://geoffreyserdar.com/tonka-bay/img/tonka-bay-og.jpg" />
+<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zxjq0i3bym");</script>
 </head>
 <body>
 <!-- GS:TOPBAR -->
@@ -796,7 +879,7 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
   <h1 class="hero-title">Tonka Bay Realtor &nbsp;·&nbsp; Hull&rsquo;s Narrows &nbsp;·&nbsp; West Upper Lake &nbsp;·&nbsp; Lake Minnetonka</h1>
   <div class="hero-stats">
     <div class="stat"><span class="stat-number">15+</span><span class="stat-label">Years</span></div>
-    <div class="stat"><span class="stat-number">360+</span><span class="stat-label">Families Served</span></div>
+    <div class="stat"><span class="stat-number">370+</span><span class="stat-label">Families Served</span></div>
     <div class="stat"><span class="stat-number">Lake Area</span><span class="stat-label">Local</span></div>
     <a class="stat stat-link" href="/reviews/"><span class="stat-number">4.8&#9733;</span><span class="stat-label">62 Google Reviews</span></a>
   </div>
@@ -804,26 +887,26 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
   <div class="form-card" id="weekMagnetCard">
     <div class="form-fields" id="formFields">
       <h2 class="form-headline">Tonka Bay this week</h2>
-      <p class="form-sub"><span data-week-sub>No Tonka Bay homes closed the week of Nov 30 to Dec 6, so here is the lake.</span> Get new Tonka Bay listings from me every week. You'll get a short invite from Compass to set it up. Add your mobile only if you'd like Geoffrey to text you.</p>
+      <p class="form-sub"><span>No Tonka Bay homes closed in the last 4 weeks, Nov 23 to Dec 20.</span> Get new Tonka Bay listings from me every week. You'll get a short invite from Compass to set it up. Add your mobile only if you'd like Geoffrey to text you.</p>
 
-      <div class="week-teaser" id="weekTeaser" data-week-town="Tonka Bay">
-        <p class="week-teaser-label">This week at a glance</p>
-        <p class="week-teaser-meta">Week of Nov 30 to Dec 6, 2026</p>
-        <div class="teaser-dash" aria-label="Closed sales for the week of Nov 30 to Dec 6, 2026">
+      <div class="week-teaser" id="weekTeaser" data-glance-town="Tonka Bay" data-glance-source="lake-ring-closed-weekly-towns" data-glance-window="2026-11-23/2026-12-20">
+        <p class="week-teaser-label">Last 4 weeks at a glance</p>
+        <p class="week-teaser-meta">Week of Dec 21 to Dec 27, 2026</p>
+        <div class="teaser-dash" aria-label="Closed sales for the week of Dec 21 to Dec 27, 2026">
           <div class="teaser-dash-tile">
-            <div class="teaser-dash-n">25</div>
+            <div class="teaser-dash-n">8</div>
             <div class="teaser-dash-l">Sold around the lake</div>
           </div>
           <div class="teaser-dash-tile">
-            <div class="teaser-dash-n">$920,000</div>
+            <div class="teaser-dash-n">$1,427,500</div>
             <div class="teaser-dash-l">Typical price (lake)</div>
           </div>
           <div class="teaser-dash-tile">
-            <div class="teaser-dash-n">Minnetonka · 9</div>
+            <div class="teaser-dash-n">Minnetonka · 4</div>
             <div class="teaser-dash-l">Most closes this week</div>
           </div>
         </div>
-        <p class="week-teaser-line"><em>Geoffrey:</em> No homes closed in Tonka Bay the week of Nov 30 to Dec 6. Small towns have quiet weeks. Around the lake, 25 sold at a typical $920,000.</p>
+        <p class="week-teaser-line"><em>Geoffrey:</em> No homes closed in Tonka Bay the week of Dec 21 to Dec 27. Small towns have quiet weeks. Around the lake, 8 sold at a typical $1,427,500.</p>
       </div>
 
       <form id="captureForm" onsubmit="handleSubmit(event)">
@@ -915,11 +998,27 @@ Upper Lake and Lower Lake meet here. That matters for boat traffic, wake, and ho
 From the Narrows you feel Upper Lake on one side and Lower Lake on the other. Boat traffic, wake, and evening light all change with that hinge. We talk about which side of the peninsula you&rsquo;re actually on.
   </p>
 </div>
+<!-- TOUR-SLOT -->
+<div class="divider"></div>
+<section class="section tour-sec" id="tonka-bay-tour" aria-labelledby="tonka-bay-tour-h">
+  <p class="section-eyebrow">Video Tour</p>
+  <h2 class="section-headline" id="tonka-bay-tour-h">Take a winter tour of Tonka Bay</h2>
+  <div class="vic-video">
+    <div class="video-frame">
+      <button class="vfacade" type="button" data-src="https://www.youtube-nocookie.com/embed/sS57ZpjmJPE?autoplay=1&amp;playsinline=1&amp;rel=0" data-title="Winter Tour of Tonka Bay ❄️🌊 Pizza, Retro Bowling &amp; Lake Minnetonka Living | RealTalkGeo" aria-label="Play: Winter Tour of Tonka Bay ❄️🌊 Pizza, Retro Bowling &amp; Lake Minnetonka Living | RealTalkGeo">
+        <img src="/tonka-bay/img/tonka-bay-winter-tour-poster-640.webp" srcset="/tonka-bay/img/tonka-bay-winter-tour-poster-640.webp 640w, /tonka-bay/img/tonka-bay-winter-tour-poster-1280.webp 1280w" sizes="(min-width:640px) 576px, calc(100vw - 48px)" width="1280" height="720" loading="lazy" decoding="async" alt="Winter Tour of Tonka Bay ❄️🌊 Pizza, Retro Bowling &amp; Lake Minnetonka Living | RealTalkGeo">
+        <span class="vplay" aria-hidden="true"><i></i></span>
+      </button>
+    </div>
+    <p class="vic-vcap">A winter tour of Tonka Bay: the shoreline, pizza at Joey Nova&#8217;s, retro bowling at Country Club Lanes, and a little local history, 4 minutes 33 seconds. <a class="tour-yt" href="https://youtu.be/sS57ZpjmJPE" target="_blank" rel="noopener">Watch on YouTube</a>.</p>
+  </div>
+</section>
+
 <!-- lake map: one map, four tabs (Cities, Bays, Islands, Nearby Lakes), opens on this page -->
 <link rel="stylesheet" href="/assets/lake-map/lake-map.css">
-<div class="lm" data-lake-map data-src="/assets/lake-map/lake-minnetonka.json" data-tabs="cities,bays,islands,nearby-lakes,docks" data-default-tab="cities" data-focus="cities:tonka-bay"><div class="lm-tabs"></div><div class="lm-bar"></div><figure class="lm-figure" aria-label="Interactive map of Lake Minnetonka"><div class="lm-svg"><img src="/lake-minnetonka-islands/img/lake-minnetonka-islands-map.webp" width="1200" height="870" loading="lazy" decoding="async" alt="Map of Lake Minnetonka with its cities, bays, islands and nearby lakes"></div><button type="button" class="chip lm-cue" hidden>Zoom in to see more</button></figure><div class="lm-ctrl"></div><p class="lm-hint"></p><div class="lm-panel" aria-live="polite"></div></div>
+<div class="lm" data-lake-map data-src="/assets/lake-map/lake-minnetonka.json" data-tabs="cities,bays,islands,nearby-lakes,sales,docks" data-default-tab="cities" data-focus="cities:tonka-bay"><div class="lm-tabs"></div><div class="lm-bar"></div><figure class="lm-figure" aria-label="Interactive map of Lake Minnetonka"><div class="lm-svg"><img src="/lake-minnetonka-islands/img/lake-minnetonka-islands-map.webp" width="1200" height="870" loading="lazy" decoding="async" alt="Map of Lake Minnetonka with its cities, bays, islands and nearby lakes"></div><button type="button" class="chip lm-cue" hidden>Zoom in to see more</button></figure><div class="lm-ctrl"></div><p class="lm-hint"></p><div class="lm-panel" aria-live="polite"></div></div>
 <script src="/assets/lake-map/lake-map.js" defer></script>
-<script type="application/ld+json" id="lake-map-ld">{"@context":"https://schema.org","@graph":[{"@type":"LakeBodyOfWater","@id":"https://geoffreyserdar.com/#lake-minnetonka","name":"Lake Minnetonka","url":"https://geoffreyserdar.com/lake-minnetonka-bays/","containedInPlace":{"@type":"AdministrativeArea","name":"Hennepin and Carver Counties, Minnesota"},"geo":{"@type":"GeoCoordinates","latitude":44.9298178,"longitude":-93.5841405},"containsPlace":[{"@id":"https://geoffreyserdar.com/lake-minnetonka/wayzata-bay/#place"},{"@id":"https://geoffreyserdar.com/lake-minnetonka/browns-bay/#place"},{"@id":"https://geoffreyserdar.com/lake-minnetonka/crystal-bay/#place"},{"@id":"https://geoffreyserdar.com/lake-minnetonka/carsons-bay/#place"},{"@id":"https://geoffreyserdar.com/lake-minnetonka/smithtown-bay/#place"},{"@id":"https://geoffreyserdar.com/lake-minnetonka/upper-lake/#place"},{"@id":"https://geoffreyserdar.com/#saint-albans-bay"},{"@id":"https://geoffreyserdar.com/#excelsior-bay"},{"@id":"https://geoffreyserdar.com/#halsted-bay"},{"@id":"https://geoffreyserdar.com/#priests-bay"},{"@id":"https://geoffreyserdar.com/#cooks-bay"},{"@id":"https://geoffreyserdar.com/#north-arm"},{"@id":"https://geoffreyserdar.com/#maxwell-bay"},{"@id":"https://geoffreyserdar.com/#jennings-bay"},{"@id":"https://geoffreyserdar.com/#west-arm"},{"@id":"https://geoffreyserdar.com/#spring-park-bay"},{"@id":"https://geoffreyserdar.com/#phelps-bay"},{"@id":"https://geoffreyserdar.com/#carman-bay"},{"@id":"https://geoffreyserdar.com/#lafayette-bay"},{"@id":"https://geoffreyserdar.com/#gideon-bay"},{"@id":"https://geoffreyserdar.com/#robinsons-bay"},{"@id":"https://geoffreyserdar.com/#grays-bay"},{"@id":"https://geoffreyserdar.com/#lower-lake"}]},{"@type":"LakeBodyOfWater","@id":"https://geoffreyserdar.com/#lake-minnewashta","name":"Lake Minnewashta","containedInPlace":{"@type":"AdministrativeArea","name":"Carver County, Minnesota"},"geo":{"@type":"GeoCoordinates","latitude":44.8786486,"longitude":-93.6114045}},{"@type":"LakeBodyOfWater","@id":"https://geoffreyserdar.com/#libbs-lake","name":"Libbs Lake","containedInPlace":{"@type":"AdministrativeArea","name":"Hennepin County, Minnesota"},"geo":{"@type":"GeoCoordinates","latitude":44.9459655,"longitude":-93.4869702}},{"@type":"Place","@id":"https://geoffreyserdar.com/lake-minnetonka/wayzata-bay/#place","name":"Wayzata Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.962805,"longitude":-93.5125264},"url":"https://geoffreyserdar.com/lake-minnetonka/wayzata-bay/"},{"@type":"Place","@id":"https://geoffreyserdar.com/lake-minnetonka/browns-bay/#place","name":"Browns Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9619076,"longitude":-93.5449564},"url":"https://geoffreyserdar.com/lake-minnetonka/browns-bay/"},{"@type":"Place","@id":"https://geoffreyserdar.com/lake-minnetonka/crystal-bay/#place","name":"Crystal Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9433538,"longitude":-93.6042535},"url":"https://geoffreyserdar.com/lake-minnetonka/crystal-bay/"},{"@type":"Place","@id":"https://geoffreyserdar.com/lake-minnetonka/carsons-bay/#place","name":"Carson's Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9263521,"longitude":-93.5313444},"url":"https://geoffreyserdar.com/lake-minnetonka/carsons-bay/"},{"@type":"Place","@id":"https://geoffreyserdar.com/lake-minnetonka/smithtown-bay/#place","name":"Smithtown Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.8888517,"longitude":-93.6407928},"url":"https://geoffreyserdar.com/lake-minnetonka/smithtown-bay/"},{"@type":"Place","@id":"https://geoffreyserdar.com/lake-minnetonka/upper-lake/#place","name":"Upper Lake","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"url":"https://geoffreyserdar.com/lake-minnetonka/upper-lake/"},{"@type":"Place","@id":"https://geoffreyserdar.com/#saint-albans-bay","name":"Saint Albans Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9066298,"longitude":-93.5519006}},{"@type":"Place","@id":"https://geoffreyserdar.com/#excelsior-bay","name":"Excelsior Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9074631,"longitude":-93.5621787}},{"@type":"Place","@id":"https://geoffreyserdar.com/#halsted-bay","name":"Halsted Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"}},{"@type":"Place","@id":"https://geoffreyserdar.com/#priests-bay","name":"Priests Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9194115,"longitude":-93.6771846}},{"@type":"Place","@id":"https://geoffreyserdar.com/#cooks-bay","name":"Cooks Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9252458,"longitude":-93.6607995}},{"@type":"Place","@id":"https://geoffreyserdar.com/#north-arm","name":"North Arm","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9588518,"longitude":-93.6205149}},{"@type":"Place","@id":"https://geoffreyserdar.com/#maxwell-bay","name":"Maxwell Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9607963,"longitude":-93.6041253}},{"@type":"Place","@id":"https://geoffreyserdar.com/#jennings-bay","name":"Jennings Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9544073,"longitude":-93.6527382}},{"@type":"Place","@id":"https://geoffreyserdar.com/#west-arm","name":"West Arm","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9463759,"longitude":-93.6354892}},{"@type":"Place","@id":"https://geoffreyserdar.com/#spring-park-bay","name":"Spring Park Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9291296,"longitude":-93.6271814}},{"@type":"Place","@id":"https://geoffreyserdar.com/#phelps-bay","name":"Phelps Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9165227,"longitude":-93.6465512}},{"@type":"Place","@id":"https://geoffreyserdar.com/#carman-bay","name":"Carman Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9274629,"longitude":-93.6099585}},{"@type":"Place","@id":"https://geoffreyserdar.com/#lafayette-bay","name":"Lafayette Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9355186,"longitude":-93.5902357}},{"@type":"Place","@id":"https://geoffreyserdar.com/#gideon-bay","name":"Gideon Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9094074,"longitude":-93.5805128}},{"@type":"Place","@id":"https://geoffreyserdar.com/#robinsons-bay","name":"Robinsons Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9446854,"longitude":-93.5224554}},{"@type":"Place","@id":"https://geoffreyserdar.com/#grays-bay","name":"Grays Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9537178,"longitude":-93.4937203}},{"@type":"Place","@id":"https://geoffreyserdar.com/#lower-lake","name":"Lower Lake","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9263303,"longitude":-93.5532798}}]}</script>
+<script type="application/ld+json" id="lake-map-ld">{"@context":"https://schema.org","@graph":[{"@type":"LakeBodyOfWater","@id":"https://geoffreyserdar.com/#lake-minnetonka","name":"Lake Minnetonka","url":"https://geoffreyserdar.com/lake-minnetonka-bays/","containedInPlace":{"@type":"AdministrativeArea","name":"Hennepin and Carver Counties, Minnesota"},"geo":{"@type":"GeoCoordinates","latitude":44.9298178,"longitude":-93.5841405},"containsPlace":[{"@id":"https://geoffreyserdar.com/lake-minnetonka/wayzata-bay/#place"},{"@id":"https://geoffreyserdar.com/lake-minnetonka/browns-bay/#place"},{"@id":"https://geoffreyserdar.com/lake-minnetonka/crystal-bay/#place"},{"@id":"https://geoffreyserdar.com/lake-minnetonka/carsons-bay/#place"},{"@id":"https://geoffreyserdar.com/lake-minnetonka/smithtown-bay/#place"},{"@id":"https://geoffreyserdar.com/lake-minnetonka/upper-lake/#place"},{"@id":"https://geoffreyserdar.com/#saint-albans-bay"},{"@id":"https://geoffreyserdar.com/#excelsior-bay"},{"@id":"https://geoffreyserdar.com/#halsted-bay"},{"@id":"https://geoffreyserdar.com/#priests-bay"},{"@id":"https://geoffreyserdar.com/#cooks-bay"},{"@id":"https://geoffreyserdar.com/#north-arm"},{"@id":"https://geoffreyserdar.com/#maxwell-bay"},{"@id":"https://geoffreyserdar.com/#jennings-bay"},{"@id":"https://geoffreyserdar.com/#west-arm"},{"@id":"https://geoffreyserdar.com/#spring-park-bay"},{"@id":"https://geoffreyserdar.com/#phelps-bay"},{"@id":"https://geoffreyserdar.com/#carman-bay"},{"@id":"https://geoffreyserdar.com/#lafayette-bay"},{"@id":"https://geoffreyserdar.com/#gideon-bay"},{"@id":"https://geoffreyserdar.com/#robinsons-bay"},{"@id":"https://geoffreyserdar.com/lake-minnetonka/grays-bay/#place"},{"@id":"https://geoffreyserdar.com/#lower-lake"}]},{"@type":"LakeBodyOfWater","@id":"https://geoffreyserdar.com/#lake-minnewashta","name":"Lake Minnewashta","containedInPlace":{"@type":"AdministrativeArea","name":"Carver County, Minnesota"},"geo":{"@type":"GeoCoordinates","latitude":44.8786486,"longitude":-93.6114045}},{"@type":"LakeBodyOfWater","@id":"https://geoffreyserdar.com/#libbs-lake","name":"Libbs Lake","containedInPlace":{"@type":"AdministrativeArea","name":"Hennepin County, Minnesota"},"geo":{"@type":"GeoCoordinates","latitude":44.9459655,"longitude":-93.4869702}},{"@type":"Place","@id":"https://geoffreyserdar.com/lake-minnetonka/wayzata-bay/#place","name":"Wayzata Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.962805,"longitude":-93.5125264},"url":"https://geoffreyserdar.com/lake-minnetonka/wayzata-bay/"},{"@type":"Place","@id":"https://geoffreyserdar.com/lake-minnetonka/browns-bay/#place","name":"Browns Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9619076,"longitude":-93.5449564},"url":"https://geoffreyserdar.com/lake-minnetonka/browns-bay/"},{"@type":"Place","@id":"https://geoffreyserdar.com/lake-minnetonka/crystal-bay/#place","name":"Crystal Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9433538,"longitude":-93.6042535},"url":"https://geoffreyserdar.com/lake-minnetonka/crystal-bay/"},{"@type":"Place","@id":"https://geoffreyserdar.com/lake-minnetonka/carsons-bay/#place","name":"Carson's Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9263521,"longitude":-93.5313444},"url":"https://geoffreyserdar.com/lake-minnetonka/carsons-bay/"},{"@type":"Place","@id":"https://geoffreyserdar.com/lake-minnetonka/smithtown-bay/#place","name":"Smithtown Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.8888517,"longitude":-93.6407928},"url":"https://geoffreyserdar.com/lake-minnetonka/smithtown-bay/"},{"@type":"Place","@id":"https://geoffreyserdar.com/lake-minnetonka/upper-lake/#place","name":"Upper Lake","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"url":"https://geoffreyserdar.com/lake-minnetonka/upper-lake/"},{"@type":"Place","@id":"https://geoffreyserdar.com/#saint-albans-bay","name":"Saint Albans Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9066298,"longitude":-93.5519006}},{"@type":"Place","@id":"https://geoffreyserdar.com/#excelsior-bay","name":"Excelsior Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9074631,"longitude":-93.5621787}},{"@type":"Place","@id":"https://geoffreyserdar.com/#halsted-bay","name":"Halsted Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"}},{"@type":"Place","@id":"https://geoffreyserdar.com/#priests-bay","name":"Priests Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9194115,"longitude":-93.6771846}},{"@type":"Place","@id":"https://geoffreyserdar.com/#cooks-bay","name":"Cooks Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9252458,"longitude":-93.6607995}},{"@type":"Place","@id":"https://geoffreyserdar.com/#north-arm","name":"North Arm","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9588518,"longitude":-93.6205149}},{"@type":"Place","@id":"https://geoffreyserdar.com/#maxwell-bay","name":"Maxwell Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9607963,"longitude":-93.6041253}},{"@type":"Place","@id":"https://geoffreyserdar.com/#jennings-bay","name":"Jennings Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9544073,"longitude":-93.6527382}},{"@type":"Place","@id":"https://geoffreyserdar.com/#west-arm","name":"West Arm","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9463759,"longitude":-93.6354892}},{"@type":"Place","@id":"https://geoffreyserdar.com/#spring-park-bay","name":"Spring Park Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9291296,"longitude":-93.6271814}},{"@type":"Place","@id":"https://geoffreyserdar.com/#phelps-bay","name":"Phelps Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9165227,"longitude":-93.6465512}},{"@type":"Place","@id":"https://geoffreyserdar.com/#carman-bay","name":"Carman Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9274629,"longitude":-93.6099585}},{"@type":"Place","@id":"https://geoffreyserdar.com/#lafayette-bay","name":"Lafayette Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9355186,"longitude":-93.5902357}},{"@type":"Place","@id":"https://geoffreyserdar.com/#gideon-bay","name":"Gideon Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9094074,"longitude":-93.5805128}},{"@type":"Place","@id":"https://geoffreyserdar.com/#robinsons-bay","name":"Robinsons Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9446854,"longitude":-93.5224554}},{"@type":"Place","@id":"https://geoffreyserdar.com/lake-minnetonka/grays-bay/#place","name":"Grays Bay","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9537178,"longitude":-93.4937203},"url":"https://geoffreyserdar.com/lake-minnetonka/grays-bay/"},{"@type":"Place","@id":"https://geoffreyserdar.com/#lower-lake","name":"Lower Lake","containedInPlace":{"@id":"https://geoffreyserdar.com/#lake-minnetonka"},"geo":{"@type":"GeoCoordinates","latitude":44.9263303,"longitude":-93.5532798}}]}</script>
 
 
 
@@ -969,13 +1068,13 @@ Quiet peninsula towns can go quiet on the board, too. When a house here matters 
 
 <!-- this-week start -->
 <div class="divider"></div>
-<div class="section" id="this-week" data-week-section="Tonka Bay" data-week-start="2026-11-30">
-  <p class="section-eyebrow" data-ws-eyebrow>Closed Nov 30 to Dec 6, 2026</p>
+<div class="section" id="this-week" data-week-section="Tonka Bay" data-week-start="2026-12-21">
+  <p class="section-eyebrow" data-ws-eyebrow>Closed Dec 21 to Dec 27, 2026</p>
   <h2 class="section-headline">Tonka Bay this week</h2>
-  <p class="section-body" data-ws-line>Nothing closed in Tonka Bay between Nov 30 and Dec 6, 2026. Small towns have quiet weeks. Around the lake, 25 homes sold at a typical price of $920,000.</p>
+  <p class="section-body" data-ws-line>Nothing closed in Tonka Bay between Dec 21 and Dec 27, 2026. Small towns have quiet weeks. Around the lake, 8 homes sold at a typical price of $1,427,500.</p>
   <div data-ws-closed>
   </div>
-  <p class="week-note" data-updated>Updated December 7, 2026</p>
+  <p class="week-note" data-updated>Updated December 28, 2026</p>
 </div>
 <!-- this-week end -->
 <div class="divider"></div>
@@ -1053,6 +1152,36 @@ Daily life runs quiet: Crescent and Wekota beaches, municipal docks on a wait li
 <!-- /HOUSE:REACH-BAND -->
 
 <!-- HOUSE:FOOTER -->
+<!-- GS:SELL-LINKS -->
+<style id="gs-sell-links-css">
+.gs-sell-links{max-width:860px;margin:36px auto 40px;padding:0 22px;font-family:var(--font-body);box-sizing:border-box}
+.gs-sell-links *{box-sizing:border-box}
+.gs-sell-links-card{background:var(--parchment);border:1px solid var(--line);border-radius:8px;padding:26px 22px}
+.gs-sell-links .gs-sell-eyebrow{font-family:var(--font-ui);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-text);margin:0 0 8px}
+.gs-sell-links h2{font-family:var(--font-head);font-weight:600;font-size:clamp(26px,5vw,32px);line-height:1.15;color:var(--ink-head);margin:0 0 10px}
+.gs-sell-links .gs-sell-lead{font-size:16px;line-height:1.6;color:var(--ink-soft);margin:0 0 16px}
+.gs-sell-links ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:10px}
+.gs-sell-links li{margin:0;padding:0}
+.gs-sell-links li a{display:block;padding:12px 14px;background:var(--sand);border:1px solid var(--line);border-radius:6px;color:var(--ink-head);text-decoration:none;font-size:16px;line-height:1.4;font-weight:500}
+.gs-sell-links li a:hover,.gs-sell-links li a:focus{border-color:var(--brass);color:var(--brass-text);text-decoration:underline}
+@media (min-width:700px){.gs-sell-links ul{grid-template-columns:1fr 1fr}.gs-sell-links-card{padding:30px 30px}}
+</style>
+<section class="gs-sell-links" aria-labelledby="gs-sell-links-h">
+  <div class="gs-sell-links-card">
+    <p class="gs-sell-eyebrow">Selling a home in Tonka Bay?</p>
+    <h2 id="gs-sell-links-h">Plain answers for Tonka Bay homeowners</h2>
+    <p class="gs-sell-lead">If you are thinking about selling, or helping family with a parent&rsquo;s or loved one&rsquo;s home, these short guides answer the questions people ask most.</p>
+    <ul>
+      <li><a href="/why-isnt-my-house-selling/">Why isn&rsquo;t my house selling?</a></li>
+      <li><a href="/cash-offer-vs-listing/">Should I take a cash offer or list my home?</a></li>
+      <li><a href="/listing-expired-minnesota/">My listing expired. Now what?</a></li>
+      <li><a href="/switch-realtors-minnesota/">Can I switch realtors in Minnesota?</a></li>
+      <li><a href="/sell-house-as-is-minnesota/">How do I sell my house as-is?</a></li>
+      <li><a href="https://lakeminnetonkaprobate.com/hennepin-county-probate/">Handling an inherited home in Hennepin County</a></li>
+    </ul>
+  </div>
+</section>
+<!-- /GS:SELL-LINKS -->
 <footer class="site-foot">
   <p class="footer-name">Geoffrey Serdar</p>
   <p class="footer-brokerage">Serdar+Partners at Compass</p>
@@ -1085,6 +1214,7 @@ Daily life runs quiet: Crescent and Wekota beaches, municipal docks on a wait li
     <a href="/spring-park/">Spring Park</a>
     <a href="/chanhassen/">Chanhassen</a>
     <a href="/refer/">Refer a Friend</a>
+    <a href="/find-me/">Where to Find Me</a>
     <a href="https://lakeminnetonkaprobate.com/?utm_source=gs&amp;utm_medium=footer">Probate</a>
   </nav>
   <a class="footer-reviews" href="/reviews/"><span class="star" aria-hidden="true">★</span>4.8 · 62 Reviews</a>
@@ -1541,6 +1671,7 @@ syncConsent();
 <script src="/assets/week-section.js" defer></script>
 <script src="/assets/door-clicks.js" defer></script>
 <script src="/assets/phone-gate.js" defer></script>
+<script src="/assets/site-track.js" defer></script>
 </body>
 </html>
 
@@ -1550,5 +1681,32 @@ syncConsent();
 </html>
 
 <script src="/assets/gs-bars.js?v=20261026" defer data-mode="seller" data-town="Tonka Bay"></script>
+<script>
+document.querySelectorAll('.vfacade').forEach(function (b) {
+  b.addEventListener('click', function () {
+    b.outerHTML = '<iframe src="' + b.dataset.src + '" style="position:absolute;inset:0;width:100%;height:100%;border:0" '
+      + 'title="' + (b.getAttribute('data-title') || 'Video') + '" '
+      + 'allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+  });
+});
+</script>
+<script type="application/ld+json" id="tour-video-sS57ZpjmJPE">
+{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Winter Tour of Tonka Bay ❄️🌊 Pizza, Retro Bowling & Lake Minnetonka Living | RealTalkGeo",
+ "description": "A winter tour of Tonka Bay, Minnesota, featuring the Lake Minnetonka shoreline, New York-style pizza at Joey Nova's, the retro Country Club Lanes bowling alley, and local history.",
+ "thumbnailUrl": "https://i.ytimg.com/vi/sS57ZpjmJPE/maxresdefault.jpg",
+ "uploadDate": "2025-03-02T13:39:15-08:00",
+ "duration": "PT4M33S",
+ "embedUrl": "https://www.youtube.com/embed/sS57ZpjmJPE",
+ "contentUrl": "https://youtu.be/sS57ZpjmJPE",
+ "publisher": {
+  "@type": "Organization",
+  "name": "Serdar+Partners at Compass",
+  "url": "https://geoffreyserdar.com/"
+ }
+}
+</script>
 </body>
 </html>

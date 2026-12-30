@@ -114,3 +114,6 @@ else if(tagged&&!(ft.utm_source||ft.utm_campaign||ft.gclid)){
  ft.utm_source=cur.utm_source;ft.utm_medium=cur.utm_medium;ft.utm_campaign=cur.utm_campaign;ft.utm_content=cur.utm_content;ft.gclid=cur.gclid;
  if(outside)ft.landing_referrer=ref;try{sessionStorage.setItem(K,JSON.stringify(ft))}catch(e){}}
 window.gsFirstTouch=ft;})();
+
+/* MC-177 (Geoffrey, 2026-12-23): FAQ questions that still show the browser's plain triangle get a slim brass chevron (styles in brand.css). */
+(function(){try{document.querySelectorAll('summary').forEach(function(s){var cs=getComputedStyle(s);if(cs.display!=='list-item')return;var b=getComputedStyle(s,'::before').content,a=getComputedStyle(s,'::after').content;if((b&&b!=='none'&&b!=='normal')||(a&&a!=='none'&&a!=='normal'))return;s.classList.add('gs-chev');});}catch(e){}})();

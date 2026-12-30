@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Minnetonka City vs Lake Minnetonka vs Minnetonka Beach | Geoffrey Serdar</title>
@@ -9,7 +12,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Montserrat:wght@500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Montserrat:wght@500;600&display=swap"></noscript>
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17849235035"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -24,14 +28,63 @@
   "@type": "Article",
   "headline": "Minnetonka the city vs Lake Minnetonka vs Minnetonka Beach",
   "description": "Three different maps share the Minnetonka name. What Zillow and chat search get wrong, and how to verify schools by address.",
-  "author": {"@type": "Person", "name": "Geoffrey Serdar", "url": "https://geoffreyserdar.com/"},
+  "author": {
+    "@type": "Person",
+    "name": "Geoffrey Serdar",
+    "url": "https://geoffreyserdar.com/",
+    "sameAs": [
+      "https://maps.google.com/maps?cid=10860202133812577051",
+      "https://www.zillow.com/profile/GeoffreySerdar",
+      "https://www.realtor.com/realestateagents/567322e789a6890100695045",
+      "https://www.homes.com/real-estate-agents/geoffrey-serdar/4e302wj/",
+      "https://www.compass.com/agents/geoffrey-serdar/",
+      "https://www.yelp.com/biz/geoffrey-serdar-serdar-partners-at-compass-mound",
+      "https://nextdoor.com/pages/serdarpartners-excelsior-mn/",
+      "https://www.loopnet.com/commercial-real-estate-agents/profile/geoffrey-serdar/gm7y2rxb",
+      "https://www.homelight.com/agents/geoffrey-serdar-mn-40273120",
+      "https://realestate.usnews.com/agents/profile/geoffrey-serdar-4013822",
+      "https://www.residential.com/real_estate_agent/Geoffrey_Serdar_d527a374ef",
+      "https://www.biggerpockets.com/users/geoffreyserdar",
+      "https://www.realestateagents.com/mn/wayzata/geoffrey-serdar",
+      "https://www.youtube.com/@RealTalkGeo",
+      "https://www.facebook.com/serdarpartners",
+      "https://www.facebook.com/geoffrey.serdar",
+      "https://www.instagram.com/geoffreyserdar/",
+      "https://www.instagram.com/serdar_partners/",
+      "https://x.com/GeoffreySerdar",
+      "https://x.com/RealTalkGeo",
+      "https://www.linkedin.com/in/geoffreyserdar",
+      "https://www.linkedin.com/company/serdar-partners",
+      "https://www.tiktok.com/@geoffrey.serdar",
+      "https://www.manta.com/c/mhpz1sy",
+      "https://www.chamberofcommerce.com/business-directory/minnesota/mound/real-estate-agency/2013578635-geoffrey-serdar-serdar-partners-lake-minnetonka-minneapolis",
+      "https://foursquare.com/v/6b2bf273f47f41277ee5b646",
+      "https://www.hotfrog.com/company/AaKtTG90coaErDeshtiwVQ/geoffrey-serdar-serdarpartners-at-compass/mound/real-estate-agents-brokers",
+      "https://www.brownbook.net/business/56504730/geoffrey-serdar-serdarpartners-at-compass",
+      "https://ezlocal.com/mn/mound/real-estate-agent/0919995779",
+      "https://www.merchantcircle.com/geoffrey-serdar-serdar-and-partners-at-compass-mound-mn",
+      "https://www.find-us-here.com/businesses/Geoffrey-Serdar-Serdar-Partners-at-Compass-Mound-Minnesota-USA/34688039/",
+      "https://mound-mn.opendi.us/14350321.html",
+      "https://www.showmelocal.com/40666878-geoffrey-serdar-serdarpartners-at-compass-mound",
+      "https://lakeminnetonkaprobate.com/"
+    ]
+  },
   "datePublished": "2026-09-20",
   "dateModified": "2026-09-21",
   "mainEntityOfPage": "https://geoffreyserdar.com/topics/minnetonka-city-vs-lake-minnetonka/",
   "about": [
-    {"@type": "Place", "name": "City of Minnetonka"},
-    {"@type": "Place", "name": "Lake Minnetonka"},
-    {"@type": "Place", "name": "Minnetonka Beach"}
+    {
+      "@type": "Place",
+      "name": "City of Minnetonka"
+    },
+    {
+      "@type": "Place",
+      "name": "Lake Minnetonka"
+    },
+    {
+      "@type": "Place",
+      "name": "Minnetonka Beach"
+    }
   ]
 }
 </script>
@@ -215,6 +268,10 @@ h3 {
 }
 .not-box ul { margin: 10px 0 0 1.15em; color: var(--mid); font-size: 14.5px; }
 .not-box li { margin: 5px 0; }
+@media (max-width: 600px) {
+  /* MC-177: 4-column table was 453px wide and made the phone page scroll sideways. */
+  table.disambig { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
 table.disambig {
   width: 100%;
   border-collapse: collapse;
@@ -470,7 +527,7 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
 #signup,#sv-offer{scroll-margin-top:calc(66px + env(safe-area-inset-top))}
 }
 </style>
-  <script src="/assets/phone-later.js"></script>
+  <script src="/assets/phone-later.js" defer></script>
 
 <meta property="og:title" content="Minnetonka city vs Lake Minnetonka" />
 <meta property="og:description" content="City of Minnetonka, Lake Minnetonka, and Minnetonka Beach are three maps. What Zillow and chat search get wrong, and how to verify schools by address." />
@@ -485,6 +542,8 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
 <meta name="twitter:title" content="Minnetonka city vs Lake Minnetonka" />
 <meta name="twitter:description" content="City of Minnetonka, Lake Minnetonka, and Minnetonka Beach are three maps. What Zillow and chat search get wrong, and how to verify schools by address." />
 <meta name="twitter:image" content="https://geoffreyserdar.com/topics/minnetonka-city-vs-lake-minnetonka/img/minnetonka-city-vs-lake-minnetonka-og.jpg" />
+<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zxjq0i3bym");</script>
+<script src="https://www.compass.com/cxlp/a.min.js" id="cxlp-ajs" data-client-id="dh30gl6zq3rg" async></script>
 </head>
 <body>
 <!-- GS:TOPBAR -->
@@ -638,26 +697,26 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
   <div class="form-card">
     <div class="form-fields">
       <h2 class="form-headline">Lake Minnetonka this week</h2>
-      <p class="form-sub"><span data-week-sub>What closed around Lake Minnetonka the week of Nov 30 to Dec 6.</span> Get new Lake Minnetonka listings from me every week. You'll get a short invite from Compass to set it up. Add your mobile only if you'd like Geoffrey to text you.</p>
+      <p class="form-sub"><span data-week-sub>What closed around Lake Minnetonka the week of Dec 21 to Dec 27.</span> Get new Lake Minnetonka listings from me every week. You'll get a short invite from Compass to set it up. Add your mobile only if you'd like Geoffrey to text you.</p>
 
       <div class="week-teaser" data-week-town="lake">
         <p class="week-teaser-label">This week at a glance</p>
-        <p class="week-teaser-meta">Week of Nov 30 to Dec 6, 2026</p>
-        <div class="teaser-dash" aria-label="Closed sales for the week of Nov 30 to Dec 6, 2026">
+        <p class="week-teaser-meta">Week of Dec 21 to Dec 27, 2026</p>
+        <div class="teaser-dash" aria-label="Closed sales for the week of Dec 21 to Dec 27, 2026">
           <div class="teaser-dash-tile">
-            <div class="teaser-dash-n">25</div>
+            <div class="teaser-dash-n">8</div>
             <div class="teaser-dash-l">Sold this week</div>
           </div>
           <div class="teaser-dash-tile">
-            <div class="teaser-dash-n">$920,000</div>
+            <div class="teaser-dash-n">$1,427,500</div>
             <div class="teaser-dash-l">Typical price</div>
           </div>
           <div class="teaser-dash-tile">
-            <div class="teaser-dash-n">Minnetonka · 9</div>
+            <div class="teaser-dash-n">Minnetonka · 4</div>
             <div class="teaser-dash-l">Most closes this week</div>
           </div>
         </div>
-        <p class="week-teaser-line"><em>Geoffrey:</em> 25 homes closed around the lake the week of Nov 30 to Dec 6. Minnetonka had the most, with 9.</p>
+        <p class="week-teaser-line"><em>Geoffrey:</em> 8 homes closed around the lake the week of Dec 21 to Dec 27. Minnetonka had the most, with 4.</p>
       </div>
 
       <form class="wm-form">
@@ -761,6 +820,7 @@ else{b.disabled=false;err.textContent='That didn\u2019t go through. Please try a
     <a href="/spring-park/">Spring Park</a>
     <a href="/chanhassen/">Chanhassen</a>
     <a href="/refer/">Refer a Friend</a>
+    <a href="/find-me/">Where to Find Me</a>
     <a href="https://lakeminnetonkaprobate.com/?utm_source=gs&amp;utm_medium=footer">Probate</a>
   </nav>
   <a class="footer-reviews" href="/reviews/"><span class="star" aria-hidden="true">★</span>4.8 · 62 Reviews</a>
@@ -777,5 +837,6 @@ else{b.disabled=false;err.textContent='That didn\u2019t go through. Please try a
 <script src="/assets/door-clicks.js" defer></script>
 <script src="/assets/gs-bars.js?v=20261026" defer data-mode="seller"></script>
 <script src="/assets/phone-gate.js" defer></script>
+<script src="/assets/site-track.js" defer></script>
 </body>
 </html>

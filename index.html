@@ -1,15 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="msvalidate.01" content="EBBFA7693ECD3889D1A33094F7AD37B6" />
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Geoffrey Serdar | Minnesota Realtor</title>
-<meta name="description" content="Compass realtor in Excelsior serving Lake Minnetonka, Chanhassen, Victoria and Carver County. 15+ years, 360+ families served, and he answers his own phone." />
+<title>Geoffrey Serdar | Lake Minnetonka &amp; Twin Cities Realtor (Serdar+Partners at Compass)</title>
+<meta name="description" content="Geoffrey Serdar is a Lake Minnetonka and Twin Cities Realtor with Serdar+Partners at Compass who lives in Excelsior. 15+ years, 370+ families served across the lake towns, the west metro, Carver County, Minneapolis and Saint Paul. Call 952-258-3100." />
 
 <!-- begin Pixel Code (Compass Lead Flow, real estate only) -->
 <script src="https://www.compass.com/cxlp/a.min.js" id="cxlp-ajs" data-client-id="dh30gl6zq3rg" async></script>
 <!-- end Pixel Code -->
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Montserrat:wght@500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Montserrat:wght@500;600&display=swap"></noscript>
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17849235035"></script>
@@ -231,6 +236,10 @@ body {
 .section-body { font-size: 16px; line-height: 1.8; color: var(--mid); }
 .section-body strong { color: var(--warm); font-weight: 500; }
 .divider { width: 40px; height: 2px; background: var(--gold); margin: 0 32px 0; opacity: 0.4; }
+/* Where Geoffrey works (2026-12-24): reuses .section and .library-strip styles */
+.where-works { padding-bottom: 28px; }
+.where-works .where-towns { max-width: none; margin: 22px 0 0; padding: 0; border-top: 0; text-align: left; }
+.where-works .where-towns .library-links { justify-content: flex-start; }
 /* SPECIALTIES */
 .specialties { padding: 0 32px 80px; max-width: 640px; margin: 0 auto; }
 .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
@@ -256,13 +265,20 @@ footer { border-top: 1px solid rgba(77, 72, 57, 0.1); padding: 40px 32px; text-a
 .reach-actions { display: flex; gap: 12px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
 .reach-action { flex: 0 1 auto; min-width: 180px; text-align: center; border: 1px solid var(--gold); border-radius: 3px; color: var(--gold); font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; padding: 14px 20px; transition: background 0.2s, color 0.2s; }
 .reach-action:hover { background: var(--gold); color: var(--navy); }
-.footer-legal { font-size: 11px; color: rgba(77, 72, 57, 0.35); margin-top: 24px; line-height: 1.6; }
+.footer-legal { font-size: 11px; color: var(--footer-legal); margin-top: 24px; line-height: 1.6; }
 .footer-legal a { color: var(--gold); text-decoration: none; }
 /* RESPONSIVE */
 @media (max-width: 480px) {
   .hero { padding: 48px 24px 40px; }
   .form-card { padding: 28px 24px; }
-  .hero-stats { gap: 28px; }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.15fr) minmax(0, 1.15fr);
+    gap: 12px 8px;
+    width: 100%;
+  }
+  .stat { min-width: 0; }
+  .stat-label { letter-spacing: 1px; }
   .spec-grid { grid-template-columns: 1fr; }
   .section, .specialties { padding-left: 24px; padding-right: 24px; }
   .divider { margin-left: 24px; }
@@ -365,7 +381,7 @@ footer .footer-name{ color:#ECE4D4; }
 footer .footer-brokerage{ color:#A49C89; }
 footer .footer-contact a{ color:#C9A877; }
 footer .footer-contact a:hover{ color:#E0C79B; }
-footer .footer-legal, footer .footer-legal a{ color:#8A8375; }
+footer .footer-legal, footer .footer-legal a{ color: var(--footer-legal); }
 
 /* Aug 18 — placeholders read as examples, typed text reads as answers */
 .field input, .field select { color:#1F201C; }
@@ -508,14 +524,39 @@ footer .footer-legal, footer .footer-legal a{ color:#8A8375; }
       ],
       "sameAs": [
         "https://maps.google.com/maps?cid=10860202133812577051",
-        "https://lakeminnetonkaprobate.com/",
-        "https://x.com/GeoffreySerdar",
+        "https://www.zillow.com/profile/GeoffreySerdar",
+        "https://www.realtor.com/realestateagents/567322e789a6890100695045",
+        "https://www.homes.com/real-estate-agents/geoffrey-serdar/4e302wj/",
         "https://www.compass.com/agents/geoffrey-serdar/",
+        "https://www.yelp.com/biz/geoffrey-serdar-serdar-partners-at-compass-mound",
+        "https://nextdoor.com/pages/serdarpartners-excelsior-mn/",
+        "https://www.loopnet.com/commercial-real-estate-agents/profile/geoffrey-serdar/gm7y2rxb",
+        "https://www.homelight.com/agents/geoffrey-serdar-mn-40273120",
+        "https://realestate.usnews.com/agents/profile/geoffrey-serdar-4013822",
+        "https://www.residential.com/real_estate_agent/Geoffrey_Serdar_d527a374ef",
+        "https://www.biggerpockets.com/users/geoffreyserdar",
+        "https://www.realestateagents.com/mn/wayzata/geoffrey-serdar",
         "https://www.youtube.com/@RealTalkGeo",
-        "https://www.instagram.com/geoffreyserdar/",
-        "https://www.tiktok.com/@geoffrey.serdar",
+        "https://www.facebook.com/serdarpartners",
         "https://www.facebook.com/geoffrey.serdar",
-        "https://www.linkedin.com/in/geoffreyserdar/"
+        "https://www.instagram.com/geoffreyserdar/",
+        "https://www.instagram.com/serdar_partners/",
+        "https://x.com/GeoffreySerdar",
+        "https://x.com/RealTalkGeo",
+        "https://www.linkedin.com/in/geoffreyserdar",
+        "https://www.linkedin.com/company/serdar-partners",
+        "https://www.tiktok.com/@geoffrey.serdar",
+        "https://www.manta.com/c/mhpz1sy",
+        "https://www.chamberofcommerce.com/business-directory/minnesota/mound/real-estate-agency/2013578635-geoffrey-serdar-serdar-partners-lake-minnetonka-minneapolis",
+        "https://foursquare.com/v/6b2bf273f47f41277ee5b646",
+        "https://www.hotfrog.com/company/AaKtTG90coaErDeshtiwVQ/geoffrey-serdar-serdarpartners-at-compass/mound/real-estate-agents-brokers",
+        "https://www.brownbook.net/business/56504730/geoffrey-serdar-serdarpartners-at-compass",
+        "https://ezlocal.com/mn/mound/real-estate-agent/0919995779",
+        "https://www.merchantcircle.com/geoffrey-serdar-serdar-and-partners-at-compass-mound-mn",
+        "https://www.find-us-here.com/businesses/Geoffrey-Serdar-Serdar-Partners-at-Compass-Mound-Minnesota-USA/34688039/",
+        "https://mound-mn.opendi.us/14350321.html",
+        "https://www.showmelocal.com/40666878-geoffrey-serdar-serdarpartners-at-compass-mound",
+        "https://lakeminnetonkaprobate.com/"
       ],
       "knowsAbout": [
         "Lake Minnetonka real estate",
@@ -526,7 +567,7 @@ footer .footer-legal, footer .footer-legal a{ color:#8A8375; }
         "credentialCategory": "license",
         "name": "Minnesota real estate license 40273120"
       },
-      "description": "Realtor with Serdar+Partners at Compass serving Lake Minnetonka, the west metro and Minneapolis. 360+ families served."
+      "description": "Realtor with Serdar+Partners at Compass serving Lake Minnetonka, the west metro and Minneapolis. 370+ families served."
     },
     {
       "@type": "Organization",
@@ -567,10 +608,10 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
 #signup,#sv-offer{scroll-margin-top:calc(66px + env(safe-area-inset-top))}
 }
 </style>
-  <script src="/assets/phone-later.js"></script>
+  <script src="/assets/phone-later.js" defer></script>
 
-<meta property="og:title" content="Geoffrey Serdar | Minnesota Realtor" />
-<meta property="og:description" content="Compass realtor in Excelsior serving Lake Minnetonka, Chanhassen, Victoria and Carver County. 15+ years, 360+ families served, and he answers his own phone." />
+<meta property="og:title" content="Geoffrey Serdar | Lake Minnetonka &amp; Twin Cities Realtor (Serdar+Partners at Compass)" />
+<meta property="og:description" content="Geoffrey Serdar is a Lake Minnetonka and Twin Cities Realtor with Serdar+Partners at Compass who lives in Excelsior. 15+ years, 370+ families served across the lake towns, the west metro, Carver County, Minneapolis and Saint Paul. Call 952-258-3100." />
 <meta property="og:url" content="https://geoffreyserdar.com/" />
 <meta property="og:image" content="https://geoffreyserdar.com/img/og/home-og.jpg" />
 <meta property="og:image:width" content="1200" />
@@ -579,11 +620,12 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Geoffrey Serdar" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Geoffrey Serdar | Minnesota Realtor" />
-<meta name="twitter:description" content="Compass realtor in Excelsior serving Lake Minnetonka, Chanhassen, Victoria and Carver County. 15+ years, 360+ families served, and he answers his own phone." />
+<meta name="twitter:title" content="Geoffrey Serdar | Lake Minnetonka &amp; Twin Cities Realtor (Serdar+Partners at Compass)" />
+<meta name="twitter:description" content="Geoffrey Serdar is a Lake Minnetonka and Twin Cities Realtor with Serdar+Partners at Compass who lives in Excelsior. 15+ years, 370+ families served across the lake towns, the west metro, Carver County, Minneapolis and Saint Paul. Call 952-258-3100." />
 <meta name="twitter:image" content="https://geoffreyserdar.com/img/og/home-og.jpg" />
 <meta name="twitter:site" content="@GeoffreySerdar" />
 <meta name="twitter:creator" content="@GeoffreySerdar" />
+<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zxjq0i3bym");</script>
 </head>
 
 <body>
@@ -599,12 +641,11 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
     Geoffrey
     <span>Serdar</span>
   </p>
-  <h1 class="hero-title">Minnesota Realtor &nbsp;·&nbsp; Lake Minnetonka &nbsp;·&nbsp; Carver County</h1>
+  <h1 class="hero-title">Twin Cities &amp; Lake Minnetonka Realtor &nbsp;·&nbsp; Carver County</h1>
 
   <div class="hero-stats">
     <div class="stat"><span class="stat-number">15+</span><span class="stat-label">Years</span></div>
-    <div class="stat"><span class="stat-number">360+</span><span class="stat-label">Families Served</span></div>
-    <div class="stat"><span class="stat-number">$500K to $1.2M</span><span class="stat-label">Sweet Spot</span></div>
+    <div class="stat"><span class="stat-number">370+</span><span class="stat-label">Families Served</span></div>
     <a class="stat stat-link" href="/reviews/"><span class="stat-number">4.8&#9733;</span><span class="stat-label">62 Google Reviews</span></a>
   </div>
 
@@ -688,15 +729,45 @@ else{b.disabled=false;err.textContent='That didn\u2019t go through. Please try a
 <!-- ABOUT -->
 <div class="section">
   <p class="section-eyebrow">Who You're Calling</p>
-  <h2 class="section-headline">A hunter, not a farmer.</h2>
+  <h2 class="section-headline">He doesn't sit back and wait. He goes out and finds them.</h2>
   <p class="section-body">
     Geoffrey Serdar has been fighting for sellers and finding homes for buyers across the Twin Cities for 15+ years.
     <strong>He answers his own phone.</strong> He shows up to his own appointments. He negotiates his own deals.<br /><br />
-    Based in Excelsior, on the east side of Minnewashta Park, Geoffrey knows the Lake Minnetonka market from the water up.
-    His focus is the <strong>$500K to $1.2M middle market</strong> in Carver County and the lake communities:
-    Excelsior, Wayzata, Orono, Mound, Chanhassen, and beyond.<br /><br />
+    Based in Excelsior, on the east side of Minnewashta Park, Geoffrey knows the Lake Minnetonka market from the water up.<br /><br />
     Sorting the <strong>City of Minnetonka</strong> from the lake towns? They are not the same map, <a href="/minnetonka/">start here</a>.
   </p>
+</div>
+
+<div class="divider"></div>
+
+<!-- WHERE GEOFFREY WORKS (Lab visibility edit, 2026-12-24) -->
+<div class="section where-works" id="where-geoffrey-works">
+  <p class="section-eyebrow">Where Geoffrey Works</p>
+  <h2 class="section-headline">Lake Minnetonka and the towns around it.</h2>
+  <p class="section-body">
+    Geoffrey lives in Excelsior and helps buyers and sellers across Lake Minnetonka and its lake towns. He also works across the west metro and Carver County, and in Minneapolis and Saint Paul. 15+ years in Minnesota real estate, 370+ families served.
+  </p>
+  <nav class="library-strip where-towns" aria-label="Lake Minnetonka and nearby towns Geoffrey serves">
+    <div class="library-links">
+      <a href="/excelsior/">Excelsior</a>
+      <a href="/wayzata/">Wayzata</a>
+      <a href="/orono/">Orono</a>
+      <a href="/deephaven/">Deephaven</a>
+      <a href="/tonka-bay/">Tonka Bay</a>
+      <a href="/shorewood/">Shorewood</a>
+      <a href="/minnetrista/">Minnetrista</a>
+      <a href="/mound/">Mound</a>
+      <a href="/spring-park/">Spring Park</a>
+      <a href="/minnetonka-beach/">Minnetonka Beach</a>
+      <a href="/greenwood/">Greenwood</a>
+      <a href="/woodland/">Woodland</a>
+      <a href="/chanhassen/">Chanhassen</a>
+      <a href="/victoria/">Victoria</a>
+      <a href="/minnetonka/">Minnetonka</a>
+      <a href="/minneapolis/">Minneapolis</a>
+      <a href="/saint-paul/">Saint Paul</a>
+    </div>
+  </nav>
 </div>
 
 <div class="divider"></div>
@@ -734,6 +805,24 @@ else{b.disabled=false;err.textContent='That didn\u2019t go through. Please try a
   </div>
 </div>
 
+<!-- SELLER GUIDES soft doors -->
+<div class="library-strip" aria-label="Tough Selling Situations &amp; Seller Guides" style="margin-bottom:14px;">
+  <span class="library-label">Seller Guides</span>
+  <div class="library-links">
+    <a href="/sell-options/">All selling options</a>
+    <a href="/downsizing-minnesota/">Downsizing in Minnesota</a>
+    <a href="/sell-house-as-is-minnesota/">Selling a house as-is</a>
+    <a href="/cash-offer-vs-listing/">Cash offer vs. listing</a>
+    <a href="/why-isnt-my-house-selling/">Why isn&rsquo;t my house selling?</a>
+    <a href="/listing-expired-minnesota/">Listing expired?</a>
+    <a href="/selling-house-divorce-minnesota/">Selling during a divorce</a>
+    <a href="/behind-on-mortgage-minnesota/">Behind on your mortgage?</a>
+    <a href="/sell-house-with-tenants-minnesota/">Selling with tenants</a>
+    <a href="/switch-realtors-minnesota/">Switching realtors</a>
+    <a href="/probate/">Probate &amp; estate guides</a>
+  </div>
+</div>
+
 <!-- LIBRARY soft doors -->
 <div class="library-strip" aria-label="Library">
   <span class="library-label">Library</span>
@@ -743,6 +832,8 @@ else{b.disabled=false;err.textContent='That didn\u2019t go through. Please try a
     <a href="/lake-minnetonka-weekly/">Weekly closed sales</a>
     <a href="/lake-minnetonka-most-expensive-homes/">Most expensive homes</a>
     <a href="/lake-minnetonka-bays/">Lake Minnetonka Bays</a>
+    <a href="/why-isnt-my-house-selling/">Why isn&rsquo;t my house selling?</a>
+    <a href="/cash-offer-vs-listing/">Cash offer vs. listing</a>
   </div>
 </div>
 
@@ -790,8 +881,16 @@ else{b.disabled=false;err.textContent='That didn\u2019t go through. Please try a
     <a href="/minnetonka-beach/">Minnetonka Beach</a>
     <a href="/spring-park/">Spring Park</a>
     <a href="/chanhassen/">Chanhassen</a>
+    <a href="/chaska/">Chaska</a>
+    <a href="/waconia/">Waconia</a>
+    <a href="/why-isnt-my-house-selling/">Why Isn&rsquo;t My House Selling?</a>
+    <a href="/cash-offer-vs-listing/">Cash Offer vs. Listing</a>
     <a href="/refer/">Refer a Friend</a>
     <a href="https://lakeminnetonkaprobate.com/?utm_source=gs&amp;utm_medium=footer">Probate</a>
+      <a href="/compradores/">En español</a>
+    <a href="/social/">Social &amp; Links</a>
+    <a href="/find-me/">Where to Find Me</a>
+    <a href="/zimmerman">Zimmerman</a>
   </nav>
   <a class="footer-reviews" href="/reviews/"><span class="star" aria-hidden="true">★</span>4.8 · 62 Reviews</a>
   <p class="footer-legal">
@@ -1239,6 +1338,7 @@ syncConsent();
 <script src="/assets/door-clicks.js" defer></script>
 <script src="/assets/gs-bars.js?v=20261026" defer data-mode="seller"></script>
 <script src="/assets/phone-gate.js" defer></script>
+<script src="/assets/site-track.js" defer></script>
 </body>
 </html>
 
