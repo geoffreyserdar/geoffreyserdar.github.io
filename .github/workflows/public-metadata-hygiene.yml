@@ -25,4 +25,8 @@ jobs:
           sudo apt-get install -y ./google-chrome-stable_current_amd64.deb
           npm install --no-save --no-package-lock puppeteer-core@24.15.0
           node assets/lake-chart/label-collision.test.mjs
-          node scripts/image-ratio-check.mjs
+      - name: Stretched photo check
+        # Pull requests still run this check. A push to main is checked once, in Pages publish,
+        # before that commit is deployed.
+        if: github.event_name == 'pull_request'
+        run: node scripts/image-ratio-check.mjs
