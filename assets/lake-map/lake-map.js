@@ -608,7 +608,7 @@
       var f = herePlace.f, a = f.anchor || (f.bounds ? [(f.bounds[0] + f.bounds[2]) / 2, (f.bounds[1] + f.bounds[3]) / 2] : [f.x, f.y]);
       var cx = (a[0] - view.x) / unit(), cy = (a[1] - view.y) / unit();
       if (cx < -20 || cy < -20 || cx > W + 20 || cy > H + 20) return null;
-      var fs = narrow ? 11 : 12, label = 'You are here';
+      var fs = narrow ? 11 : 12, label = (location.pathname === '/lake-minnetonka/smithtown-bay/' || location.pathname === '/lake-minnetonka/smithtown-bay/index.html') ? 'Smithtown Bay' : 'You are here';
       var tw = textW(label, fs, 700), pw = tw + 16, ph = Math.round(fs * 1.8), gap = 12;
       var spots = [[cx - pw / 2, cy - gap - ph], [cx - pw / 2, cy + gap], [cx + gap, cy - ph / 2], [cx - gap - pw, cy - ph / 2],
         [cx - pw / 2, cy - gap - 2 * ph - 6], [cx - pw / 2, cy + gap + ph + 6], [cx + gap, cy - gap - ph], [cx - gap - pw, cy - gap - ph], [cx + gap, cy + gap], [cx - gap - pw, cy + gap]];

@@ -279,7 +279,7 @@ NEW_BAYS = [
         "tier": 2,
         "towns": [("Victoria", "/victoria/"), ("Shorewood", "/shorewood/")],
         "href": "/lake-minnetonka/smithtown-bay/",
-        "cta": "Open the Smithtown Bay guide",
+        "cta": "Read the Smithtown Bay story",
         "story": "This is the rest of Smithtown Bay, the quiet south water on the Victoria and Shorewood shore below the Upper Lake.",
         "guide": True,
     },
