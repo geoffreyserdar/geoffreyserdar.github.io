@@ -36,6 +36,13 @@ details{border-bottom:1px solid var(--sand);padding:12px 0}summary{font-weight:6
 .lm-figure .lm-brand{position:absolute;top:8px;right:8px;z-index:2;margin:0;font-family:var(--font-ui);font-size:13px;font-weight:600;letter-spacing:.02em;line-height:1.2;color:var(--ink-soft);background:var(--parchment);border:1px solid var(--line);border-radius:999px;padding:4px 8px;pointer-events:none}
 .spot{margin:4px 0 18px}
 .spot img{width:100%;max-width:100%;height:auto;display:block;border-radius:6px}
+.tour-sec{margin:44px 0 0}
+.tour-frame{position:relative;width:100%;aspect-ratio:16/9;background:var(--closer);border-radius:6px;overflow:hidden}
+.tour-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tour-cap{font-size:15px;color:var(--ink-soft);margin:12px 0 0}
+.tour-card{display:block;margin:22px 0 0;text-decoration:none;color:inherit}
+.tour-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px;display:block}
+.tour-card span{display:block;margin-top:10px;font-size:15px;color:var(--ink-soft)}
 </style>
 <style id="sv-css">
 .sv-offer{max-width:640px;margin:40px auto;padding:28px 24px;border:1px solid var(--brass-soft);border-radius:14px;background:transparent;font-family:var(--font-body);scroll-margin-top:24px}
@@ -217,6 +224,16 @@ if(ok){document.getElementById('dockFields').hidden=true;document.getElementById
 else{b.disabled=false;err.textContent='That didn\'t go through. Please try again, or text Geoffrey at 952 258 3100.';err.style.display='block'}});});})();
 </script>
 
+<section class="tour-sec" id="excelsior-tour" aria-labelledby="excelsior-tour-h">
+<h2 id="excelsior-tour-h">Walk downtown Excelsior</h2>
+<div class="guide">
+<p>After the docks and the Commons, this tour walks a 2026 rambler on 2nd Street, then Water Street and the Port.</p>
+</div>
+<div class="tour-frame">
+<iframe src="https://www.youtube-nocookie.com/embed/uz0PexKfWRc?playsinline=1&rel=0&modestbranding=1" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen title="What $1.7M Buys in Downtown Excelsior | Lake Minnetonka New Build Home Tour"></iframe>
+</div>
+<p class="tour-cap">About 14 minutes. <a href="https://youtu.be/uz0PexKfWRc">Watch it on YouTube</a>.</p>
+</section>
 <h2>Questions people ask</h2>
 <details><summary>Is there a public trailer launch in Excelsior Bay?</summary><p>No. The closest public trailer launches are Carson's Bay in Deephaven and Lake Minnetonka Regional Park in Minnetrista, at 4610 County Road 44.</p></details>
 <details><summary>What does Dock A cost?</summary><p>$3.50 an hour, up to 4 hours at Dock A, $14. You cannot launch a boat at Dock A.</p></details>
