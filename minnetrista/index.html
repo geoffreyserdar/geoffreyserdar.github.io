@@ -354,6 +354,7 @@ a.stat-link .stat-number{ color:#6E5228; }
 .vic-video{ max-width:640px; margin:44px auto 0; padding:0 32px; }
 .video-frame{ position:relative; width:100%; aspect-ratio:16/9; border-radius:6px; overflow:hidden;
   border:1px solid rgba(138,106,63,.25); background:#1D1E1A; }
+.video-frame iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
 .vfacade{ position:absolute; inset:0; width:100%; height:100%; padding:0; border:0; display:block; cursor:pointer; background:#1D1E1A; }
 .vfacade img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s; }
 .vfacade:hover img{ transform:scale(1.02); }
@@ -1023,6 +1024,15 @@ else{b.disabled=false;err.textContent='That didn\u2019t go through. Please try a
 </div>
 <!-- listings-week end -->
 <!-- TOUR-SLOT -->
+<div class="vic-video">
+  <div class="video-frame">
+    <iframe src="https://www.youtube-nocookie.com/embed/kujTreDx2wA?playsinline=1&rel=0&modestbranding=1" loading="lazy"
+      allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen
+      title="What Almost $2M Buys on Enchanted Island | Lake Minnetonka Home Tour"></iframe>
+  </div>
+  <p class="vic-vcap">A walk through a 2025 home on Enchanted Island, on the Minnetrista side of the Upper Lake. <a href="https://youtu.be/kujTreDx2wA">Watch on YouTube</a>.</p>
+</div>
+
 <!-- lake map: one map, four tabs (Cities, Bays, Islands, Nearby Lakes), opens on this page -->
 <link rel="stylesheet" href="/assets/lake-map/lake-map.css">
 <div class="lm" data-lake-map data-src="/assets/lake-map/lake-minnetonka.json" data-tabs="cities,bays,islands,nearby-lakes,sales,docks" data-default-tab="cities" data-focus="cities:minnetrista"><div class="lm-tabs"></div><div class="lm-bar"></div><figure class="lm-figure" aria-label="Interactive map of Lake Minnetonka"><div class="lm-svg"><img src="/lake-minnetonka-islands/img/lake-minnetonka-islands-map.webp" width="1200" height="870" loading="lazy" decoding="async" alt="Map of Lake Minnetonka with its cities, bays, islands and nearby lakes"></div><button type="button" class="chip lm-cue" hidden>Zoom in to see more</button></figure><div class="lm-ctrl"></div><p class="lm-hint"></p><div class="lm-panel" aria-live="polite"></div></div>
